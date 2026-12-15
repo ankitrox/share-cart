@@ -1,0 +1,143 @@
+<?php
+/**
+ * Plugin bootstrap.
+ *
+ * @package Ankit\WCSSC
+ */
+
+namespace Ankit\WCSSC;
+
+use Ankit\WCSSC\Contracts\ServiceProvider;
+use Ankit\WCSSC\Providers\AdminServiceProvider;
+use Ankit\WCSSC\Providers\BlocksServiceProvider;
+use Ankit\WCSSC\Providers\CompatServiceProvider;
+use Ankit\WCSSC\Providers\CoreServiceProvider;
+use Ankit\WCSSC\Providers\FrontendServiceProvider;
+use Ankit\WCSSC\Providers\MaintenanceServiceProvider;
+use Ankit\WCSSC\Providers\RestServiceProvider;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Composition root: registers every service provider, then boots them.
+ */
+final class Plugin {
+
+	/**
+	 * Singleton instance.
+	 *
+	 * @var Plugin|null
+	 */
+	private static $instance = null;
+
+	/**
+	 * Service container.
+	 *
+	 * @var Container
+	 */
+	private $container;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param Container $container Service container.
+	 */
+	private function __construct( Container $container ) {
+		$this->container = $container;
+	}
+
+	/**
+	 * Boots the plugin once WooCommerce is available. Hooked to plugins_loaded.
+	 */
+	public static function boot(): void {
+		if ( null !== self::$instance ) {
+			return;
+		}
+
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			add_action( 'admin_notices', array( self::class, 'woocommerce_missing_notice' ) );
+			return;
+		}
+
+		self::$instance = new self( new Container() );
+		self::$instance->start();
+	}
+
+	/**
+	 * Returns the running instance, or null before boot.
+	 */
+	public static function instance(): ?self {
+		return self::$instance;
+	}
+
+	/**
+	 * Service container.
+	 */
+	public function container(): Container {
+		return $this->container;
+	}
+
+	/**
+	 * Shortcut for container()->get().
+	 *
+	 * @param string $id Service id.
+	 * @return mixed
+	 */
+	public function get( string $id ) {
+		return $this->container->get( $id );
+	}
+
+	/**
+	 * Registers and boots the service providers.
+	 */
+	private function start(): void {
+		$providers = array(
+			new CoreServiceProvider(),
+			new CompatServiceProvider(),
+			new RestServiceProvider(),
+			new FrontendServiceProvider(),
+			new BlocksServiceProvider(),
+			new AdminServiceProvider(),
+			new MaintenanceServiceProvider(),
+		);
+
+		/**
+		 * Filters the service providers. Add your own to extend the plugin.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param ServiceProvider[] $providers Providers.
+		 */
+		$providers = apply_filters( 'wcssc_service_providers', $providers );
+
+		foreach ( $providers as $provider ) {
+			if ( $provider instanceof ServiceProvider ) {
+				$provider->register( $this->container );
+			}
+		}
+
+		foreach ( $providers as $provider ) {
+			if ( $provider instanceof ServiceProvider ) {
+				$provider->boot( $this->container );
+			}
+		}
+
+		/**
+		 * Fires once the plugin has booted.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param Plugin $plugin Plugin instance.
+		 */
+		do_action( 'wcssc_loaded', $this );
+	}
+
+	/**
+	 * Admin notice shown when WooCommerce is not active.
+	 */
+	public static function woocommerce_missing_notice(): void {
+		echo '<div class="notice notice-error"><p>';
+		echo esc_html__( 'Save and Share Cart for WooCommerce requires WooCommerce to be installed and active.', 'wcssc' );
+		echo '</p></div>';
+	}
+}

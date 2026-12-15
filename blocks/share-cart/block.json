@@ -1,0 +1,27 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wcssc/share-cart",
+	"version": "3.0.0",
+	"title": "Share Cart",
+	"description": "A button that lets shoppers share or save their current cart.",
+	"category": "woocommerce",
+	"icon": "share",
+	"keywords": [ "share", "cart", "save", "social" ],
+	"textdomain": "wcssc",
+	"attributes": {
+		"variant": {
+			"type": "string",
+			"default": "button",
+			"enum": [ "button", "link" ]
+		}
+	},
+	"supports": {
+		"html": false,
+		"align": [ "left", "center", "right" ],
+		"spacing": {
+			"margin": true
+		}
+	},
+	"editorScript": "wcssc-blocks-editor"
+}
