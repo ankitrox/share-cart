@@ -41,26 +41,31 @@ woo-save-share-cart.php      Bootstrap: constants, autoloader, activation hooks,
 src/php/                     PSR-4 namespace Ankit\WCSSC\
   Plugin.php, Container.php  Composition root and a small DI container
   Providers/                 Service providers: register() binds services, boot() hooks them
-  Contracts/                 Interfaces: CartRepository, Channel, Placement, CaptchaVerifier, Hookable, ServiceProvider
-  Domain/                    CartItem (value object), SharedCart (entity), CartException
+  Contracts/                 Interfaces: CartRepository, EventStore, Channel, Placement, CaptchaVerifier, Hookable, ServiceProvider
+  Domain/                    CartItem, Attribution (value objects), SharedCart (entity), Event, EventType, CartException
   Infrastructure/            PostType, PostTypeCartRepository, LegacyCartNormalizer, SettingsRepository,
-                             WooCartGateway (wraps WC()->cart), RateLimiter, TokenGenerator
+                             WooCartGateway (wraps WC()->cart), RateLimiter, TokenGenerator, VisitorHasher
+  Infrastructure/Database/   Schema (own tables, dbDelta) and TableEventStore (the only SQL on them)
   Application/               ShareCartService, SavedCartsService, LoadCartService, EmailCartService,
                              HumanVerification, Captcha/*, OrderAttribution
+  Application/Analytics/     EventRecorder (hooks → events) and StatsService (read side)
   Channels/                  ChannelRegistry + UrlChannel / ActionChannel (Facebook, X, WhatsApp, email, copy, save...)
   Placements/                Where the button appears: classic cart/checkout, mini cart, Cart/Checkout blocks
   Blocks/                    WooCommerce Blocks IntegrationInterface (loads the inner block script)
   Http/                      wcssc/v2 REST controllers
   Frontend/                  Assets, ClientConfig, MountPoint, SharedCartPage, LoadCartHandler, AccountPage, Shortcode
-  Admin/                     WooCommerce settings tab (SettingsSchema + SettingsPage), notices, list columns
+  Admin/                     WooCommerce > Share Cart page (AdminMenu, AdminTabs, OverviewPage), cart boxes,
+                             settings tab (SettingsSchema + SettingsPage), notices, list columns
   Compat/                    2.x REST routes, wp/v2/wcssc-cart controller, WooCommerce feature declarations
   Install/                   Activation and versioned upgrades
-  Maintenance/               Action Scheduler jobs: legacy cart migration, expired link clean-up
+  Maintenance/               Action Scheduler jobs: legacy cart migration, expired link clean-up,
+                             daily stats rollup, raw event pruning
   Privacy/                   Personal data exporter and eraser
 src/js/
   entries/frontend.js        Mounts buttons into .wcssc-mount elements (also ones added later by AJAX) and My Account
   entries/cart-blocks.js     registerCheckoutBlock() for the "Share Cart Button" inner block
   entries/blocks-editor.js   Editor registration of the inner block and the standalone "Share Cart" block
+  entries/admin.js           Styles of WooCommerce > Share Cart
   data/                      @wordpress/data store "wcssc/share": the dialog state machine
   api/                       fetch-based client for wcssc/v2 (no REST nonce for guests, so cached pages work)
   channels/                  Channel behaviours and icons; window.wcssc.registerChannel() for extensions
@@ -76,6 +81,17 @@ templates/single-saved-cart.php   Shared cart page (overridable from the theme)
 - **Load**: `/wcssc-cart/<token>/?wcssc_load=1` → `LoadCartHandler` → `LoadCartService` replaces (or merges) the visitor's cart, skips unavailable products, redirects to the cart. No nonce, like WooCommerce's `?add-to-cart=`, so it works on cached pages.
 - **Save**: `POST wcssc/v2/carts` (logged in) → a `publish` cart owned by the customer, listed by `GET wcssc/v2/carts` and deleted with `DELETE wcssc/v2/carts/<id>`.
 - **Email**: `POST wcssc/v2/email` with the cart token. The body comes from the settings template, and the link is built on the server.
+
+- **Attribution**: channel links carry `?via=<channel>` (and any `utm_*` tags pass through). The shared page copies them onto its load link, `LoadCartService` stores them in the WooCommerce session with the cart id, and `OrderAttribution` saves `_wcssc_source_cart` and `_wcssc_attribution` on the order.
+
+### Activity data
+
+Carts stay posts. Activity, which is written often and read in aggregate, has its own tables, created by `Install\Upgrader` through `Schema::maybe_install()` (versioned by the `wcssc_schema_version` option):
+
+- `{prefix}wcssc_events`: one row per share, save, delete, view, load, email, order (paid, with the order total) and refund (negative amount). Columns: `cart_id`, `event_type`, `channel`, `user_id`, `visitor_hash`, `order_id`, `amount`, `currency`, `utm_source|medium|campaign`, `meta` (JSON), `created_at` (UTC).
+- `{prefix}wcssc_stats_daily`: totals per day, cart, type, channel and currency. `StatsRollup` (hourly) fills in finished days; reports read those from here and today from the raw events, so totals are always complete. `EventsPruner` (daily) deletes raw events after 365 days (`wcssc_events_retention_days`, minimum 30) once they are rolled up.
+
+No IP address is stored: `visitor_hash` is an HMAC of IP and user agent with a key that is replaced every day. Recording can be turned off (Advanced > Activity). Activity is included in the personal data export, and erasure unlinks the user. `EventRecorder` only listens to the plugin's own hooks; reports read through `StatsService` and `GET wcssc/v2/stats` / `wcssc/v2/stats/events` (store managers).
 
 ### Cart and Checkout blocks
 
@@ -100,8 +116,19 @@ add_filter( 'wcssc_service_providers', function ( array $providers ) { $provider
 
 Action channels need a front-end behaviour: `window.wcssc.registerChannel( 'my-id', { icon, onSelect: ( { cart, actions } ) => {} } )`.
 
-Actions: `wcssc_loaded`, `wcssc_cart_shared`, `wcssc_cart_saved`, `wcssc_cart_deleted`, `wcssc_cart_loaded`, `wcssc_cart_emailed`, `wcssc_upgraded`.
+Actions: `wcssc_loaded`, `wcssc_cart_shared`, `wcssc_cart_saved`, `wcssc_cart_deleted`, `wcssc_cart_viewed`, `wcssc_before_load_cart`, `wcssc_cart_loaded`, `wcssc_cart_emailed`, `wcssc_order_attributed`, `wcssc_event_recorded`, `wcssc_before_shared_cart`, `wcssc_after_shared_cart_items`, `wcssc_after_shared_cart`, `wcssc_upgraded`.
 Filters: `wcssc_client_config`, `wcssc_share_email`, `wcssc_captcha_verifier`, `wcssc_shared_cart_template`, `wcssc_shared_cart_hidden_blocks`, `wcssc_load_cart_redirect`, `wcssc_rate_limit_enabled`, `wcssc_enable_legacy_rest_routes`, plus the 2.x filters below.
+
+### Add-on extension points
+
+Everything below works without any UI of its own in the free plugin. `tests/fixtures/wcssc-extension-example.php` uses each one (copy it to `mu-plugins` to try them).
+
+- **Compatibility**: check `Ankit\WCSSC\Plugin::API_VERSION` (currently `1`) before hooking in; it only changes when something add-ons rely on breaks.
+- **Data on carts**: `SharedCart::attribute( $key )` / `with_attribute( $key, $value )` (immutable; save the copy through `CartRepository`). Stored in the `wcssc_attributes` meta. Use namespaced keys such as `myaddon.expires_at`. `wcssc_prepare_cart( $cart, 'share'|'save' )` filters a new cart before it is stored.
+- **Access and loading**: `wcssc_cart_access( true|WP_Error, $cart, 'view'|'load' )` blocks a link (expiry, usage limits, passwords); `wcssc_cart_access_denied_content( $html, $error, $cart )` replaces what the visitor sees. `wcssc_load_cart_items( $items, $cart )` changes the lines that are added; `wcssc_before_load_cart` / `wcssc_cart_loaded` run around the load.
+- **URLs and output**: `wcssc_cart_url( $url, $cart )` (short links), `wcssc_rest_cart_response( $payload, $cart )`, `wcssc_shared_cart_template_vars( $vars, $cart )` (available as `$template_vars`). In JavaScript: `wp.hooks` filters `wcssc.shareUrl( url, channelId, cart )` and `wcssc.dialog.views` (`{ id: { title, Component } }`, open with `wp.data.dispatch( 'wcssc/share' ).setView( id )`).
+- **Analytics**: add types with `wcssc_event_types` (and labels with `wcssc_event_type_labels`), record with `wcssc()->get( EventRecorder::class )->record( Event::create( 'my_type', $cart_id ) )`, read with `wcssc()->get( StatsService::class )->totals( $from, $to, [ 'day', 'channel' ], [ 'types' => [ 'order' ] ] )`. `wcssc_record_event( $record, $event )` skips events; `wcssc_event_recorded( $event )` forwards them.
+- **Admin**: `wcssc_admin_tabs` adds tabs to WooCommerce > Share Cart (`label` plus a `url` or a `render` callback); `wcssc_admin_capability` changes who can open it; `wcssc_cart_list_columns` and `wcssc_cart_row_actions` extend the cart list; `wcssc_settings_sections` adds settings sections whose fields come from `wcssc_settings_fields_{section}`.
 
 ## Backward compatibility with 2.x
 
@@ -117,7 +144,9 @@ WooCommerce > Settings > Share Cart:
 - **Email**: From address and name, body template (`{cart_link}`, `{blogname}`, `{siteurl}`), emails per visitor per hour.
 - **Saved carts**: My Account menu label, cart name field label.
 - **Security**: captcha provider (reCAPTCHA v2 or Turnstile), site key and secret key.
-- **Advanced**: replace or merge when loading, link expiry, Open Graph tags, delete data on uninstall.
+- **Advanced**: replace or merge when loading, link expiry, Open Graph tags, activity recording, delete data on uninstall.
+
+WooCommerce > Share Cart has three tabs: **Overview** (last 30 days: links shared and opened, carts loaded, orders and revenue, top carts, recent activity), **Carts** (the cart list) and **Settings** (the settings tab above). A cart's edit screen shows its products and its activity.
 
 ## Translations
 

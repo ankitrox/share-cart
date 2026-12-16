@@ -9,6 +9,7 @@ namespace Ankit\WCSSC;
 
 use Ankit\WCSSC\Contracts\ServiceProvider;
 use Ankit\WCSSC\Providers\AdminServiceProvider;
+use Ankit\WCSSC\Providers\AnalyticsServiceProvider;
 use Ankit\WCSSC\Providers\BlocksServiceProvider;
 use Ankit\WCSSC\Providers\CompatServiceProvider;
 use Ankit\WCSSC\Providers\CoreServiceProvider;
@@ -22,6 +23,13 @@ defined( 'ABSPATH' ) || exit;
  * Composition root: registers every service provider, then boots them.
  */
 final class Plugin {
+
+	/**
+	 * Version of the extension API (hooks, contracts and container services that
+	 * add-ons use). Raised only when something add-ons rely on changes in a way
+	 * that is not backward compatible; add-ons check it before they boot.
+	 */
+	const API_VERSION = 1;
 
 	/**
 	 * Singleton instance.
@@ -93,6 +101,7 @@ final class Plugin {
 	private function start(): void {
 		$providers = array(
 			new CoreServiceProvider(),
+			new AnalyticsServiceProvider(),
 			new CompatServiceProvider(),
 			new RestServiceProvider(),
 			new FrontendServiceProvider(),

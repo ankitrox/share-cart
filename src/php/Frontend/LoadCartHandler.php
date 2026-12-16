@@ -8,8 +8,10 @@
 namespace Ankit\WCSSC\Frontend;
 
 use Ankit\WCSSC\Application\LoadCartService;
+use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
+use Ankit\WCSSC\Domain\Attribution;
 use Ankit\WCSSC\Infrastructure\PostType;
 use Ankit\WCSSC\Infrastructure\WooCartGateway;
 
@@ -44,16 +46,25 @@ final class LoadCartHandler implements Hookable {
 	private $woo;
 
 	/**
+	 * Share service.
+	 *
+	 * @var ShareCartService
+	 */
+	private $share;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param CartRepository  $carts  Repository.
-	 * @param LoadCartService $loader Load service.
-	 * @param WooCartGateway  $woo    WooCommerce cart.
+	 * @param CartRepository   $carts  Repository.
+	 * @param LoadCartService  $loader Load service.
+	 * @param WooCartGateway   $woo    WooCommerce cart.
+	 * @param ShareCartService $share  Share service.
 	 */
-	public function __construct( CartRepository $carts, LoadCartService $loader, WooCartGateway $woo ) {
+	public function __construct( CartRepository $carts, LoadCartService $loader, WooCartGateway $woo, ShareCartService $share ) {
 		$this->carts  = $carts;
 		$this->loader = $loader;
 		$this->woo    = $woo;
+		$this->share  = $share;
 	}
 
 	/**
@@ -79,7 +90,16 @@ final class LoadCartHandler implements Hookable {
 		}
 
 		nocache_headers();
-		$result = $this->loader->load( $cart );
+
+		$access = $this->share->check_access( $cart, 'load' );
+
+		if ( true !== $access ) {
+			wc_add_notice( $access->get_error_message(), 'error' );
+			wp_safe_redirect( $this->carts->url( $cart ) );
+			exit;
+		}
+
+		$result = $this->loader->load( $cart, null, Attribution::from_query( wp_unslash( $_GET ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tracking parameters.
 
 		if ( 0 === $result->added ) {
 			wc_add_notice( __( 'None of the products in this cart are available any more.', 'wcssc' ), 'error' );

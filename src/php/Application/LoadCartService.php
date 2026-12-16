@@ -8,6 +8,8 @@
 namespace Ankit\WCSSC\Application;
 
 use Ankit\WCSSC\Contracts\CartRepository;
+use Ankit\WCSSC\Domain\Attribution;
+use Ankit\WCSSC\Domain\CartItem;
 use Ankit\WCSSC\Domain\SharedCart;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 use Ankit\WCSSC\Infrastructure\WooCartGateway;
@@ -57,11 +59,33 @@ class LoadCartService {
 	/**
 	 * Loads a cart.
 	 *
-	 * @param SharedCart  $cart Cart.
-	 * @param string|null $mode replace or merge; defaults to the setting.
+	 * @param SharedCart       $cart        Cart.
+	 * @param string|null      $mode        replace or merge; defaults to the setting.
+	 * @param Attribution|null $attribution Channel and UTM tags of the visit.
 	 */
-	public function load( SharedCart $cart, ?string $mode = null ): LoadResult {
-		$mode = $mode ? $mode : $this->settings->load_mode();
+	public function load( SharedCart $cart, ?string $mode = null, ?Attribution $attribution = null ): LoadResult {
+		$mode        = $mode ? $mode : $this->settings->load_mode();
+		$attribution = $attribution ? $attribution : new Attribution();
+
+		/**
+		 * Fires before a stored cart is loaded into the visitor's cart.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param SharedCart $cart Cart.
+		 * @param string     $mode replace or merge.
+		 */
+		do_action( 'wcssc_before_load_cart', $cart, $mode );
+
+		/**
+		 * Filters the lines that are added to the visitor's cart.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param CartItem[] $items Lines.
+		 * @param SharedCart $cart  Cart.
+		 */
+		$items = apply_filters( 'wcssc_load_cart_items', $cart->items(), $cart );
 
 		if ( 'merge' !== $mode ) {
 			$this->woo->empty_cart();
@@ -70,8 +94,8 @@ class LoadCartService {
 		$added   = 0;
 		$skipped = 0;
 
-		foreach ( $cart->items() as $item ) {
-			if ( $this->woo->add( $item ) ) {
+		foreach ( (array) $items as $item ) {
+			if ( $item instanceof CartItem && $this->woo->add( $item ) ) {
 				++$added;
 			} else {
 				++$skipped;
@@ -80,7 +104,7 @@ class LoadCartService {
 
 		if ( $cart->id() ) {
 			$this->carts->increment_stat( $cart->id(), 'loads' );
-			$this->woo->remember_source( $cart->id() );
+			$this->woo->remember_source( $cart->id(), $attribution );
 		}
 
 		$result = new LoadResult( $added, $skipped );
@@ -90,10 +114,11 @@ class LoadCartService {
 		 *
 		 * @since 3.0.0
 		 *
-		 * @param SharedCart $cart   Cart.
-		 * @param LoadResult $result Result.
+		 * @param SharedCart  $cart        Cart.
+		 * @param LoadResult  $result      Result.
+		 * @param Attribution $attribution Channel and UTM tags of the visit.
 		 */
-		do_action( 'wcssc_cart_loaded', $cart, $result );
+		do_action( 'wcssc_cart_loaded', $cart, $result, $attribution );
 
 		return $result;
 	}

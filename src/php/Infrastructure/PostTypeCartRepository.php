@@ -23,6 +23,7 @@ final class PostTypeCartRepository implements CartRepository {
 	const META_FINGERPRINT = 'wcssc_cart_fingerprint';
 	const META_LEGACY_HASH = 'wcssc_cart_hash';
 	const META_STAT_PREFIX = 'wcssc_stat_';
+	const META_ATTRIBUTES  = 'wcssc_attributes';
 
 	const STATS = array( 'views', 'loads', 'orders' );
 
@@ -161,6 +162,12 @@ final class PostTypeCartRepository implements CartRepository {
 			throw new \RuntimeException( $id->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped
 		}
 
+		if ( $cart->attributes() ) {
+			update_post_meta( (int) $id, self::META_ATTRIBUTES, wp_slash( $cart->attributes() ) );
+		} else {
+			delete_post_meta( (int) $id, self::META_ATTRIBUTES );
+		}
+
 		return $cart->with_identity( (int) $id, (string) get_post_field( 'post_name', $id ) );
 	}
 
@@ -281,6 +288,8 @@ final class PostTypeCartRepository implements CartRepository {
 			$stats[ $stat ] = (int) get_post_meta( $post->ID, self::META_STAT_PREFIX . $stat, true );
 		}
 
+		$attributes = get_post_meta( $post->ID, self::META_ATTRIBUTES, true );
+
 		try {
 			$created = new \DateTimeImmutable( $post->post_date_gmt, new \DateTimeZone( 'UTC' ) );
 		} catch ( \Exception $e ) {
@@ -296,7 +305,8 @@ final class PostTypeCartRepository implements CartRepository {
 			(string) $post->post_content,
 			$items,
 			$created,
-			$stats
+			$stats,
+			is_array( $attributes ) ? $attributes : array()
 		);
 	}
 

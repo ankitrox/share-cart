@@ -7,6 +7,7 @@
 
 namespace Ankit\WCSSC\Infrastructure;
 
+use Ankit\WCSSC\Domain\Attribution;
 use Ankit\WCSSC\Domain\CartItem;
 
 defined( 'ABSPATH' ) || exit;
@@ -106,12 +107,21 @@ class WooCartGateway {
 	/**
 	 * Remembers which stored cart the visitor loaded, for order attribution.
 	 *
-	 * @param int $cart_id Cart id.
+	 * @param int              $cart_id     Cart id.
+	 * @param Attribution|null $attribution Channel and UTM tags of the visit.
 	 */
-	public function remember_source( int $cart_id ): void {
+	public function remember_source( int $cart_id, ?Attribution $attribution = null ): void {
 		if ( $this->ensure_loaded() && WC()->session ) {
 			WC()->session->set( 'wcssc_source_cart', $cart_id );
+			WC()->session->set( 'wcssc_source_attribution', $attribution ? $attribution->to_array() : null );
 		}
+	}
+
+	/**
+	 * Channel and UTM tags of the visit that loaded the cart.
+	 */
+	public function source_attribution(): Attribution {
+		return Attribution::from_array( ( function_exists( 'WC' ) && WC()->session ) ? WC()->session->get( 'wcssc_source_attribution' ) : null );
 	}
 
 	/**
@@ -127,6 +137,7 @@ class WooCartGateway {
 	public function forget_source(): void {
 		if ( function_exists( 'WC' ) && WC()->session ) {
 			WC()->session->set( 'wcssc_source_cart', null );
+			WC()->session->set( 'wcssc_source_attribution', null );
 		}
 	}
 

@@ -22,7 +22,9 @@ npm run test:e2e         # Playwright against a real site; settings in tests/e2e
 ## Architecture rules
 
 - Composition root: `src/php/Plugin.php` boots service providers in `src/php/Providers/`. `register()` only binds factories into the `Container`; `boot()` adds hooks. New services get a binding in the relevant provider. Never instantiate services inside other services.
-- Layers: `Domain` (pure, no WordPress calls beyond tiny helpers) → `Application` services → `Infrastructure` adapters. Only `PostTypeCartRepository` knows carts are posts. Only `WooCartGateway` touches `WC()->cart`.
+- Layers: `Domain` (pure, no WordPress calls beyond tiny helpers) → `Application` services → `Infrastructure` adapters. Only `PostTypeCartRepository` knows carts are posts. Only `WooCartGateway` touches `WC()->cart`. Only `Infrastructure\Database\TableEventStore` runs SQL on the plugin's own tables.
+- Activity: `{prefix}wcssc_events` and `{prefix}wcssc_stats_daily`, defined in `Infrastructure\Database\Schema` (bump `Schema::VERSION` for table changes; `Upgrader` applies them with dbDelta). `Application\Analytics\EventRecorder` writes events only from the plugin's own hooks; reads go through `StatsService`. Never store IP addresses or email recipients in events.
+- Add-on groundwork: the free plugin exposes extension points (cart attributes, `wcssc_cart_access`, admin tabs, event types… see README "Add-on extension points") but shows nothing about a paid add-on: no Pro labels, locked UI, upsell links or notices. Bump `Plugin::API_VERSION` only for breaking changes to what add-ons use. `tests/fixtures/wcssc-extension-example.php` exercises the hooks.
 - Front-end data comes from `Frontend\ClientConfig` (one payload: `window.wcsscSettings` for classic mounts, `getSetting('wcssc_data')` in blocks).
 - Share channels are data-driven: PHP `ChannelRegistry` (option names) + JS behaviour in `src/js/channels/defaults.js`. Placements implement `Contracts\Placement` and are listed in `BlocksServiceProvider`.
 - The dialog is a state machine in the `wcssc/share` `@wordpress/data` store, registered once per page across bundles (`ensureStore`). `DialogHost` renders a single native `<dialog>` and lazy-loads `ShareDialog`. The front end deliberately avoids `@wordpress/components` (bundle size).
@@ -33,6 +35,7 @@ npm run test:e2e         # Playwright against a real site; settings in tests/e2e
 Existing sites upgrade from 2.x automatically, and links shared years ago must still open. Keep these as they are:
 - **Plugin identity:** the main file `woo-save-share-cart.php`, the constants `WCSSC_BASE*` and the text domain.
 - **Storage:** the post type `wcssc-cart`, its rewrite slug, the statuses `formed` (shared) and `publish` (saved), the meta `wcssc_cart_data` and `wcssc_cart_hash`, and the `wcssc_user` option and user.
+- **Admin:** the cart list lives under WooCommerce > Share Cart > Carts (`edit.php?post_type=wcssc-cart` URLs keep working).
 - **Settings:** every option name (`wc_wcssc_button_pos`, `wcssc_btn_txt`, `wcssc_sm_*`, `wcssc_email_*`, `wcssc_captcha_key`, `wcssc_saved_cart_title`, …).
 - **Front-end hooks:** the account endpoint `saved-carts` and `#saved-carts-table`, and the template override `single-saved-cart.php` with its variables `$cart`, `$load_url` and `$content`.
 - **APIs:** the REST routes `wcssc/v1/*` (in `Compat/LegacyRestRoutes`) and `wp/v2/wcssc-cart`, and the 2.x filters (see README).

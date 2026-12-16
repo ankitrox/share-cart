@@ -85,6 +85,14 @@ final class SharedCart {
 	private $stats;
 
 	/**
+	 * Extra data stored with the cart by extensions, keyed by namespaced names
+	 * such as "myaddon.expires_at". Values must be scalars or arrays.
+	 *
+	 * @var array<string, mixed>
+	 */
+	private $attributes;
+
+	/**
 	 * Constructor. Use the named constructors for new carts.
 	 *
 	 * @param int|null                $id          Id.
@@ -96,9 +104,10 @@ final class SharedCart {
 	 * @param CartItem[]              $items       Lines.
 	 * @param \DateTimeImmutable|null $created_at  Creation date.
 	 * @param array<string, int>      $stats       Counters.
+	 * @param array<string, mixed>    $attributes  Extra data, see attribute().
 	 * @throws \InvalidArgumentException On an invalid status.
 	 */
-	public function __construct( ?int $id, string $token, string $status, int $author_id, string $title, string $description, array $items, ?\DateTimeImmutable $created_at = null, array $stats = array() ) {
+	public function __construct( ?int $id, string $token, string $status, int $author_id, string $title, string $description, array $items, ?\DateTimeImmutable $created_at = null, array $stats = array(), array $attributes = array() ) {
 		if ( ! in_array( $status, array( self::STATUS_SHARED, self::STATUS_SAVED ), true ) ) {
 			throw new \InvalidArgumentException( 'Unknown cart status.' );
 		}
@@ -119,6 +128,7 @@ final class SharedCart {
 		);
 		$this->created_at  = $created_at;
 		$this->stats       = $stats;
+		$this->attributes  = $attributes;
 	}
 
 	/**
@@ -271,5 +281,49 @@ final class SharedCart {
 	 */
 	public function stat( string $stat ): int {
 		return isset( $this->stats[ $stat ] ) ? (int) $this->stats[ $stat ] : 0;
+	}
+
+	/**
+	 * Extra data stored by an extension.
+	 *
+	 * @param string $key      Name, prefixed with the extension's namespace.
+	 * @param mixed  $fallback Value when it is not set.
+	 * @return mixed
+	 */
+	public function attribute( string $key, $fallback = null ) {
+		return array_key_exists( $key, $this->attributes ) ? $this->attributes[ $key ] : $fallback;
+	}
+
+	/**
+	 * All extra data.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public function attributes(): array {
+		return $this->attributes;
+	}
+
+	/**
+	 * Copy with an attribute set, or removed when $value is null. Save the copy
+	 * through the repository to store it.
+	 *
+	 * @param string $key   Name.
+	 * @param mixed  $value Scalar or array, null to remove.
+	 * @throws \InvalidArgumentException When the value cannot be stored.
+	 */
+	public function with_attribute( string $key, $value ): self {
+		if ( '' === $key || ( null !== $value && ! is_scalar( $value ) && ! is_array( $value ) ) ) {
+			throw new \InvalidArgumentException( 'Attributes need a name and a scalar or array value.' );
+		}
+
+		$copy = clone $this;
+
+		if ( null === $value ) {
+			unset( $copy->attributes[ $key ] );
+		} else {
+			$copy->attributes[ $key ] = $value;
+		}
+
+		return $copy;
 	}
 }

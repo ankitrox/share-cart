@@ -10,6 +10,7 @@ namespace Ankit\WCSSC\Frontend;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
+use Ankit\WCSSC\Domain\Attribution;
 use Ankit\WCSSC\Domain\SharedCart;
 use Ankit\WCSSC\Infrastructure\PostType;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
@@ -107,10 +108,39 @@ final class SharedCartPage implements Hookable {
 		}
 
 		$this->rendering = true;
-		$html            = $this->render( $cart, (string) $content );
+		$access          = $this->share->check_access( $cart, 'view' );
+		$html            = true === $access ? $this->render( $cart, (string) $content ) : $this->denied( $cart, $access );
 		$this->rendering = false;
 
 		return $html;
+	}
+
+	/**
+	 * Content shown when an extension blocks access to a cart.
+	 *
+	 * @param SharedCart $cart  Cart.
+	 * @param \WP_Error  $error Reason.
+	 */
+	private function denied( SharedCart $cart, \WP_Error $error ): string {
+		$html = '<div class="woocommerce wcssc-shared-cart wcssc-shared-cart--denied"><p class="woocommerce-info">' . esc_html( $error->get_error_message() ) . '</p></div>';
+
+		/**
+		 * Filters what visitors see when access to a cart is blocked, e.g. a password form.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param string     $html  HTML.
+		 * @param \WP_Error  $error Reason, from the wcssc_cart_access filter.
+		 * @param SharedCart $cart  Cart.
+		 */
+		return (string) apply_filters( 'wcssc_cart_access_denied_content', $html, $error, $cart );
+	}
+
+	/**
+	 * Channel and UTM tags of the current request.
+	 */
+	public function request_attribution(): Attribution {
+		return Attribution::from_query( wp_unslash( $_GET ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- read-only tracking parameters, sanitized by Attribution.
 	}
 
 	/**
@@ -136,11 +166,40 @@ final class SharedCartPage implements Hookable {
 
 		// Variables available to the template. $cart and $load_url keep their 2.x meaning.
 		$cart        = $this->legacy_items( $shared_cart );
-		$load_url    = $this->share->load_url( $shared_cart );
+		$load_url    = $this->share->load_url( $shared_cart, $this->request_attribution() );
 		$unavailable = count( $shared_cart->items() ) - count( $cart );
 
+		/**
+		 * Filters extra variables for the shared cart template, available as $template_vars.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param array<string, mixed> $template_vars Extra variables.
+		 * @param SharedCart           $shared_cart   Cart.
+		 */
+		$template_vars = (array) apply_filters( 'wcssc_shared_cart_template_vars', array(), $shared_cart );
+
 		ob_start();
+
+		/**
+		 * Fires before the shared cart template, also with theme overrides.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param SharedCart $shared_cart Cart.
+		 */
+		do_action( 'wcssc_before_shared_cart', $shared_cart );
+
 		include $template;
+
+		/**
+		 * Fires after the shared cart template, also with theme overrides.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param SharedCart $shared_cart Cart.
+		 */
+		do_action( 'wcssc_after_shared_cart', $shared_cart );
 
 		return (string) ob_get_clean();
 	}
@@ -217,7 +276,7 @@ final class SharedCartPage implements Hookable {
 	public function open_graph(): void {
 		$cart = $this->current();
 
-		if ( ! $cart || ! $this->settings->open_graph_enabled() ) {
+		if ( ! $cart || ! $this->settings->open_graph_enabled() || true !== $this->share->check_access( $cart, 'view' ) ) {
 			return;
 		}
 
@@ -257,7 +316,21 @@ final class SharedCartPage implements Hookable {
 			return;
 		}
 
+		if ( true !== $this->share->check_access( $cart, 'view' ) ) {
+			return;
+		}
+
 		$this->carts->increment_stat( (int) $cart->id(), 'views' );
+
+		/**
+		 * Fires when a person (not a bot) opens a cart link.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param SharedCart  $cart        Cart.
+		 * @param Attribution $attribution Channel and UTM tags of the link.
+		 */
+		do_action( 'wcssc_cart_viewed', $cart, $this->request_attribution() );
 	}
 
 	/**

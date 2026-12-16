@@ -1,5 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { useSelect, useDispatch } from '@wordpress/data';
+import { applyFilters } from '@wordpress/hooks';
 import { STORE_NAME, STATUS, VIEW } from '../data';
 import Dialog from './Dialog';
 import Notice from './Notice';
@@ -21,6 +22,16 @@ export default function ShareDialog() {
 		};
 	}, [] );
 	const actions = useDispatch( STORE_NAME );
+
+	/**
+	 * Extra dialog views, keyed by view id: { title, Component }. Open one with
+	 * wp.data.dispatch( 'wcssc/share' ).setView( id ); Component receives { cart }.
+	 */
+	const extraViews = applyFilters( 'wcssc.dialog.views', {} ) || {};
+	const extraView =
+		view && Object.prototype.hasOwnProperty.call( extraViews, view )
+			? extraViews[ view ]
+			: null;
 
 	let body = null;
 
@@ -47,7 +58,10 @@ export default function ShareDialog() {
 			</>
 		);
 	} else if ( status === STATUS.READY && cart ) {
-		if ( view === VIEW.EMAIL ) {
+		if ( extraView && extraView.Component ) {
+			const ExtraComponent = extraView.Component;
+			body = <ExtraComponent cart={ cart } />;
+		} else if ( view === VIEW.EMAIL ) {
 			body = <EmailForm />;
 		} else if ( view === VIEW.SAVE ) {
 			body = <SaveForm />;
@@ -63,7 +77,11 @@ export default function ShareDialog() {
 
 	return (
 		<Dialog
-			title={ titles[ view ] || __( 'Share your cart', 'wcssc' ) }
+			title={
+				( extraView && extraView.title ) ||
+				titles[ view ] ||
+				__( 'Share your cart', 'wcssc' )
+			}
 			onClose={ actions.close }
 		>
 			{ body }

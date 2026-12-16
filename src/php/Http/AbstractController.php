@@ -76,7 +76,7 @@ abstract class AbstractController extends \WP_REST_Controller implements Hookabl
 	protected function cart_payload( SharedCart $cart ): array {
 		$created = $cart->created_at();
 
-		return array(
+		$payload = array(
 			'id'          => $cart->is_saved() ? $cart->id() : null,
 			'token'       => $cart->token(),
 			'title'       => $this->share->display_title( $cart ),
@@ -87,6 +87,16 @@ abstract class AbstractController extends \WP_REST_Controller implements Hookabl
 			'line_count'  => count( $cart->items() ),
 			'created'     => $created ? $created->format( DATE_ATOM ) : null,
 		);
+
+		/**
+		 * Filters a cart in wcssc/v2 responses, e.g. to add a short link or QR code URL.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param array<string, mixed> $payload Response data.
+		 * @param SharedCart           $cart    Cart.
+		 */
+		return (array) apply_filters( 'wcssc_rest_cart_response', $payload, $cart );
 	}
 
 	/**

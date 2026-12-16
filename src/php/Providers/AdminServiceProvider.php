@@ -7,20 +7,28 @@
 
 namespace Ankit\WCSSC\Providers;
 
+use Ankit\WCSSC\Admin\ActivityFormatter;
 use Ankit\WCSSC\Admin\AdminHooks;
+use Ankit\WCSSC\Admin\AdminMenu;
+use Ankit\WCSSC\Admin\AdminTabs;
+use Ankit\WCSSC\Admin\CartMetaBoxes;
+use Ankit\WCSSC\Admin\OverviewPage;
+use Ankit\WCSSC\Application\Analytics\StatsService;
 use Ankit\WCSSC\Admin\SettingsSchema;
 use Ankit\WCSSC\Channels\ChannelRegistry;
 use Ankit\WCSSC\Container;
 use Ankit\WCSSC\Contracts\CaptchaVerifier;
 use Ankit\WCSSC\Contracts\CartRepository;
+use Ankit\WCSSC\Contracts\EventStore;
 use Ankit\WCSSC\Contracts\ServiceProvider;
+use Ankit\WCSSC\Infrastructure\SettingsRepository;
 use Ankit\WCSSC\Placements\PlacementRegistry;
 use Ankit\WCSSC\Privacy\PrivacyHandler;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Settings, notices, list columns and privacy tools.
+ * Share Cart page, settings, notices, list columns, cart boxes and privacy tools.
  */
 final class AdminServiceProvider implements ServiceProvider {
 
@@ -43,7 +51,26 @@ final class AdminServiceProvider implements ServiceProvider {
 				$c->get( CartRepository::class )
 			)
 		);
-		$c->set( PrivacyHandler::class, static fn( Container $c ) => new PrivacyHandler( $c->get( CartRepository::class ) ) );
+		$c->set( AdminTabs::class, static fn() => new AdminTabs() );
+		$c->set( ActivityFormatter::class, static fn( Container $c ) => new ActivityFormatter( $c->get( CartRepository::class ) ) );
+		$c->set(
+			OverviewPage::class,
+			static fn( Container $c ) => new OverviewPage(
+				$c->get( StatsService::class ),
+				$c->get( ActivityFormatter::class ),
+				$c->get( SettingsRepository::class )
+			)
+		);
+		$c->set( AdminMenu::class, static fn( Container $c ) => new AdminMenu( $c->get( AdminTabs::class ), $c->get( OverviewPage::class ) ) );
+		$c->set(
+			CartMetaBoxes::class,
+			static fn( Container $c ) => new CartMetaBoxes(
+				$c->get( CartRepository::class ),
+				$c->get( StatsService::class ),
+				$c->get( ActivityFormatter::class )
+			)
+		);
+		$c->set( PrivacyHandler::class, static fn( Container $c ) => new PrivacyHandler( $c->get( CartRepository::class ), $c->get( EventStore::class ) ) );
 	}
 
 	/**
@@ -54,6 +81,8 @@ final class AdminServiceProvider implements ServiceProvider {
 
 		if ( is_admin() ) {
 			$c->get( AdminHooks::class )->register();
+			$c->get( AdminMenu::class )->register();
+			$c->get( CartMetaBoxes::class )->register();
 		}
 	}
 }

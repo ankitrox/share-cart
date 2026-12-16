@@ -8,6 +8,7 @@
 namespace Ankit\WCSSC\Application;
 
 use Ankit\WCSSC\Contracts\CartRepository;
+use Ankit\WCSSC\Domain\Attribution;
 use Ankit\WCSSC\Domain\CartException;
 use Ankit\WCSSC\Domain\SharedCart;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
@@ -87,7 +88,10 @@ class ShareCartService {
 		}
 
 		$cart = $this->carts->save(
-			SharedCart::new_shared( $items, $author, $this->settings->shared_cart_title(), $this->tokens->generate() )
+			self::prepare(
+				SharedCart::new_shared( $items, $author, $this->settings->shared_cart_title(), $this->tokens->generate() ),
+				'share'
+			)
 		);
 
 		/**
@@ -100,6 +104,49 @@ class ShareCartService {
 		do_action( 'wcssc_cart_shared', $cart );
 
 		return $cart;
+	}
+
+	/**
+	 * Lets extensions add attributes to a new cart before it is stored.
+	 *
+	 * @param SharedCart $cart    New cart.
+	 * @param string     $context share or save.
+	 */
+	public static function prepare( SharedCart $cart, string $context ): SharedCart {
+		/**
+		 * Filters a new cart before it is stored, e.g. to add attributes.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param SharedCart $cart    Cart (immutable: return a modified copy).
+		 * @param string     $context share or save.
+		 */
+		$prepared = apply_filters( 'wcssc_prepare_cart', $cart, $context );
+
+		return $prepared instanceof SharedCart ? $prepared : $cart;
+	}
+
+	/**
+	 * Whether a cart may be viewed or loaded right now.
+	 *
+	 * @param SharedCart $cart    Cart.
+	 * @param string     $context view or load.
+	 * @return true|\WP_Error
+	 */
+	public function check_access( SharedCart $cart, string $context ) {
+		/**
+		 * Filters access to a cart. Return a WP_Error to block it, e.g. for expired
+		 * or password-protected links. Its message is shown to the visitor.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param true|\WP_Error $access  Access.
+		 * @param SharedCart     $cart    Cart.
+		 * @param string         $context view or load.
+		 */
+		$access = apply_filters( 'wcssc_cart_access', true, $cart, $context );
+
+		return is_wp_error( $access ) ? $access : true;
 	}
 
 	/**
@@ -134,7 +181,15 @@ class ShareCartService {
 	 * @param SharedCart $cart Cart.
 	 */
 	public function url( SharedCart $cart ): string {
-		return $this->carts->url( $cart );
+		/**
+		 * Filters the public URL of a cart, e.g. to use a short link.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param string     $url  URL.
+		 * @param SharedCart $cart Cart.
+		 */
+		return (string) apply_filters( 'wcssc_cart_url', $this->carts->url( $cart ), $cart );
 	}
 
 	/**
@@ -143,9 +198,15 @@ class ShareCartService {
 	 * Plain GET link like WooCommerce's own ?add-to-cart= links: no nonce, so it
 	 * keeps working on cached pages.
 	 *
-	 * @param SharedCart $cart Cart.
+	 * The channel and UTM tags of the visit are passed on, so the order can be
+	 * attributed to them.
+	 *
+	 * @param SharedCart       $cart        Cart.
+	 * @param Attribution|null $attribution Channel and UTM tags of the current visit.
 	 */
-	public function load_url( SharedCart $cart ): string {
-		return add_query_arg( 'wcssc_load', '1', $this->url( $cart ) );
+	public function load_url( SharedCart $cart, ?Attribution $attribution = null ): string {
+		$args = array_merge( $attribution ? $attribution->to_query() : array(), array( 'wcssc_load' => '1' ) );
+
+		return add_query_arg( array_map( 'rawurlencode', $args ), $this->carts->url( $cart ) );
 	}
 }

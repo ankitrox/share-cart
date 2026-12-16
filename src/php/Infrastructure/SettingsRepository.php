@@ -205,4 +205,25 @@ final class SettingsRepository {
 	public function open_graph_enabled(): bool {
 		return $this->flag( 'wcssc_open_graph', true );
 	}
+
+	/**
+	 * Whether cart activity (shares, views, loads, orders) is recorded.
+	 */
+	public function record_events(): bool {
+		return $this->flag( 'wcssc_record_events', true );
+	}
+
+	/**
+	 * Days raw activity is kept before only daily totals remain. At least 30.
+	 */
+	public function events_retention_days(): int {
+		/**
+		 * Filters how long raw events are kept, in days.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param int $days Days.
+		 */
+		return max( 30, (int) apply_filters( 'wcssc_events_retention_days', 365 ) );
+	}
 }

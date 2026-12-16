@@ -47,4 +47,20 @@ class SharedCartTest extends TestCase {
 		$this->expectException( \InvalidArgumentException::class );
 		new SharedCart( null, 't', 'draft', 1, '', '', array() );
 	}
+
+	public function test_attributes_are_immutable_and_removable(): void {
+		$cart = SharedCart::new_shared( array( new CartItem( 1, 1 ) ), 1, 'T', 'a' );
+		$with = $cart->with_attribute( 'addon.expires_at', '2026-12-31' );
+
+		$this->assertNull( $cart->attribute( 'addon.expires_at' ) );
+		$this->assertSame( '2026-12-31', $with->attribute( 'addon.expires_at' ) );
+		$this->assertSame( 'none', $with->attribute( 'addon.missing', 'none' ) );
+		$this->assertSame( array(), $with->with_attribute( 'addon.expires_at', null )->attributes() );
+		$this->assertSame( array( 'addon.expires_at' => '2026-12-31' ), $with->with_identity( 5, 'b' )->attributes() );
+	}
+
+	public function test_attributes_reject_objects(): void {
+		$this->expectException( \InvalidArgumentException::class );
+		SharedCart::new_shared( array(), 1, 'T', 'a' )->with_attribute( 'addon.x', new \stdClass() );
+	}
 }

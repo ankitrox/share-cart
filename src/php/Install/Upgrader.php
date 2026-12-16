@@ -9,6 +9,7 @@ namespace Ankit\WCSSC\Install;
 
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
+use Ankit\WCSSC\Infrastructure\Database\Schema;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -49,6 +50,9 @@ final class Upgrader implements Hookable {
 	 * Runs pending upgrade steps and flushes rewrite rules when asked to.
 	 */
 	public function maybe_upgrade(): void {
+		// Own tables are versioned separately so add-ons can rely on them.
+		Schema::maybe_install();
+
 		$installed = (string) get_option( self::OPTION, '' );
 
 		if ( version_compare( $installed, WCSSC_VERSION, '<' ) ) {

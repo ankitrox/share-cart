@@ -23,7 +23,8 @@ test.describe( 'Classic cart', () => {
 		await page.keyboard.press( 'Escape' );
 
 		// WooCommerce re-renders the cart table over AJAX; the button must come back.
-		await page.locator( 'input.qty' ).first().fill( '2' );
+		// Some themes print a hidden copy of each quantity field for small screens.
+		await page.locator( 'input.qty:visible' ).first().fill( '2' );
 		await page.locator( 'button[name="update_cart"]' ).click();
 		await page.waitForResponse(
 			( res ) =>

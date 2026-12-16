@@ -58,7 +58,8 @@ final class FrontendServiceProvider implements ServiceProvider {
 			static fn( Container $c ) => new LoadCartHandler(
 				$c->get( CartRepository::class ),
 				$c->get( LoadCartService::class ),
-				$c->get( WooCartGateway::class )
+				$c->get( WooCartGateway::class ),
+				$c->get( ShareCartService::class )
 			)
 		);
 		$c->set(

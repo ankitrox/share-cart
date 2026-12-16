@@ -64,6 +64,7 @@ final class AdminHooks implements Hookable {
 		add_filter( 'manage_' . PostType::NAME . '_posts_columns', array( $this, 'columns' ) );
 		add_action( 'manage_' . PostType::NAME . '_posts_custom_column', array( $this, 'column' ), 10, 2 );
 		add_action( 'woocommerce_update_options_wcssc', array( $this, 'after_save' ) );
+		add_filter( 'post_row_actions', array( $this, 'row_actions' ), 10, 2 );
 	}
 
 	/**
@@ -157,7 +158,44 @@ final class AdminHooks implements Hookable {
 			$columns['date'] = $date;
 		}
 
-		return $columns;
+		/**
+		 * Filters the columns of the cart list. Render added columns with the
+		 * manage_wcssc-cart_posts_custom_column action.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param array<string, string> $columns Columns.
+		 */
+		return (array) apply_filters( 'wcssc_cart_list_columns', $columns );
+	}
+
+	/**
+	 * Row actions of the cart list.
+	 *
+	 * @param array    $actions Actions.
+	 * @param \WP_Post $post    Post.
+	 * @return array
+	 */
+	public function row_actions( $actions, $post ) {
+		if ( ! $post instanceof \WP_Post || PostType::NAME !== $post->post_type ) {
+			return $actions;
+		}
+
+		$cart = $this->carts->find( (int) $post->ID );
+
+		if ( ! $cart ) {
+			return $actions;
+		}
+
+		/**
+		 * Filters the row actions of a cart in the cart list.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param array<string, string> $actions Action links keyed by id.
+		 * @param SharedCart            $cart    Cart.
+		 */
+		return (array) apply_filters( 'wcssc_cart_row_actions', $actions, $cart );
 	}
 
 	/**

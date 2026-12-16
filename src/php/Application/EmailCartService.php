@@ -66,7 +66,7 @@ class EmailCartService {
 			/* translators: %s: site name. */
 			: sprintf( __( 'A cart from %s was shared with you', 'wcssc' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) );
 
-		$body    = $this->body( $this->carts->url( $cart ) );
+		$body    = $this->body( add_query_arg( 'via', 'email', $this->carts->url( $cart ) ) );
 		$headers = array( 'Content-Type: text/plain; charset=UTF-8' );
 
 		if ( '' !== $this->settings->email_from() ) {

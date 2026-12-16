@@ -60,6 +60,29 @@ export function buildShareUrl( template, url, shareText = '' ) {
 }
 
 /**
+ * Cart URL tagged with the channel it is shared through (?via=whatsapp), so
+ * visits and orders can be attributed to the channel. Old links without it
+ * keep working.
+ *
+ * @param {string} url       Cart URL.
+ * @param {string} channelId Channel id.
+ * @return {string} URL.
+ */
+export function channelUrl( url, channelId ) {
+	if ( ! url || ! channelId ) {
+		return url;
+	}
+
+	try {
+		const tagged = new URL( url );
+		tagged.searchParams.set( 'via', channelId );
+		return tagged.toString();
+	} catch {
+		return url;
+	}
+}
+
+/**
  * Channels that can be shown on this device, in server order.
  *
  * @param {Array<{id: string, type: string}>} channels Channel configs.

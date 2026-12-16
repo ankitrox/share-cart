@@ -4,6 +4,7 @@ import {
 	registerChannel,
 	availableChannels,
 	getChannelBehaviour,
+	channelUrl,
 } from '../registry';
 
 describe( 'channel registry', () => {
@@ -36,5 +37,24 @@ describe( 'channel registry', () => {
 		const behaviour = getChannelBehaviour( 'test-merge' );
 		expect( behaviour.inline ).toBe( true );
 		expect( typeof behaviour.onSelect ).toBe( 'function' );
+	} );
+} );
+
+describe( 'channelUrl', () => {
+	it( 'adds the channel as ?via=', () => {
+		expect(
+			channelUrl( 'https://shop.test/wcssc-cart/abc/', 'whatsapp' )
+		).toBe( 'https://shop.test/wcssc-cart/abc/?via=whatsapp' );
+	} );
+
+	it( 'keeps other query arguments and replaces an old channel', () => {
+		expect(
+			channelUrl( 'https://shop.test/?wcssc-cart=abc&via=x', 'facebook' )
+		).toBe( 'https://shop.test/?wcssc-cart=abc&via=facebook' );
+	} );
+
+	it( 'returns the URL unchanged when it cannot be parsed', () => {
+		expect( channelUrl( 'not a url', 'x' ) ).toBe( 'not a url' );
+		expect( channelUrl( '', 'x' ) ).toBe( '' );
 	} );
 } );

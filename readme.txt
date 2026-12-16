@@ -76,9 +76,12 @@ Translations are managed on [translate.wordpress.org](https://translate.wordpres
 * New: the share button works in the Cart and Checkout blocks, the Mini-Cart block and the classic mini cart widget.
 * New: "Share Cart" block and `[wcssc_share_cart]` shortcode.
 * New: Telegram, LinkedIn and native device sharing. Twitter is now X. Skype was removed (the service was shut down).
-* New: link previews (Open Graph), view/load/order statistics, optional expiry of old share links.
+* New: WooCommerce > Share Cart page with an overview of the last 30 days: links shared and opened, carts loaded, orders and revenue from shared carts, top carts and recent activity. Each cart shows its own activity.
+* New: shared links record the channel they were shared through and any UTM tags, so orders can be attributed to them. No IP addresses are stored, and recording can be turned off.
+* New: link previews (Open Graph), view/load/order counters, optional expiry of old share links.
 * New: Cloudflare Turnstile, server-side captcha verification and email rate limiting.
-* New: privacy export/erase for saved carts and an opt-in "delete data on uninstall".
+* New: privacy export/erase for saved carts and cart activity, and an opt-in "delete data on uninstall".
+* Developers: hooks to extend carts, access, the share dialog, activity and the admin page (see the plugin's README on GitHub).
 * Improvement: shared links use random tokens; sharing the same cart again returns the same link.
 * Improvement: the dialog no longer loads Bootstrap, React or Font Awesome from a CDN; the page only loads the plugin where a button is shown.
 * Improvement: "Load cart" links work on cached pages, skip products that are no longer available and tell the shopper.

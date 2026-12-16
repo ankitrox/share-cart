@@ -51,13 +51,26 @@ final class SettingsSchema {
 	 * @return array<string, string>
 	 */
 	public function sections(): array {
-		return array(
+		$core = array(
 			''          => __( 'General', 'wcssc' ),
 			'email'     => __( 'Email', 'wcssc' ),
 			'save-cart' => __( 'Saved carts', 'wcssc' ),
 			'security'  => __( 'Security', 'wcssc' ),
 			'advanced'  => __( 'Advanced', 'wcssc' ),
 		);
+
+		/**
+		 * Filters the settings sections. Fields of a new section come from the
+		 * wcssc_settings_fields_{section} filter (dashes become underscores).
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param array<string, string> $sections Labels keyed by section id.
+		 */
+		$sections = (array) apply_filters( 'wcssc_settings_sections', $core );
+
+		// The built-in sections always stay.
+		return array_merge( $core, $sections );
 	}
 
 	/**
@@ -78,9 +91,13 @@ final class SettingsSchema {
 				return apply_filters( 'wcssc_settings_fields_security', $this->security_fields() );
 			case 'advanced':
 				return apply_filters( 'wcssc_settings_fields_advanced', $this->advanced_fields() );
-			default:
+			case '':
+			case 'general':
 				/** This filter is documented since 2.0.0. */
 				return apply_filters( 'wcssc_settings_fields_general', $this->general_fields() );
+			default:
+				// Sections added with the wcssc_settings_sections filter.
+				return (array) apply_filters( 'wcssc_settings_fields_' . str_replace( '-', '_', sanitize_key( $section ) ), array() );
 		}
 	}
 
@@ -337,8 +354,16 @@ final class SettingsSchema {
 				'default' => 'yes',
 			),
 			array(
+				'name'     => __( 'Activity', 'wcssc' ),
+				'desc'     => __( 'Record cart activity (links shared, views, loads and orders) for the Share Cart overview', 'wcssc' ),
+				'type'     => 'checkbox',
+				'id'       => 'wcssc_record_events',
+				'default'  => 'yes',
+				'desc_tip' => __( 'No IP addresses are stored. Visitors are counted with an anonymous id that changes every day.', 'wcssc' ),
+			),
+			array(
 				'name'    => __( 'Uninstall', 'wcssc' ),
-				'desc'    => __( 'Delete all carts and settings when the plugin is deleted', 'wcssc' ),
+				'desc'    => __( 'Delete all carts, activity and settings when the plugin is deleted', 'wcssc' ),
 				'type'    => 'checkbox',
 				'id'      => 'wcssc_delete_data_on_uninstall',
 				'default' => 'no',

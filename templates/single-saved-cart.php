@@ -12,6 +12,7 @@
  * @var string                     $load_url    URL that loads this cart into the visitor's cart.
  * @var int                        $unavailable Number of lines whose product no longer exists.
  * @var \Ankit\WCSSC\Domain\SharedCart $shared_cart The cart.
+ * @var array                      $template_vars Extra variables from the wcssc_shared_cart_template_vars filter.
  *
  * @package Ankit\WCSSC
  * @version 3.0.0
@@ -103,6 +104,17 @@ $wcssc_total = 0.0;
 				?>
 			</p>
 		<?php endif; ?>
+
+		<?php
+		/**
+		 * Fires below the product table of a shared cart.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param \Ankit\WCSSC\Domain\SharedCart $shared_cart Cart.
+		 */
+		do_action( 'wcssc_after_shared_cart_items', $shared_cart );
+		?>
 
 		<p class="wcssc-shared-cart__note"><?php esc_html_e( 'Prices and availability are current and may differ from when the cart was shared.', 'wcssc' ); ?></p>
 

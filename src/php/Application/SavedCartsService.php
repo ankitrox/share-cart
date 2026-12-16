@@ -80,7 +80,10 @@ class SavedCartsService {
 		}
 
 		$cart = $this->carts->save(
-			SharedCart::new_saved( $items, $user_id, mb_substr( $title, 0, 100 ), mb_substr( trim( $description ), 0, 1000 ), $this->tokens->generate() )
+			ShareCartService::prepare(
+				SharedCart::new_saved( $items, $user_id, mb_substr( $title, 0, 100 ), mb_substr( trim( $description ), 0, 1000 ), $this->tokens->generate() ),
+				'save'
+			)
 		);
 
 		/**

@@ -20,6 +20,8 @@ module.exports = {
 		'cart-blocks': path.resolve( __dirname, 'src/js/entries/cart-blocks.js' ),
 		// Editor registration for the inner block and the standalone block.
 		'blocks-editor': path.resolve( __dirname, 'src/js/entries/blocks-editor.js' ),
+		// Styles of WooCommerce > Share Cart.
+		admin: path.resolve( __dirname, 'src/js/entries/admin.js' ),
 	},
 	output: {
 		...config.output,

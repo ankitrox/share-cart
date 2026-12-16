@@ -1,12 +1,33 @@
 import { __ } from '@wordpress/i18n';
 import { useDispatch } from '@wordpress/data';
+import { applyFilters } from '@wordpress/hooks';
 import { STORE_NAME } from '../../data';
 import { getConfig } from '../../config';
-import { availableChannels, buildShareUrl } from '../../channels/registry';
+import {
+	availableChannels,
+	buildShareUrl,
+	channelUrl,
+} from '../../channels/registry';
 import { icons } from '../../channels/icons';
 
 const iconFor = ( channel ) =>
 	channel.behaviour.icon || icons[ channel.id ] || icons.fallback;
+
+/**
+ * URL shared through a channel. Extensions can change it, e.g. for short links:
+ * wp.hooks.addFilter( 'wcssc.shareUrl', 'my-plugin', ( url, channelId, cart ) => url ).
+ *
+ * @param {Object} cart      Cart payload.
+ * @param {string} channelId Channel id.
+ * @return {string} URL.
+ */
+const shareUrlFor = ( cart, channelId ) =>
+	applyFilters(
+		'wcssc.shareUrl',
+		channelUrl( cart.url, channelId ),
+		channelId,
+		cart
+	);
 
 export default function ChannelsView( { cart } ) {
 	const actions = useDispatch( STORE_NAME );
@@ -15,6 +36,10 @@ export default function ChannelsView( { cart } ) {
 	const inline = all.filter( ( channel ) => channel.behaviour.inline );
 	const list = all.filter( ( channel ) => ! channel.behaviour.inline );
 	const context = { cart, shareText, actions };
+	const contextFor = ( channel ) => ( {
+		...context,
+		cart: { ...cart, url: shareUrlFor( cart, channel.id ) },
+	} );
 
 	return (
 		<div className="wcssc-channels">
@@ -64,7 +89,7 @@ export default function ChannelsView( { cart } ) {
 									data-wcssc-channel={ channel.id }
 									href={ buildShareUrl(
 										channel.url,
-										cart.url,
+										shareUrlFor( cart, channel.id ),
 										shareText
 									) }
 									target="_blank"
@@ -80,7 +105,9 @@ export default function ChannelsView( { cart } ) {
 									data-wcssc-channel={ channel.id }
 									onClick={ () =>
 										channel.behaviour.onSelect &&
-										channel.behaviour.onSelect( context )
+										channel.behaviour.onSelect(
+											contextFor( channel )
+										)
 									}
 								>
 									{ iconFor( channel ) }
