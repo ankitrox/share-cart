@@ -1,0 +1,72 @@
+== Changelog ==
+
+Older versions of Save and Share Cart for WooCommerce. The latest changes are in readme.txt.
+
+= 2.0.8 =
+* Fix: fatal error when the vendor folder was not found.
+
+= 2.0.7 =
+* Minor internal adjustments in code.
+
+= 2.0.5 =
+* Fix: after creating the shared cart, the link showed no cart.
+
+= 2.0.4 =
+* JSX issue fixes.
+* Default user for `formed` carts.
+* Fix: Captcha is now optional.
+* Fix: CSS only for modal.
+* Performance: Optimize build.
+* Performance: Load scripts and styles only on cart and account page.
+
+= 2.0.3 =
+* Default user for `formed` carts.
+
+= 2.0.2 =
+* Fix: Captcha is now optional.
+* Fix: CSS only for modal.
+* Performance: Optimize build.
+* Performance: Load scripts and styles only on cart and account page.
+
+= 2.0.1 =
+* Add support for localization in JS.
+* Fix: Bundled products not getting added back to cart.
+
+= 2.0.0 =
+* Rewrite: Revamp entire plugin to use React.js components.
+* API: Use APIs to read/write data via plugin.
+* UI: Change the entire UI to be more intuitive.
+* Fix: Copy link to clipboard.
+* Fix: Translation domain.
+
+= 1.0.7 =
+* Hook: `wcssc_cart_saved` added in save_cart function.
+* JS: `sharebox_updated` event added for modal update.
+* Feature: Total quantity and Total price in cart template.
+
+= 1.0.6 =
+* Fix: Icon breaking on single saved cart page.
+
+= 1.0.5 =
+* Update: Fontawesome to version 5.x
+* Fix: Fix icon classes.
+
+= 1.0.4 =
+* Fix: Ajax loader displaying on non-wc pages.
+* Fix: Share cart button text not changing.
+* Feature: Copy to clipboard option.
+
+= 1.0.3 =
+* Filter to add custom shared cart single template.
+* Description field for save cart.
+
+= 1.0.2 =
+* Bug fix: Remove saved cart.
+
+= 1.0.1 =
+* Default title for saved cart pages in settings.
+* Docblock changes.
+* Code formatting.
+
+= 1.0.0 =
+* First release.
