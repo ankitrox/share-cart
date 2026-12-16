@@ -1,0 +1,16 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+parameters:
+    level: 5
+    # Filters and hooks can return anything, so runtime instanceof checks on
+    # documented types are intentional.
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - woo-save-share-cart.php
+        - uninstall.php
+        - src/php
+    scanFiles:
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
+        - vendor/php-stubs/woocommerce-stubs/woocommerce-packages-stubs.php
+    bootstrapFiles:
+        - tests/php/phpstan-bootstrap.php

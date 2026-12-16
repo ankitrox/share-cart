@@ -2,29 +2,107 @@ name: Deploy to WordPress.org
 on:
   push:
     tags:
-    - "*"
+      # Release tags only, e.g. 3.0.0 (no "v" prefix, matching the 2.x tags).
+      - "[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-wordpress-org
+  cancel-in-progress: false
+
 jobs:
-  tag:
-    name: New tag
+  verify:
+    name: Verify release
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@master
-    - uses: actions/setup-node@v4
-      name: 'Use node 16 and build assets'
-      with:
-        node-version: 16.x
-    - run: |
-        composer install --no-dev --no-interaction
-        composer dump-autoload -o
-        cd assets/js/
-        npm install
-        npm run build
-        cd ../../
-    - name: WordPress Plugin Deploy
-      uses: 10up/action-wordpress-plugin-deploy@stable
-      with:
-        generate-zip: true
-      env:
-        SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
-        SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
-        SLUG: woo-save-and-share-cart
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Tag must point to a commit on master
+        run: |
+          git fetch origin master
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/master; then
+            echo "::error::Tag ${GITHUB_REF_NAME} is not on master. Merge first, then tag master."
+            exit 1
+          fi
+
+      - name: Tag must match every version number
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          header=$(sed -nE 's/^[ *]*Version:[[:space:]]*([^[:space:]]+).*/\1/p' woo-save-share-cart.php | head -1)
+          constant=$(sed -nE "s/.*define\( *'WCSSC_VERSION', *'([^']+)'.*/\1/p" woo-save-share-cart.php | head -1)
+          stable=$(sed -nE 's/^Stable tag:[[:space:]]*([^[:space:]]+).*/\1/p' readme.txt | head -1)
+          package=$(node -p "require('./package.json').version")
+          echo "tag=${tag} header=${header} WCSSC_VERSION=${constant} Stable tag=${stable} package.json=${package}"
+          status=0
+          for pair in "Plugin header:${header}" "WCSSC_VERSION:${constant}" "readme.txt Stable tag:${stable}" "package.json:${package}"; do
+            if [ "${pair##*:}" != "${tag}" ]; then
+              echo "::error::${pair%:*} is '${pair##*:}', expected '${tag}'."
+              status=1
+            fi
+          done
+          if ! grep -qE "^= ${tag//./\\.} =" readme.txt; then
+            echo "::error::readme.txt has no changelog entry '= ${tag} ='."
+            status=1
+          fi
+          exit $status
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+          tools: composer:v2
+      - name: PHP checks
+        run: |
+          composer install --no-interaction
+          composer lint
+          composer analyse
+          composer test
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: JavaScript checks
+        run: |
+          npm ci
+          npm run lint:js
+          npm run lint:css
+          npm run test:unit
+
+  deploy:
+    name: Deploy
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "7.4"
+          tools: composer:v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install production PHP dependencies
+        run: composer install --no-dev --no-interaction --optimize-autoloader
+      - name: Build assets
+        run: |
+          npm ci
+          npm run build
+      - name: WordPress Plugin Deploy
+        id: deploy
+        uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          generate-zip: true
+        env:
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+          SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
+          SLUG: woo-save-and-share-cart
+      - name: Keep the released zip
+        uses: actions/upload-artifact@v4
+        with:
+          name: woo-save-and-share-cart-${{ github.ref_name }}
+          path: ${{ steps.deploy.outputs.zip-path }}

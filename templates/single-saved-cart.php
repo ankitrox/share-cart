@@ -1,141 +1,128 @@
 <?php
 /**
- * Single post template for saved cart.
- * You can override this template by creating
- * single-wcssc-cart.php file inside theme.
+ * Shared / saved cart page content.
+ *
+ * Override it by copying this file to yourtheme/woocommerce/single-saved-cart.php
+ * (or yourtheme/single-saved-cart.php, as in 2.x).
+ *
+ * Available variables:
+ *
+ * @var string                     $content     Cart description (saved carts).
+ * @var array                      $cart        Lines in WooCommerce cart item format; 'data' is the live WC_Product.
+ * @var string                     $load_url    URL that loads this cart into the visitor's cart.
+ * @var int                        $unavailable Number of lines whose product no longer exists.
+ * @var \Ankit\WCSSC\Domain\SharedCart $shared_cart The cart.
+ * @var array                      $template_vars Extra variables from the wcssc_shared_cart_template_vars filter.
  *
  * @package Ankit\WCSSC
- * @author Ankit Gade <ankit.gade@news.co.uk>
- * @since 2.0.0
- * @version 1.0.0
+ * @version 3.0.0
  */
 
+defined( 'ABSPATH' ) || exit;
+
+$wcssc_total = 0.0;
 ?>
+<div class="woocommerce wcssc-shared-cart">
 
-<div id="saved-cart-description">
-	<?php echo $content; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-</div>
+	<?php if ( '' !== trim( wp_strip_all_tags( $content ) ) ) : ?>
+		<div class="wcssc-shared-cart__description">
+			<?php echo wp_kses_post( wpautop( $content ) ); ?>
+		</div>
+	<?php endif; ?>
 
-<table class="shop_table shop_table_responsive cart woocommerce-cart-form__contents" cellspacing="0">
+	<?php if ( empty( $cart ) ) : ?>
+		<p class="woocommerce-info"><?php esc_html_e( 'The products in this cart are no longer available.', 'wcssc' ); ?></p>
+	<?php else : ?>
 
-	<thead>
-	<tr>
-		<th class="product-name" colspan="2"><?php esc_html_e( 'Product', 'wcssc' ); ?></th>
-		<th class="product-price"><?php esc_html_e( 'Price', 'wcssc' ); ?></th>
-		<th class="product-quantity"><?php esc_html_e( 'Quantity', 'wcssc' ); ?></th>
-		<th class="product-subtotal"><?php esc_html_e( 'Total', 'wcssc' ); ?></th>
-	</tr>
-	</thead>
-
-	<tbody>
-	<?php
-	$total_quantity = 0;
-	$total_price    = 0;
-	foreach ( $cart as $cart_item_key => $cart_item ) {
-
-		$_product   = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
-		$product_id = apply_filters( 'woocommerce_cart_item_product_id', $cart_item['product_id'], $cart_item, $cart_item_key );
-
-		if ( $_product && $_product->exists() && $cart_item['quantity'] > 0 && apply_filters( 'woocommerce_cart_item_visible', true, $cart_item, $cart_item_key ) ) {
-
-			$product_permalink = apply_filters( 'woocommerce_cart_item_permalink', $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '', $cart_item, $cart_item_key );
-			?>
-
-			<tr class="woocommerce-cart-form__cart-item">
-
-			<td class="product-thumbnail">
-				<?php
-				$thumbnail = apply_filters( 'woocommerce_cart_item_thumbnail', $_product->get_image( 'thumbnail' ), $cart_item, $cart_item_key );
-
-				if ( ! $product_permalink ) {
-					echo wp_kses_post( $thumbnail );
-				} else {
-					printf( '<a href="%s">%s</a>', esc_url( $product_permalink ), wp_kses_post( $thumbnail ) );
-				}
-				?>
-
-			</td>
-
-			<td class="product-name" data-title="<?php esc_attr_e( 'Product', 'wcssc' ); ?>">
-				<?php
-				if ( ! $product_permalink ) {
-					echo wp_kses_post( apply_filters( 'woocommerce_cart_item_name', $_product->get_name(), $cart_item, $cart_item_key ) . '&nbsp;' );
-				} else {
-					echo wp_kses_post( apply_filters( 'woocommerce_cart_item_name', sprintf( '<a href="%s">%s</a>', esc_url( $product_permalink ), $_product->get_name() ), $cart_item, $cart_item_key ) );
-				}
-
-				do_action( 'woocommerce_after_cart_item_name', $cart_item, $cart_item_key );
-
-				// Meta data.
-				echo wc_get_formatted_cart_item_data( $cart_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-				// Backorder notification.
-				if ( $_product->backorders_require_notification() && $_product->is_on_backorder( $cart_item['quantity'] ) ) {
-					echo wp_kses_post( apply_filters( 'woocommerce_cart_item_backorder_notification', '<p class="backorder_notification">' . esc_html__( 'Available on backorder', 'wcssc' ) . '</p>' ) );
-				}
-				?>
-			</td>
-
-			<td class="product-price" data-title="<?php esc_attr_e( 'Price', 'wcssc' ); ?>">
-				<?php
-				echo apply_filters( 'woocommerce_cart_item_price', WC()->cart->get_product_price( $_product ), $cart_item, $cart_item_key ); // PHPCS: XSS ok.
-				?>
-			</td>
-
-			<td class="product-quantity" data-title="<?php esc_attr_e( 'Quantity', 'wcssc' ); ?>">
-				<?php
-				if ( $_product->is_sold_individually() ) {
-					$product_quantity = 1;
-				} else {
-					$product_quantity = $cart_item['quantity'];
-				}
-
-				$total_quantity = $total_quantity + $product_quantity;
-
-				echo apply_filters( 'woocommerce_cart_item_quantity', $product_quantity, $cart_item_key, $cart_item ); // PHPCS: XSS ok.
-				?>
-			</td>
-
-			<td class="product-subtotal" data-title="<?php esc_attr_e( 'Total', 'wcssc' ); ?>">
-				<?php
-				$subtotal = apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // PHPCS: XSS ok.
-				echo $subtotal; //phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-
-				$product_price = 0;
-				if ( WC()->cart->display_prices_including_tax() ) {
-					$product_price = wc_get_price_including_tax( $_product );
-				} else {
-					$product_price = wc_get_price_excluding_tax( $_product );
-				}
-
-				$total_price = $total_price + ( $product_price * $product_quantity );
-				?>
-			</td>
-
-			</tr>
+		<table class="shop_table shop_table_responsive cart wcssc-shared-cart__table" cellspacing="0">
+			<thead>
+				<tr>
+					<th class="product-thumbnail"><span class="screen-reader-text"><?php esc_html_e( 'Image', 'wcssc' ); ?></span></th>
+					<th class="product-name"><?php esc_html_e( 'Product', 'wcssc' ); ?></th>
+					<th class="product-price"><?php esc_html_e( 'Price', 'wcssc' ); ?></th>
+					<th class="product-quantity"><?php esc_html_e( 'Quantity', 'wcssc' ); ?></th>
+					<th class="product-subtotal"><?php esc_html_e( 'Subtotal', 'wcssc' ); ?></th>
+				</tr>
+			</thead>
+			<tbody>
 			<?php
-		}
-	}
-	?>
-	<tr>
-		<td colspan="3">
-		</td>
-		<td >
-		<?php
-			echo sprintf( __( 'Total Quantity: %d', 'wcssc' ), $total_quantity );
-		?>
-		</td>
-		<td >
-		<?php
-			echo sprintf( __( 'Total Price: %s', 'wcssc' ), wc_price( $total_price ) );
-		?>
-		</td>
-	</tr>
-	</tbody>
-</table>
+			foreach ( $cart as $cart_item_key => $cart_item ) :
+				/** Product. @var WC_Product $_product */
+				$_product = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
 
-<div class="load-cart" style="text-align: right">
-	<a class="button" href="<?php echo esc_url( $load_url ); ?>" rel="nofollow">
-		<?php esc_html_e( 'Load Cart', 'wcssc' ); ?>
-	</a>
+				if ( ! $_product || ! apply_filters( 'woocommerce_cart_item_visible', true, $cart_item, $cart_item_key ) ) {
+					continue;
+				}
+
+				$wcssc_qty       = $_product->is_sold_individually() ? 1 : (int) $cart_item['quantity'];
+				$wcssc_price     = (float) wc_get_price_to_display( $_product );
+				$wcssc_total    += $wcssc_price * $wcssc_qty;
+				$wcssc_permalink = $_product->is_visible() ? $_product->get_permalink( $cart_item ) : '';
+				$wcssc_available = $_product->is_purchasable() && $_product->is_in_stock();
+				?>
+				<tr class="wcssc-shared-cart__item<?php echo $wcssc_available ? '' : ' is-unavailable'; ?>">
+					<td class="product-thumbnail">
+						<?php
+						$wcssc_thumb = $_product->get_image( 'woocommerce_thumbnail' );
+						echo $wcssc_permalink ? '<a href="' . esc_url( $wcssc_permalink ) . '">' . wp_kses_post( $wcssc_thumb ) . '</a>' : wp_kses_post( $wcssc_thumb );
+						?>
+					</td>
+					<td class="product-name" data-title="<?php esc_attr_e( 'Product', 'wcssc' ); ?>">
+						<?php
+						echo $wcssc_permalink ? '<a href="' . esc_url( $wcssc_permalink ) . '">' . esc_html( $_product->get_name() ) . '</a>' : esc_html( $_product->get_name() );
+						echo wc_get_formatted_cart_item_data( $cart_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						if ( ! $wcssc_available ) {
+							echo '<p class="wcssc-shared-cart__unavailable">' . esc_html__( 'Currently unavailable', 'wcssc' ) . '</p>';
+						}
+						?>
+					</td>
+					<td class="product-price" data-title="<?php esc_attr_e( 'Price', 'wcssc' ); ?>">
+						<?php echo wp_kses_post( wc_price( $wcssc_price ) ); ?>
+					</td>
+					<td class="product-quantity" data-title="<?php esc_attr_e( 'Quantity', 'wcssc' ); ?>">
+						<?php echo esc_html( (string) $wcssc_qty ); ?>
+					</td>
+					<td class="product-subtotal" data-title="<?php esc_attr_e( 'Subtotal', 'wcssc' ); ?>">
+						<?php echo wp_kses_post( wc_price( $wcssc_price * $wcssc_qty ) ); ?>
+					</td>
+				</tr>
+			<?php endforeach; ?>
+			</tbody>
+			<tfoot>
+				<tr class="wcssc-shared-cart__total">
+					<th colspan="4"><?php esc_html_e( 'Estimated total', 'wcssc' ); ?></th>
+					<td data-title="<?php esc_attr_e( 'Estimated total', 'wcssc' ); ?>"><?php echo wp_kses_post( wc_price( $wcssc_total ) ); ?></td>
+				</tr>
+			</tfoot>
+		</table>
+
+		<?php if ( $unavailable > 0 ) : ?>
+			<p class="woocommerce-info">
+				<?php
+				/* translators: %d: number of products. */
+				echo esc_html( sprintf( _n( '%d product in this cart no longer exists.', '%d products in this cart no longer exist.', $unavailable, 'wcssc' ), $unavailable ) );
+				?>
+			</p>
+		<?php endif; ?>
+
+		<?php
+		/**
+		 * Fires below the product table of a shared cart.
+		 *
+		 * @since 3.0.0
+		 *
+		 * @param \Ankit\WCSSC\Domain\SharedCart $shared_cart Cart.
+		 */
+		do_action( 'wcssc_after_shared_cart_items', $shared_cart );
+		?>
+
+		<p class="wcssc-shared-cart__note"><?php esc_html_e( 'Prices and availability are current and may differ from when the cart was shared.', 'wcssc' ); ?></p>
+
+		<div class="wcssc-shared-cart__actions">
+			<a class="button alt wp-element-button wcssc-load-cart" href="<?php echo esc_url( $load_url ); ?>" rel="nofollow">
+				<?php esc_html_e( 'Add these products to my cart', 'wcssc' ); ?>
+			</a>
+		</div>
+
+	<?php endif; ?>
 </div>

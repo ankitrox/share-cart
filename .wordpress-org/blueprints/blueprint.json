@@ -24,8 +24,8 @@
         {
             "step": "installPlugin",
             "pluginZipFile": {
-                "resource": "url",
-                "url": "https:\/\/downloads.wordpress.org\/plugin\/woo-save-and-share-cart.2.0.10.zip"
+                "resource": "wordpress.org\/plugins",
+                "slug": "woo-save-and-share-cart"
             },
             "options": {
                 "activate": true

@@ -1,126 +1,153 @@
 # Save and Share Cart for WooCommerce
 
-[1. Overview](#overview)
+Shoppers share their WooCommerce cart as a link (social networks, email, copy, the device share sheet) and logged-in customers save carts for later under **My Account > Saved carts**. The button works in the Cart, Checkout and Mini-Cart blocks as well as the classic cart, checkout and mini cart widget.
 
-[2. Usage/Installation](#usage)
+- [Requirements](#requirements)
+- [Development](#development)
+- [Architecture](#architecture)
+- [Extending](#extending)
+- [Backward compatibility with 2.x](#backward-compatibility-with-2x)
+- [Settings](#settings)
+- [Translations](#translations)
 
-[3. Prerequisites for plugin to work](#prerequisites)
+## Requirements
 
-[4. Plugin settings](#settings)
+WordPress 6.6+, WooCommerce 8.3+, PHP 7.4+. Node.js (current LTS, see `.nvmrc`) and Composer for development.
 
-  * [General Settings](#general)
-  * [Email settings](#email)
-  * [Save cart settings](#save-cart)
-  
-[5. Translating the plugin](#translation)
+## Development
 
+```bash
+composer install          # PHP autoloader and dev tools
+nvm use && npm install    # JS tooling (@wordpress/scripts)
+npm run build             # or: npm start (watch mode)
+```
 
+| Command | What it does |
+| --- | --- |
+| `composer lint` | PHPCS (WordPress Coding Standards, PHP 7.4 compatibility) |
+| `composer analyse` | PHPStan level 5 with WordPress and WooCommerce stubs |
+| `composer test` | PHP unit tests (no WordPress needed) |
+| `npm run lint:js` / `npm run lint:css` | ESLint / Stylelint |
+| `npm run test:unit` | JS unit tests (Vitest) |
+| `npm run test:e2e` | Playwright end-to-end tests against a real site, see [tests/README.md](tests/README.md) |
+| `npm run i18n:pot` | Regenerates `languages/wcssc.pot` |
 
-<a name="overview"></a> **Save and Share Cart for WooCommerce** is a WordPress plugin which enabled woocommerce customers to:
+Releases: push a tag. `.github/workflows/deploy.yml` builds the assets, installs production Composer dependencies and deploys to WordPress.org. `.distignore` decides what ships.
 
-* Share cart on various social media platforms like Facebook, Twitter, WhatsApp etc.
-* Email the cart to someone else.
-* Save the cart for later reference or checkout. (Only logged-in users)
+## Architecture
 
+```
+woo-save-share-cart.php      Bootstrap: constants, autoloader, activation hooks, Plugin::boot on plugins_loaded
+src/php/                     PSR-4 namespace Ankit\WCSSC\
+  Plugin.php, Container.php  Composition root and a small DI container
+  Providers/                 Service providers: register() binds services, boot() hooks them
+  Contracts/                 Interfaces: CartRepository, EventStore, Channel, Placement, CaptchaVerifier, Hookable, ServiceProvider
+  Domain/                    CartItem, Attribution (value objects), SharedCart (entity), Event, EventType, CartException
+  Infrastructure/            PostType, PostTypeCartRepository, LegacyCartNormalizer, SettingsRepository,
+                             WooCartGateway (wraps WC()->cart), RateLimiter, TokenGenerator, VisitorHasher
+  Infrastructure/Database/   Schema (own tables, dbDelta) and TableEventStore (the only SQL on them)
+  Application/               ShareCartService, SavedCartsService, LoadCartService, EmailCartService,
+                             HumanVerification, Captcha/*, OrderAttribution
+  Application/Analytics/     EventRecorder (hooks → events) and StatsService (read side)
+  Channels/                  ChannelRegistry + UrlChannel / ActionChannel (Facebook, X, WhatsApp, email, copy, save...)
+  Placements/                Where the button appears: classic cart/checkout, mini cart, Cart/Checkout blocks
+  Blocks/                    WooCommerce Blocks IntegrationInterface (loads the inner block script)
+  Http/                      wcssc/v2 REST controllers
+  Frontend/                  Assets, ClientConfig, MountPoint, SharedCartPage, LoadCartHandler, AccountPage, Shortcode
+  Admin/                     WooCommerce > Share Cart page (AdminMenu, AdminTabs, OverviewPage), cart boxes,
+                             settings tab (SettingsSchema + SettingsPage), notices, list columns
+  Compat/                    2.x REST routes, wp/v2/wcssc-cart controller, WooCommerce feature declarations
+  Install/                   Activation and versioned upgrades
+  Maintenance/               Action Scheduler jobs: legacy cart migration, expired link clean-up,
+                             daily stats rollup, raw event pruning
+  Privacy/                   Personal data exporter and eraser
+src/js/
+  entries/frontend.js        Mounts buttons into .wcssc-mount elements (also ones added later by AJAX) and My Account
+  entries/cart-blocks.js     registerCheckoutBlock() for the "Share Cart Button" inner block
+  entries/blocks-editor.js   Editor registration of the inner block and the standalone "Share Cart" block
+  entries/admin.js           Styles of WooCommerce > Share Cart
+  data/                      @wordpress/data store "wcssc/share": the dialog state machine
+  api/                       fetch-based client for wcssc/v2 (no REST nonce for guests, so cached pages work)
+  channels/                  Channel behaviours and icons; window.wcssc.registerChannel() for extensions
+  components/                ShareButton, DialogHost (lazy-loads ShareDialog), views, SavedCarts
+blocks/                      block.json of the inner block and the standalone block
+templates/single-saved-cart.php   Shared cart page (overridable from the theme)
+```
 
-Save and share cart can be useful in following situations:
+### Request flows
 
-1. It allows customers to share cart with other people with similar interest.
+- **Share**: the button opens the dialog → `POST wcssc/v2/share` → `ShareCartService` reads the session cart through `WooCartGateway`, returns the existing link for identical contents or stores a new `formed` cart with a random token.
+- **Open a link**: `/wcssc-cart/<token>/` → `SharedCartPage` renders the template with live prices.
+- **Load**: `/wcssc-cart/<token>/?wcssc_load=1` → `LoadCartHandler` → `LoadCartService` replaces (or merges) the visitor's cart, skips unavailable products, redirects to the cart. No nonce, like WooCommerce's `?add-to-cart=`, so it works on cached pages.
+- **Save**: `POST wcssc/v2/carts` (logged in) → a `publish` cart owned by the customer, listed by `GET wcssc/v2/carts` and deleted with `DELETE wcssc/v2/carts/<id>`.
+- **Email**: `POST wcssc/v2/email` with the cart token. The body comes from the settings template, and the link is built on the server.
 
-2. Other people can perform checkout directly after viewing shared cart. No more hustle of finding,viewing and adding products to the cart.
+- **Attribution**: channel links carry `?via=<channel>` (and any `utm_*` tags pass through). The shared page copies them onto its load link, `LoadCartService` stores them in the WooCommerce session with the cart id, and `OrderAttribution` saves `_wcssc_source_cart` and `_wcssc_attribution` on the order.
 
-3. Saved carts can be used as wishlist-type.
+### Activity data
 
-4. Useful to take support from customer care by sharing carts with them.
+Carts stay posts. Activity, which is written often and read in aggregate, has its own tables, created by `Install\Upgrader` through `Schema::maybe_install()` (versioned by the `wcssc_schema_version` option):
 
-5. Adding links to newsletters, ads or communications to quickly add products or sets of products to customers’ carts with one click. **Increasing sales!**
+- `{prefix}wcssc_events`: one row per share, save, delete, view, load, email, order (paid, with the order total) and refund (negative amount). Columns: `cart_id`, `event_type`, `channel`, `user_id`, `visitor_hash`, `order_id`, `amount`, `currency`, `utm_source|medium|campaign`, `meta` (JSON), `created_at` (UTC).
+- `{prefix}wcssc_stats_daily`: totals per day, cart, type, channel and currency. `StatsRollup` (hourly) fills in finished days; reports read those from here and today from the raw events, so totals are always complete. `EventsPruner` (daily) deletes raw events after 365 days (`wcssc_events_retention_days`, minimum 30) once they are rolled up.
 
-### <a name="usage"></a> Usage/Installation
+No IP address is stored: `visitor_hash` is an HMAC of IP and user agent with a key that is replaced every day. Recording can be turned off (Advanced > Activity). Activity is included in the personal data export, and erasure unlinks the user. `EventRecorder` only listens to the plugin's own hooks; reports read through `StatsService` and `GET wcssc/v2/stats` / `wcssc/v2/stats/events` (store managers).
 
-1. Clone this repository in plugnis directory of wordpress.
+### Cart and Checkout blocks
 
-2. Move to `share-cart` directory and run `composer install && composer dump-autoload -o`. This will install all dependecies and will create classmap.
+`CartBlockPlacement` registers `BlocksIntegration` on `woocommerce_blocks_cart_block_registration` (and the checkout one). The integration loads `build/cart-blocks.js`, which calls `registerCheckoutBlock()` for `wcssc/cart-share-button`. The block is locked (`"lock": { "remove": true }`) and registered with `force`, so WooCommerce renders it in existing Cart/Checkout pages without editing them, and inserts it when the page is opened in the editor. Merchants can move it within the order summary.
 
-3. `cd assets/js` and run `npm i`. This will create all the necessary build files.
+The Mini-Cart block is server-rendered (Interactivity API); `MiniCartPlacement` appends a mount point to `woocommerce/mini-cart-footer-block`.
 
-4. Go to WordPress dashboard in `Plugins > Installed plugins` and activate the plugin.
+## Extending
 
-### <a name="prerequisites"></a> Prerequisites for plugin to work
+```php
+// Add a share channel.
+add_action( 'wcssc_register_channels', function ( Ankit\WCSSC\Channels\ChannelRegistry $channels ) {
+	$channels->add( new Ankit\WCSSC\Channels\UrlChannel( 'pinterest', 'Pinterest', 'my_wcssc_pinterest', 'https://pinterest.com/pin/create/button/?url={url}&description={text}' ) );
+} );
 
-1. This plugin uses reCaptcha v2 (checkbox) for preventing attacks from bots which may abuse `Save` and `Email` features of the plugin. You must register the site with Google Recaptcha v2 (Tickbox). You can register the site for recaptcha here: https://www.google.com/recaptcha/admin/create
+// Add a placement.
+add_action( 'wcssc_register_placements', function ( Ankit\WCSSC\Placements\PlacementRegistry $placements ) { /* $placements->add( new MyPlacement() ); */ } );
 
-2. In order for email to work, `Email body` field should be filled appropriately under `Email` settings tab (Described below).
+// Replace a service (e.g. store carts in a custom table).
+add_filter( 'wcssc_service_providers', function ( array $providers ) { $providers[] = new My\Provider(); return $providers; } );
+```
 
-### <a name="settings"></a> Plugin Settings Page
+Action channels need a front-end behaviour: `window.wcssc.registerChannel( 'my-id', { icon, onSelect: ( { cart, actions } ) => {} } )`.
 
-Plugin settings options can be accessed via WooCommerce settings tab. Go to `WooCommerce > Settings > Share Cart` from your wordpress dashboard. Please note that these settings options would be accessible to only those with `shop_manager` capability in WordPress.
+Actions: `wcssc_loaded`, `wcssc_cart_shared`, `wcssc_cart_saved`, `wcssc_cart_deleted`, `wcssc_cart_viewed`, `wcssc_before_load_cart`, `wcssc_cart_loaded`, `wcssc_cart_emailed`, `wcssc_order_attributed`, `wcssc_event_recorded`, `wcssc_before_shared_cart`, `wcssc_after_shared_cart_items`, `wcssc_after_shared_cart`, `wcssc_upgraded`.
+Filters: `wcssc_client_config`, `wcssc_share_email`, `wcssc_captcha_verifier`, `wcssc_shared_cart_template`, `wcssc_shared_cart_hidden_blocks`, `wcssc_load_cart_redirect`, `wcssc_rate_limit_enabled`, `wcssc_enable_legacy_rest_routes`, plus the 2.x filters below.
 
-Following is the description of each settings tab in settings page.
+### Add-on extension points
 
-### <a name="general"></a> 1. General Settings
+Everything below works without any UI of its own in the free plugin. `tests/fixtures/wcssc-extension-example.php` uses each one (copy it to `mu-plugins` to try them).
 
-**Cart Share Settings**
+- **Compatibility**: check `Ankit\WCSSC\Plugin::API_VERSION` (currently `1`) before hooking in; it only changes when something add-ons rely on breaks.
+- **Data on carts**: `SharedCart::attribute( $key )` / `with_attribute( $key, $value )` (immutable; save the copy through `CartRepository`). Stored in the `wcssc_attributes` meta. Use namespaced keys such as `myaddon.expires_at`. `wcssc_prepare_cart( $cart, 'share'|'save' )` filters a new cart before it is stored.
+- **Access and loading**: `wcssc_cart_access( true|WP_Error, $cart, 'view'|'load' )` blocks a link (expiry, usage limits, passwords); `wcssc_cart_access_denied_content( $html, $error, $cart )` replaces what the visitor sees. `wcssc_load_cart_items( $items, $cart )` changes the lines that are added; `wcssc_before_load_cart` / `wcssc_cart_loaded` run around the load.
+- **URLs and output**: `wcssc_cart_url( $url, $cart )` (short links), `wcssc_rest_cart_response( $payload, $cart )`, `wcssc_shared_cart_template_vars( $vars, $cart )` (available as `$template_vars`). In JavaScript: `wp.hooks` filters `wcssc.shareUrl( url, channelId, cart )` and `wcssc.dialog.views` (`{ id: { title, Component } }`, open with `wp.data.dispatch( 'wcssc/share' ).setView( id )`).
+- **Analytics**: add types with `wcssc_event_types` (and labels with `wcssc_event_type_labels`), record with `wcssc()->get( EventRecorder::class )->record( Event::create( 'my_type', $cart_id ) )`, read with `wcssc()->get( StatsService::class )->totals( $from, $to, [ 'day', 'channel' ], [ 'types' => [ 'order' ] ] )`. `wcssc_record_event( $record, $event )` skips events; `wcssc_event_recorded( $event )` forwards them.
+- **Admin**: `wcssc_admin_tabs` adds tabs to WooCommerce > Share Cart (`label` plus a `url` or a `render` callback); `wcssc_admin_capability` changes who can open it; `wcssc_cart_list_columns` and `wcssc_cart_row_actions` extend the cart list; `wcssc_settings_sections` adds settings sections whose fields come from `wcssc_settings_fields_{section}`.
 
-- Share button position - Select the position where you want to render the `Share cart` button. There are number of options available from which you can choose button placement.
+## Backward compatibility with 2.x
 
-- Share cart button text - Button text to render.
+Kept unchanged: the main file name, text domain `wcssc`, post type `wcssc-cart` and its rewrite slug (shared links keep working), statuses `formed`/`publish`, meta `wcssc_cart_data`/`wcssc_cart_hash`, the `wcssc_user` guest owner, every option name, the `saved-carts` account endpoint and `#saved-carts-table`, the `single-saved-cart.php` theme override (template variables `$cart`, `$load_url`, `$content`), the `wcssc/v1` REST routes and `wp/v2/wcssc-cart`, and the filters `wcssc_post_type_labels`, `wcssc_post_type_args`, `wcssc_post_type_supports`, `wcssc_settings_fields_general|email|save_cart` and `wcssc_enqueue_scripts`.
 
-- Shared cart page title - If the cart does not have any title. This title will be used by default for the cart.
+`Install\Upgrader` runs on every request (cheaply) because activation hooks do not run on automatic updates. 2.x carts stored raw WooCommerce `cart_contents` with serialized `WC_Product` objects. They are converted to the 3.x format (`wcssc_schema` = 2) when first read, and in the background by an Action Scheduler job.
 
-**Enable social media for sharing**
+## Settings
 
-Select the social media platforms on which you want to allow your customers to share the cart. It includes following social media platforms:
+WooCommerce > Settings > Share Cart:
 
-* Facebook
-* Twitter
-* Skype
-* WhatsApp
+- **General**: where the button appears (classic cart and its hook, Cart block, mini cart, classic checkout, Checkout block), button text, shared page title, sharing options.
+- **Email**: From address and name, body template (`{cart_link}`, `{blogname}`, `{siteurl}`), emails per visitor per hour.
+- **Saved carts**: My Account menu label, cart name field label.
+- **Security**: captcha provider (reCAPTCHA v2 or Turnstile), site key and secret key.
+- **Advanced**: replace or merge when loading, link expiry, Open Graph tags, activity recording, delete data on uninstall.
 
-Apart from it, you can also allow them to `Email` and `Save` cart. `Copy cart link to clipboard` option is also there if they want to share the cart on some other platforms.
+WooCommerce > Share Cart has three tabs: **Overview** (last 30 days: links shared and opened, carts loaded, orders and revenue, top carts, recent activity), **Carts** (the cart list) and **Settings** (the settings tab above). A cart's edit screen shows its products and its activity.
 
-**Miscellaneous**
+## Translations
 
-- Captcha key - This is **important and required option**. you need to register for reCaptcha v2 as the site uses Captcha to prevent from bot attacks.
-
-### <a name="email"></a> 2. Email Settings
-
-- Email from address (optional) - If someone emails the cart, this address will be used as `from` address in email.
-- Email from name (optional) - Used as `from` name in email.
-- Email body (Required) - This will be sent as email body. There are several placeholders which can be used and will be replaced by appropriate data at the time of email being sent.
-
-These placeholdres are:
-
-`{cart_link}` - Link of the cart being shared.
-
-`{blogname}` - Name of WordPress site.
-
-`{siteurl}` - URL of WordPress blog.
-
-### <a name="save-cart"></a> 3. Save cart settings
-
-- Saved cart title - This will be shown as navigation item title inside `My accounts` page.
-
-![Saved cart title](https://sharethingz.com/wp-content/uploads/2020/06/Webp.net-resizeimage.png)
-
-
-### <a name="translation"></a> 5. Localization
-
-You can translate the plugin in your language with the following steps. 
-
-Consider you need to translate the plugin to Polish language (pl_PL)
-
-1. Fork this repo, clone your forked repository in your system and create a new branch with `git checkout -b branch-name`
-
-2. Go to `share-cart/languages` directory, create a new directory `pl_PL` (Same as locale).
-
-3. Run `cp wcssc.pot pl_PL/wcssc-pl_PL.po`. This will create a .po inside `pl_PL` directory.
-
-4. Open `wcssc-pl_PL.po` with poedit or any other software and translate the strings. Save the .mo file inside `languages/pl_PL` directory. .mo file name should be `wcssc-pl_PL.mo` (for this example).
-
-5. Now, to translate JS string, you should run move to `share-cart` repository (Root of this repo). Run `npm install`. This will install jed and po2json for you.
-
-6. Run command from root of the repo in terminal, `npx po2json languages/wcssc-js.po languages/pl_PL/wcssc-pl_PL-wcssc-main.json -p -f jed1.x`. Note that for other languages it should be in format `wcssc-{$locale}-wcssc-main.json`
-
-7. Once the `.json` file is created, add the translation to that json file.
-
-Once all the above steps are completed, commit and push the changes to your repository. Create a PR from your repo to this repo. For more information on how to create PR for someone else's repo, please refer [this link](https://kbroman.org/github_tutorial/pages/fork.html)
+The plugin is translated on [translate.wordpress.org](https://translate.wordpress.org/projects/wp-plugins/woo-save-and-share-cart/), which also builds the JavaScript (JSON) translations from the released files. `languages/wcssc.pot` is regenerated with `npm run i18n:pot` for reference and for sites that ship their own translations.

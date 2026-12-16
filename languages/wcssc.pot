@@ -1,29 +1,30 @@
-# Copyright (C) 2020 Ankit Gade
-# This file is distributed under the same license as the Save and Share Cart for WooCommerce plugin.
+# Copyright (C) 2026 Ankit Gade
+# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Save and Share Cart for WooCommerce 2.0.0\n"
+"Project-Id-Version: Save and Share Cart for WooCommerce 3.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/share-cart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2020-06-26T15:04:43+00:00\n"
+"POT-Creation-Date: 2026-12-16T06:28:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.4.0\n"
+"X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: wcssc\n"
 
 #. Plugin Name of the plugin
+#: src/php/Privacy/PrivacyHandler.php:235
 msgid "Save and Share Cart for WooCommerce"
 msgstr ""
 
 #. Plugin URI of the plugin
-msgid "http://wc-cart.com/"
+msgid "https://github.com/ankitrox/share-cart"
 msgstr ""
 
 #. Description of the plugin
-msgid "A WooCommerce plugin to share cart on different social media platforms."
+msgid "Let shoppers share their WooCommerce cart as a link (social, email, clipboard) and save carts for later."
 msgstr ""
 
 #. Author of the plugin
@@ -31,374 +32,1009 @@ msgid "Ankit Gade"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://sharethingz.com/"
+msgid "https://ankitgade.in/"
 msgstr ""
 
-#: Includes/Admin/Admin.php:14
-#: Includes/Admin/Sections/Email.php:9
-#: Includes/Admin/Sections/General.php:9
-#: Includes/Admin/Sections/SaveCart.php:14
-#: Includes/Admin/Settings.php:11
-#: Includes/API/Controllers/SavedCarts_Controller.php:36
-#: woo-save-share-cart.php:18
-msgid "This operation is not allowed"
+#. translators: %d: cart id.
+#: src/php/Admin/ActivityFormatter.php:47
+msgid "Deleted cart #%d"
 msgstr ""
 
-#: Includes/Admin/Admin.php:76
-msgid "Settings"
+#. translators: %d: cart id.
+#: src/php/Admin/ActivityFormatter.php:51
+msgid "Shared link #%d"
 msgstr ""
 
-#: Includes/Admin/Settings.php:45
-msgid "Save Share Cart"
+#: src/php/Admin/ActivityFormatter.php:91
+msgid "When"
 msgstr ""
 
-#: Includes/Admin/Settings.php:98
-msgid "Share Cart"
+#: src/php/Admin/ActivityFormatter.php:92
+#: src/php/Admin/CartMetaBoxes.php:72
+#: src/php/Admin/SettingsSchema.php:357
+#: src/php/Privacy/PrivacyHandler.php:189
+msgid "Activity"
 msgstr ""
 
-#: Includes/API/Controllers/SavedCarts_Controller.php:43
-msgid "You are not authorized to do this operation"
-msgstr ""
-
-#: Includes/API/Endpoints/EmailCart.php:53
-msgid "Email sent successfully"
-msgstr ""
-
-#: Includes/API/Endpoints/EmailCart.php:61
-msgid "Error: Email cannot be sent at this moment."
-msgstr ""
-
-#: Includes/API/Endpoints/SaveCart.php:53
-msgid "Cart created successfully"
-msgstr ""
-
-#: Includes/API/Endpoints/SaveCart.php:61
-msgid "Failed to create cart"
-msgstr ""
-
-#: Includes/data/settings/email-settings.php:8
-msgid "Email Cart Settings"
-msgstr ""
-
-#: Includes/data/settings/email-settings.php:15
-msgid "Email from address"
-msgstr ""
-
-#: Includes/data/settings/email-settings.php:17
-msgid "Enter address from which email will be sent"
-msgstr ""
-
-#: Includes/data/settings/email-settings.php:22
-msgid "Email from name"
-msgstr ""
-
-#: Includes/data/settings/email-settings.php:24
-msgid "Enter name from which email will be sent"
-msgstr ""
-
-#: Includes/data/settings/email-settings.php:29
-msgid "Email body"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:8
-msgid "Cart Share Settings"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:15
-msgid "Share button position"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:20
-msgid "Select button position"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:21
-msgid "Before Cart Table"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:22
-msgid "After Cart Table"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:23
-msgid "Before Cart"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:24
-msgid "After Cart"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:25
-msgid "Beside update cart button"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:31
-msgid "Share cart button text"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:33
-msgid "Share cart"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:38
-msgid "Shared cart page title"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:40
+#: src/php/Admin/ActivityFormatter.php:94
+#: src/php/Admin/OverviewPage.php:100
+#: src/php/Privacy/PrivacyHandler.php:193
+#: src/js/components/SavedCarts/SavedCartRow.js:26
+#: src/js/components/SavedCarts/SavedCarts.js:86
 msgid "Cart"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:42
-msgid "This title would be common across all shared cart pages which doesn't have title assigned."
+#: src/php/Admin/ActivityFormatter.php:96
+msgid "Source"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:51
-msgid "Enable social media for sharing"
+#. translators: %s: time difference, e.g. "5 minutes".
+#: src/php/Admin/ActivityFormatter.php:125
+msgid "%s ago"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:58
-msgid "Facebook"
+#: src/php/Admin/AdminHooks.php:114
+#: src/php/Admin/AdminMenu.php:80
+msgid "Settings"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:60
-msgid "Share On Facebook"
+#: src/php/Admin/AdminHooks.php:128
+msgid "Save and Share Cart: the JavaScript build is missing. Run \"npm install && npm run build\" in the plugin folder."
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:65
-msgid "Twitter"
+#: src/php/Admin/AdminHooks.php:134
+msgid "Save and Share Cart: add your captcha secret key so captchas are verified on the server. Until then bots can skip the captcha."
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:67
-msgid "Share On Twitter"
+#: src/php/Admin/AdminHooks.php:136
+msgid "Open security settings"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:72
-msgid "WhatsApp"
+#: src/php/Admin/AdminHooks.php:151
+msgid "Type"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:74
-msgid "Share On WhatsApp"
+#: src/php/Admin/AdminHooks.php:152
+#: src/js/components/SavedCarts/SavedCartRow.js:36
+#: src/js/components/SavedCarts/SavedCarts.js:87
+msgid "Items"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:79
-msgid "Skype"
+#: src/php/Admin/AdminHooks.php:153
+msgid "Views"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:81
-msgid "Share On Skype"
+#: src/php/Admin/AdminHooks.php:154
+msgid "Loads"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:86
+#: src/php/Admin/AdminHooks.php:155
+#: src/php/Admin/OverviewPage.php:81
+#: src/php/Admin/OverviewPage.php:100
+msgid "Orders"
+msgstr ""
+
+#: src/php/Admin/AdminHooks.php:216
+msgid "Saved"
+msgstr ""
+
+#: src/php/Admin/AdminHooks.php:216
+msgid "Shared link"
+msgstr ""
+
+#: src/php/Admin/AdminMenu.php:66
+msgid "Overview"
+msgstr ""
+
+#: src/php/Admin/AdminMenu.php:73
+msgid "Carts"
+msgstr ""
+
+#: src/php/Admin/AdminMenu.php:88
+#: src/php/Admin/AdminMenu.php:89
+#: src/php/Admin/AdminMenu.php:109
+#: src/php/Admin/AdminTabs.php:125
+#: src/php/Admin/SettingsPage.php:32
+msgid "Share Cart"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:69
+#: src/php/Privacy/PrivacyHandler.php:125
+msgid "Products"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:85
+msgid "This cart is empty."
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:92
+msgid "(deleted)"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:96
+msgid "Open the cart page"
+msgstr ""
+
+#. translators: 1: views, 2: loads, 3: orders.
+#: src/php/Admin/CartMetaBoxes.php:113
+msgid "Opened %1$s times, added to a cart %2$s times, %3$s orders."
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:125
+msgid "No activity recorded yet."
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:68
+msgid "Activity recording is turned off, so these numbers are not updated."
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:70
+msgid "Turn it on"
+msgstr ""
+
+#. translators: %d: number of days.
+#: src/php/Admin/OverviewPage.php:75
+msgid "Last %d day"
+msgid_plural "Last %d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/php/Admin/OverviewPage.php:78
+msgid "Links shared"
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:79
+msgid "Links opened"
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:80
+#: src/php/Application/Analytics/StatsService.php:149
+msgid "Added to a cart"
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:82
+#: src/php/Admin/OverviewPage.php:100
+msgid "Revenue"
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:94
+msgid "Revenue counts paid orders placed after a shared cart was added to a cart, minus refunds."
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:98
+msgid "Top carts"
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:111
+msgid "No orders from shared carts yet."
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:115
+msgid "Recent activity"
+msgstr ""
+
+#: src/php/Admin/OverviewPage.php:119
+msgid "No activity yet. Shares, visits and orders from shared carts will show up here."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:55
+msgid "General"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:56
+#: src/php/Channels/ChannelRegistry.php:113
 msgid "Email"
 msgstr ""
 
-#: Includes/data/settings/general-settings.php:88
-msgid "Share cart via Email"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:93
-msgid "Copy to clipboard"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:95
-msgid "Copy cart link to clipboard"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:100
-msgid "Save"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:102
-msgid "Save cart for later (For logged-in users only)"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:112
-msgid "Miscellaneous"
-msgstr ""
-
-#: Includes/data/settings/general-settings.php:119
-msgid "Captcha key"
-msgstr ""
-
-#: Includes/data/settings/save-cart-settings.php:8
-msgid "Save Cart Settings"
-msgstr ""
-
-#: Includes/data/settings/save-cart-settings.php:15
-msgid "Saved cart title"
-msgstr ""
-
-#: Includes/data/settings/save-cart-settings.php:18
-#: Includes/Frontend/Frontend.php:102
+#: src/php/Admin/SettingsSchema.php:57
+#: src/php/Admin/SettingsSchema.php:250
+#: src/php/Admin/SettingsSchema.php:259
+#: src/php/Infrastructure/SettingsRepository.php:88
+#: src/php/Privacy/PrivacyHandler.php:67
+#: src/php/Privacy/PrivacyHandler.php:87
+#: src/php/Privacy/PrivacyHandler.php:113
 msgid "Saved carts"
 msgstr ""
 
-#: Includes/data/settings/save-cart-settings.php:19
-msgid "This would be visible in my account section."
+#: src/php/Admin/SettingsSchema.php:58
+msgid "Security"
 msgstr ""
 
-#: Includes/data/settings/save-cart-settings.php:23
-msgid "Enter name for saved cart label"
+#: src/php/Admin/SettingsSchema.php:59
+#: src/php/Admin/SettingsSchema.php:324
+msgid "Advanced"
 msgstr ""
 
-#: Includes/data/settings/save-cart-settings.php:26
-msgid "Enter name for saved cart"
+#: src/php/Admin/SettingsSchema.php:117
+msgid "Share button"
 msgstr ""
 
-#: Includes/data/settings/save-cart-settings.php:27
-msgid "This would be visible while user would be saving cart on front-end."
+#: src/php/Admin/SettingsSchema.php:119
+msgid "Shoppers press this button to get a link to their cart."
 msgstr ""
 
-#: Includes/Frontend/Rewrite.php:66
-msgid "Loading your saved carts..."
+#: src/php/Admin/SettingsSchema.php:123
+msgid "Show the button in"
 msgstr ""
 
-#: Includes/SaveShareCart.php:116
+#: src/php/Admin/SettingsSchema.php:129
+msgid "In the Cart and Checkout blocks the button is a block inside the order summary: you can move it in the Site Editor. It can also be placed anywhere with the \"Share Cart\" block or the [wcssc_share_cart] shortcode."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:132
+msgid "Position in the classic cart"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:138
+msgid "Before cart table"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:139
+msgid "After cart table"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:140
+msgid "Before cart"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:141
+msgid "After cart"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:142
+msgid "Beside the \"Update cart\" button"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:143
+msgid "Below \"Proceed to checkout\""
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:147
+msgid "Button text"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:149
+#: src/php/Infrastructure/SettingsRepository.php:74
+#: src/js/entries/blocks-editor.js:24
+msgid "Share cart"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:153
+msgid "Shared cart page title"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:155
+#: src/php/Infrastructure/SettingsRepository.php:81
+msgid "Shared cart"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:157
+msgid "Title of shared cart pages. Saved carts use the name the customer gave them."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:164
+msgid "Sharing options"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:166
+msgid "Choose how shoppers can share their cart link."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:175
+msgid "Enabled options"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:200
+msgid "Email cart settings"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:206
+msgid "\"From\" address"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:208
+msgid "Leave empty to use the WordPress default."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:212
+msgid "\"From\" name"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:217
+msgid "Email body"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:222
+msgid "Placeholders: {cart_link} the shared cart link, {blogname} the site name, {siteurl} the site address."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:226
+msgid "Emails per visitor per hour"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:252
+msgid "Logged-in customers can save carts and find them in My Account. Enable the \"Save cart\" sharing option in General."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:256
+msgid "My Account menu label"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:262
+msgid "Cart name field label"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:265
+#: src/php/Infrastructure/SettingsRepository.php:95
+msgid "Cart name"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:282
+msgid "Bot protection"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:284
+msgid "Ask visitors to solve a captcha before they can share or email a cart. Emails are also rate limited (see Email)."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:288
+msgid "Captcha"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:293
+msgid "None"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:294
+msgid "Google reCAPTCHA v2 (checkbox)"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:295
+msgid "Cloudflare Turnstile"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:299
+msgid "Site key"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:304
+msgid "Secret key"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:307
+msgid "Required to verify captchas on the server. Without it the captcha is only checked in the browser."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:329
+msgid "When a shared cart is loaded"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:334
+msgid "Replace the visitor's cart"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:335
+msgid "Add to the visitor's cart"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:339
+msgid "Delete shared links after (days)"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:347
+msgid "Anonymous share links older than this are deleted daily. Saved carts are never deleted. 0 keeps links forever."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:350
+msgid "Link previews"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:351
+msgid "Add Open Graph tags (title, image) to shared cart pages"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:358
+msgid "Record cart activity (links shared, views, loads and orders) for the Share Cart overview"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:362
+msgid "No IP addresses are stored. Visitors are counted with an anonymous id that changes every day."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:365
+msgid "Uninstall"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:366
+msgid "Delete all carts, activity and settings when the plugin is deleted"
+msgstr ""
+
+#: src/php/Application/Analytics/StatsService.php:145
+msgid "Link shared"
+msgstr ""
+
+#: src/php/Application/Analytics/StatsService.php:146
+msgid "Cart saved"
+msgstr ""
+
+#: src/php/Application/Analytics/StatsService.php:147
+msgid "Saved cart deleted"
+msgstr ""
+
+#: src/php/Application/Analytics/StatsService.php:148
+msgid "Link opened"
+msgstr ""
+
+#: src/php/Application/Analytics/StatsService.php:150
+msgid "Emailed"
+msgstr ""
+
+#: src/php/Application/Analytics/StatsService.php:151
+msgid "Order"
+msgstr ""
+
+#: src/php/Application/Analytics/StatsService.php:152
+msgid "Refund"
+msgstr ""
+
+#: src/php/Application/EmailCartService.php:60
+#: src/js/components/views/EmailForm.js:19
+msgid "Please enter a valid email address."
+msgstr ""
+
+#. translators: %s: site name.
+#: src/php/Application/EmailCartService.php:67
+msgid "A cart from %s was shared with you"
+msgstr ""
+
+#: src/php/Application/EmailCartService.php:97
+msgid "The email could not be sent right now. Please try again later."
+msgstr ""
+
+#: src/php/Application/SavedCartsService.php:67
+msgid "Please log in to save carts."
+msgstr ""
+
+#: src/php/Application/SavedCartsService.php:73
+#: src/js/components/views/SaveForm.js:19
+msgid "Please give your cart a name."
+msgstr ""
+
+#: src/php/Application/SavedCartsService.php:79
+msgid "Your cart is empty, there is nothing to save yet."
+msgstr ""
+
+#: src/php/Application/SavedCartsService.php:122
+msgid "This cart does not exist."
+msgstr ""
+
+#: src/php/Application/ShareCartService.php:80
+msgid "Your cart is empty, there is nothing to share yet."
+msgstr ""
+
+#: src/php/Application/ShareCartService.php:162
+msgid "This cart link is no longer available."
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:108
+msgid "Facebook"
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:109
+msgid "X (Twitter)"
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:110
+msgid "WhatsApp"
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:111
+msgid "Telegram"
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:112
+msgid "LinkedIn"
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:114
+#: src/js/components/SavedCarts/SavedCartRow.js:80
+msgid "Copy link"
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:115
+msgid "More options (device share sheet)"
+msgstr ""
+
+#: src/php/Channels/ChannelRegistry.php:116
+msgid "Save cart (logged-in customers)"
+msgstr ""
+
+#: src/php/Compat/LegacyPostsController.php:30
+msgid "You must be logged in to view saved carts."
+msgstr ""
+
+#: src/php/Compat/LegacyPostsController.php:68
+msgid "You are not allowed to delete this cart."
+msgstr ""
+
+#: src/php/Compat/LegacyRestRoutes.php:147
+msgid "Cart created successfully"
+msgstr ""
+
+#: src/php/Compat/LegacyRestRoutes.php:169
+msgid "Error: Email cannot be sent at this moment."
+msgstr ""
+
+#: src/php/Compat/LegacyRestRoutes.php:172
+msgid "Email sent successfully"
+msgstr ""
+
+#: src/php/Frontend/AccountPage.php:120
+#: src/js/components/SavedCarts/SavedCarts.js:61
+msgid "Loading your saved carts…"
+msgstr ""
+
+#. translators: %s: site name.
+#: src/php/Frontend/ClientConfig.php:74
+msgid "Check out my cart on %s"
+msgstr ""
+
+#: src/php/Frontend/LoadCartHandler.php:105
+msgid "None of the products in this cart are available any more."
+msgstr ""
+
+#. translators: %d: number of products.
+#: src/php/Frontend/LoadCartHandler.php:108
+msgid "The cart was loaded, but %d product is no longer available."
+msgid_plural "The cart was loaded, but %d products are no longer available."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/php/Frontend/LoadCartHandler.php:110
+msgid "The shared cart was added to your cart."
+msgstr ""
+
+#. translators: 1: number of items, 2: site name.
+#: src/php/Frontend/SharedCartPage.php:294
+msgid "%1$d item in a cart shared from %2$s"
+msgid_plural "%1$d items in a cart shared from %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/php/Http/AbstractController.php:67
+msgid "Too many requests. Please wait a moment and try again."
+msgstr ""
+
+#: src/php/Http/CartsController.php:115
+msgid "Please log in to manage saved carts."
+msgstr ""
+
+#: src/php/Http/EmailController.php:145
+msgid "Email sent successfully."
+msgstr ""
+
+#: src/php/Http/EmailController.php:158
+#: src/php/Http/ShareController.php:112
+msgid "Please confirm you are not a robot."
+msgstr ""
+
+#: src/php/Http/StatsController.php:125
+msgid "Sorry, you are not allowed to view cart activity."
+msgstr ""
+
+#: src/php/Infrastructure/PostType.php:37
 msgctxt "Post type general name"
 msgid "Saved Carts"
 msgstr ""
 
-#: Includes/SaveShareCart.php:117
+#: src/php/Infrastructure/PostType.php:38
 msgctxt "Post type singular name"
-msgid "Saved Carts"
+msgid "Saved Cart"
 msgstr ""
 
-#: Includes/SaveShareCart.php:118
+#: src/php/Infrastructure/PostType.php:39
 msgctxt "Admin Menu text"
 msgid "Saved Carts"
 msgstr ""
 
-#: Includes/SaveShareCart.php:119
+#: src/php/Infrastructure/PostType.php:40
 msgctxt "Add New on Toolbar"
-msgid "Saved Carts"
+msgid "Saved Cart"
 msgstr ""
 
-#: Includes/SaveShareCart.php:120
+#: src/php/Infrastructure/PostType.php:41
 msgid "Add New"
 msgstr ""
 
-#: Includes/SaveShareCart.php:121
-msgid "Add New Saved Carts"
+#: src/php/Infrastructure/PostType.php:42
+msgid "Add New Saved Cart"
 msgstr ""
 
-#: Includes/SaveShareCart.php:122
-msgid "New Saved Carts"
+#: src/php/Infrastructure/PostType.php:43
+msgid "New Saved Cart"
 msgstr ""
 
-#: Includes/SaveShareCart.php:123
-msgid "Edit Saved Carts"
+#: src/php/Infrastructure/PostType.php:44
+msgid "Edit Saved Cart"
 msgstr ""
 
-#: Includes/SaveShareCart.php:124
-msgid "View Saved Carts"
+#: src/php/Infrastructure/PostType.php:45
+msgid "View Saved Cart"
 msgstr ""
 
-#: Includes/SaveShareCart.php:125
-msgid "All Saved Carts"
+#: src/php/Infrastructure/PostType.php:46
+msgid "All Shared & Saved Carts"
 msgstr ""
 
-#: Includes/SaveShareCart.php:126
-msgid "Search Saved Carts"
+#: src/php/Infrastructure/PostType.php:47
+msgid "Search Carts"
 msgstr ""
 
-#: Includes/SaveShareCart.php:127
-msgid "Parent Saved Carts:"
-msgstr ""
-
-#: Includes/SaveShareCart.php:128
+#: src/php/Infrastructure/PostType.php:48
 msgid "No carts found."
 msgstr ""
 
-#: Includes/SaveShareCart.php:129
+#: src/php/Infrastructure/PostType.php:49
 msgid "No carts found in Trash."
 msgstr ""
 
-#: Includes/SaveShareCart.php:130
-msgctxt "Overrides the “Featured Image” phrase for this post type. Added in 4.3"
-msgid "Saved Carts Cover Image"
-msgstr ""
-
-#: Includes/SaveShareCart.php:131
-msgctxt "Overrides the “Set featured image” phrase for this post type. Added in 4.3"
-msgid "Set Saved Carts image"
-msgstr ""
-
-#: Includes/SaveShareCart.php:132
-msgctxt "Overrides the “Remove featured image” phrase for this post type. Added in 4.3"
-msgid "Remove Saved Carts image"
-msgstr ""
-
-#: Includes/SaveShareCart.php:133
-msgctxt "Overrides the “Use as featured image” phrase for this post type. Added in 4.3"
-msgid "Use as saved cart image"
-msgstr ""
-
-#: Includes/SaveShareCart.php:134
-msgctxt "The post type archive label used in nav menus. Default “Post Archives”. Added in 4.4"
-msgid "Saved Carts archives"
-msgstr ""
-
-#: Includes/SaveShareCart.php:135
-msgctxt "Overrides the “Insert into post”/”Insert into page” phrase (used when inserting media into a post). Added in 4.4"
-msgid "Insert into saved cart"
-msgstr ""
-
-#: Includes/SaveShareCart.php:136
-msgctxt "Overrides the “Uploaded to this post”/”Uploaded to this page” phrase (used when viewing media attached to a post). Added in 4.4"
-msgid "Uploaded to this saved cart"
-msgstr ""
-
-#: Includes/SaveShareCart.php:137
-msgctxt "Screen reader text for the filter links heading on the post type listing screen. Default “Filter posts list”/”Filter pages list”. Added in 4.4"
+#: src/php/Infrastructure/PostType.php:50
+msgctxt "Screen reader text"
 msgid "Filter carts list"
 msgstr ""
 
-#: Includes/SaveShareCart.php:138
-msgctxt "Screen reader text for the pagination heading on the post type listing screen. Default “Posts list navigation”/”Pages list navigation”. Added in 4.4"
-msgid "Carts list navigation"
-msgstr ""
-
-#: Includes/SaveShareCart.php:139
-msgctxt "Screen reader text for the items list heading on the post type listing screen. Default “Posts list”/”Pages list”. Added in 4.4"
+#: src/php/Infrastructure/PostType.php:51
+msgctxt "Screen reader text"
 msgid "Carts list"
 msgstr ""
 
-#: Includes/Utility/Utility.php:92
-msgid "Shared cart - "
+#: src/php/Infrastructure/PostType.php:95
+msgctxt "Cart status"
+msgid "Shared"
 msgstr ""
 
-#: templates/single-saved-cart.php:23
-#: templates/single-saved-cart.php:59
+#. translators: %s: number of carts.
+#: src/php/Infrastructure/PostType.php:101
+msgid "Shared <span class=\"count\">(%s)</span>"
+msgid_plural "Shared <span class=\"count\">(%s)</span>"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/php/Infrastructure/SettingsRepository.php:171
+msgid ""
+"Hi,\n"
+"\n"
+"Someone shared a shopping cart from {blogname} with you.\n"
+"\n"
+"Open it here: {cart_link}\n"
+"\n"
+"{siteurl}"
+msgstr ""
+
+#: src/php/Install/Installer.php:63
+msgid "Guest shopper"
+msgstr ""
+
+#: src/php/Placements/CartBlockPlacement.php:57
+msgid "Checkout block"
+msgstr ""
+
+#: src/php/Placements/CartBlockPlacement.php:57
+msgid "Cart block"
+msgstr ""
+
+#: src/php/Placements/ClassicCartPlacement.php:57
+msgid "Classic cart page"
+msgstr ""
+
+#: src/php/Placements/ClassicCheckoutPlacement.php:48
+msgid "Classic checkout page"
+msgstr ""
+
+#: src/php/Placements/MiniCartPlacement.php:48
+msgid "Mini cart (widget and block)"
+msgstr ""
+
+#: src/php/Plugin.php:149
+msgid "Save and Share Cart for WooCommerce requires WooCommerce to be installed and active."
+msgstr ""
+
+#: src/php/Privacy/PrivacyHandler.php:72
+#: src/php/Privacy/PrivacyHandler.php:92
+#: src/php/Privacy/PrivacyHandler.php:185
+msgid "Shared cart activity"
+msgstr ""
+
+#: src/php/Privacy/PrivacyHandler.php:117
+msgid "Name"
+msgstr ""
+
+#: src/php/Privacy/PrivacyHandler.php:121
+msgid "Description"
+msgstr ""
+
+#: src/php/Privacy/PrivacyHandler.php:129
+#: src/js/entries/blocks-editor.js:41
+msgid "Link"
+msgstr ""
+
+#: src/php/Privacy/PrivacyHandler.php:197
+msgid "Date"
+msgstr ""
+
+#: src/php/Privacy/PrivacyHandler.php:236
+msgid "When you share or save a cart we store the products and quantities in it. Saved carts are linked to your account until you delete them. Anyone with a cart link can see the products in that cart. To count how often cart links are opened and turned into orders, we record when a link is opened, added to a cart or ordered from. We do not store IP addresses: visitors are counted with an anonymous id that changes every day."
+msgstr ""
+
+#: templates/single-saved-cart.php:34
+msgid "The products in this cart are no longer available."
+msgstr ""
+
+#: templates/single-saved-cart.php:40
+msgid "Image"
+msgstr ""
+
+#: templates/single-saved-cart.php:41
+#: templates/single-saved-cart.php:70
 msgid "Product"
 msgstr ""
 
-#: templates/single-saved-cart.php:24
+#: templates/single-saved-cart.php:42
 #: templates/single-saved-cart.php:79
 msgid "Price"
 msgstr ""
 
-#: templates/single-saved-cart.php:25
-#: templates/single-saved-cart.php:85
+#: templates/single-saved-cart.php:43
+#: templates/single-saved-cart.php:82
 msgid "Quantity"
 msgstr ""
 
-#: templates/single-saved-cart.php:26
-#: templates/single-saved-cart.php:99
-msgid "Total"
+#: templates/single-saved-cart.php:44
+#: templates/single-saved-cart.php:85
+msgid "Subtotal"
 msgstr ""
 
-#: templates/single-saved-cart.php:74
-msgid "Available on backorder"
+#: templates/single-saved-cart.php:75
+msgid "Currently unavailable"
 msgstr ""
 
-#: templates/single-saved-cart.php:125
-msgid "Total Quantity: %d"
+#: templates/single-saved-cart.php:93
+#: templates/single-saved-cart.php:94
+msgid "Estimated total"
 msgstr ""
 
-#: templates/single-saved-cart.php:130
-msgid "Total Price: %s"
+#. translators: %d: number of products.
+#: templates/single-saved-cart.php:103
+msgid "%d product in this cart no longer exists."
+msgid_plural "%d products in this cart no longer exist."
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/single-saved-cart.php:119
+msgid "Prices and availability are current and may differ from when the cart was shared."
 msgstr ""
 
-#: templates/single-saved-cart.php:139
-msgid "Load Cart"
+#: templates/single-saved-cart.php:123
+msgid "Add these products to my cart"
+msgstr ""
+
+#: woo-save-share-cart.php:38
+msgid "Save and Share Cart for WooCommerce is missing its Composer autoloader. Run \"composer install\" in the plugin folder."
+msgstr ""
+
+#: src/js/api/client.js:54
+msgid "Could not reach the store. Please check your connection."
+msgstr ""
+
+#: src/js/api/client.js:78
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: src/js/channels/defaults.js:40
+msgid "Link copied to your clipboard."
+msgstr ""
+
+#: src/js/channels/defaults.js:41
+msgid "Could not copy automatically. Select the link and copy it."
+msgstr ""
+
+#: src/js/components/Dialog.js:71
+msgid "Close"
+msgstr ""
+
+#. translators: %d: number of items.
+#: src/js/components/SavedCarts/SavedCartRow.js:39
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:43
+#: src/js/components/SavedCarts/SavedCarts.js:88
+msgid "Saved on"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:48
+msgid "Delete this cart?"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:55
+msgid "Yes, delete"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:62
+msgid "Cancel"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:71
+msgid "Add to cart"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:79
+msgid "Copied!"
+msgstr ""
+
+#. translators: %s: cart name.
+#: src/js/components/SavedCarts/SavedCartRow.js:89
+msgid "Delete %s"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:94
+msgid "Deleting…"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCartRow.js:95
+msgid "Delete"
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCarts.js:25
+msgid "The cart was deleted."
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCarts.js:77
+msgid "You have no saved carts yet. Use the share button on the cart page and choose \"Save cart\"."
+msgstr ""
+
+#: src/js/components/SavedCarts/SavedCarts.js:91
+msgid "Actions"
+msgstr ""
+
+#: src/js/components/ShareDialog.js:46
+msgid "Creating your cart link…"
+msgstr ""
+
+#: src/js/components/ShareDialog.js:56
+msgid "Try again"
+msgstr ""
+
+#: src/js/components/ShareDialog.js:74
+msgid "Email your cart"
+msgstr ""
+
+#: src/js/components/ShareDialog.js:75
+msgid "Save your cart"
+msgstr ""
+
+#: src/js/components/ShareDialog.js:83
+msgid "Share your cart"
+msgstr ""
+
+#: src/js/components/Spinner.js:3
+msgid "Loading…"
+msgstr ""
+
+#: src/js/components/views/CaptchaView.js:98
+msgid "Please confirm you are not a robot to get your cart link."
+msgstr ""
+
+#: src/js/components/views/CaptchaView.js:106
+msgid "The verification could not be loaded. Please reload the page."
+msgstr ""
+
+#: src/js/components/views/ChannelsView.js:47
+msgid "Anyone with this link can see the products in your cart and add them to their own cart."
+msgstr ""
+
+#: src/js/components/views/ChannelsView.js:55
+msgid "Cart link"
+msgstr ""
+
+#: src/js/components/views/ChannelsView.js:75
+msgid "Copy"
+msgstr ""
+
+#: src/js/components/views/EmailForm.js:33
+msgid "Recipient email"
+msgstr ""
+
+#: src/js/components/views/EmailForm.js:46
+msgid "Subject (optional)"
+msgstr ""
+
+#: src/js/components/views/EmailForm.js:62
+#: src/js/components/views/SaveForm.js:60
+msgid "Back"
+msgstr ""
+
+#: src/js/components/views/EmailForm.js:70
+msgid "Sending…"
+msgstr ""
+
+#: src/js/components/views/EmailForm.js:71
+msgid "Send email"
+msgstr ""
+
+#: src/js/components/views/SaveForm.js:44
+msgid "Notes (optional)"
+msgstr ""
+
+#: src/js/components/views/SaveForm.js:68
+msgid "Saving…"
+msgstr ""
+
+#: src/js/components/views/SaveForm.js:69
+msgid "Save cart"
+msgstr ""
+
+#: src/js/data/actions.js:98
+msgid "Email sent."
+msgstr ""
+
+#: src/js/data/actions.js:125
+msgid "Your cart was saved. Find it under My Account."
+msgstr ""
+
+#: src/js/entries/blocks-editor.js:35
+msgid "Appearance"
+msgstr ""
+
+#: src/js/entries/blocks-editor.js:37
+msgid "Style"
+msgstr ""
+
+#: src/js/entries/blocks-editor.js:40
+msgid "Button"
+msgstr ""
+
+#: blocks/cart-share-button/block.json
+msgctxt "block title"
+msgid "Share Cart Button"
+msgstr ""
+
+#: blocks/cart-share-button/block.json
+msgctxt "block description"
+msgid "Lets shoppers share or save their cart. Shown inside the Cart and Checkout blocks."
+msgstr ""
+
+#: blocks/cart-share-button/block.json
+#: blocks/share-cart/block.json
+msgctxt "block keyword"
+msgid "share"
+msgstr ""
+
+#: blocks/cart-share-button/block.json
+#: blocks/share-cart/block.json
+msgctxt "block keyword"
+msgid "cart"
+msgstr ""
+
+#: blocks/cart-share-button/block.json
+#: blocks/share-cart/block.json
+msgctxt "block keyword"
+msgid "save"
+msgstr ""
+
+#: blocks/share-cart/block.json
+msgctxt "block title"
+msgid "Share Cart"
+msgstr ""
+
+#: blocks/share-cart/block.json
+msgctxt "block description"
+msgid "A button that lets shoppers share or save their current cart."
+msgstr ""
+
+#: blocks/share-cart/block.json
+msgctxt "block keyword"
+msgid "social"
 msgstr ""
