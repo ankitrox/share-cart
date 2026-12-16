@@ -15,21 +15,40 @@ export async function copyText( text ) {
 		// Fall through to the legacy method.
 	}
 
-	const field = document.createElement( 'textarea' );
+	// A modal <dialog> makes the rest of the page inert, so a field appended to
+	// <body> cannot be selected while the share dialog is open. Put it inside the
+	// open dialog instead, and give focus back afterwards.
+	const dialogs = document.querySelectorAll( 'dialog[open]' );
+	const parent = dialogs.length
+		? dialogs[ dialogs.length - 1 ]
+		: document.body;
+	const doc = parent.ownerDocument;
+	const previous = doc.activeElement;
+
+	const field = doc.createElement( 'textarea' );
 	field.value = text;
 	field.setAttribute( 'readonly', '' );
+	field.setAttribute( 'aria-hidden', 'true' );
+	field.tabIndex = -1;
 	field.style.position = 'fixed';
+	field.style.top = '0';
+	field.style.left = '0';
 	field.style.opacity = '0';
-	document.body.appendChild( field );
+	parent.appendChild( field );
+	field.focus();
 	field.select();
 
 	let ok = false;
 	try {
-		ok = document.execCommand( 'copy' );
+		ok = doc.execCommand( 'copy' );
 	} catch {
 		ok = false;
 	}
-	document.body.removeChild( field );
+	parent.removeChild( field );
+
+	if ( previous && typeof previous.focus === 'function' ) {
+		previous.focus();
+	}
 
 	return ok;
 }

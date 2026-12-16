@@ -63,11 +63,14 @@ Translations are managed on [translate.wordpress.org](https://translate.wordpres
 
 == Screenshots ==
 
-1. General Settings.
-2. Email Settings.
-3. Saved cart settings.
-4. Share cart button.
-5. Share cart pop-up.
+1. General Settings
+2. Email Settings
+3. Saved cart settings
+4. Share cart button
+5. Share cart pop-up
+6. Insights
+7. Email cart
+8. Save your cart
 
 == Changelog ==
 
