@@ -101,6 +101,27 @@ if ( ! function_exists( 'sanitize_email' ) ) {
 	}
 }
 
+$GLOBALS['wcssc_test_caps']      = array();
+$GLOBALS['wcssc_test_meta_boxes'] = array();
+
+if ( ! function_exists( 'current_user_can' ) ) {
+	function current_user_can( $capability, ...$args ) {
+		return in_array( $capability, $GLOBALS['wcssc_test_caps'], true );
+	}
+}
+
+if ( ! function_exists( 'add_meta_box' ) ) {
+	function add_meta_box( $id, $title, $callback, $screen = null, $context = 'advanced', $priority = 'default' ) {
+		$GLOBALS['wcssc_test_meta_boxes'][ $id ] = compact( 'title', 'callback', 'screen', 'context', 'priority' );
+	}
+}
+
+if ( ! function_exists( 'remove_meta_box' ) ) {
+	function remove_meta_box( $id, $screen, $context ) {
+		$GLOBALS['wcssc_test_meta_boxes'][ $id ] = 'removed:' . $context;
+	}
+}
+
 $GLOBALS['wcssc_test_attachments'] = array();
 
 if ( ! function_exists( 'wp_attachment_is_image' ) ) {
