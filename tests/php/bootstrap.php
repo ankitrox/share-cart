@@ -100,3 +100,39 @@ if ( ! function_exists( 'sanitize_email' ) ) {
 		return (string) filter_var( $email, FILTER_SANITIZE_EMAIL );
 	}
 }
+
+$GLOBALS['wcssc_test_attachments'] = array();
+
+if ( ! function_exists( 'wp_attachment_is_image' ) ) {
+	function wp_attachment_is_image( $post = null ) {
+		return isset( $GLOBALS['wcssc_test_attachments'][ (int) $post ] );
+	}
+}
+
+if ( ! function_exists( 'wp_get_attachment_metadata' ) ) {
+	function wp_get_attachment_metadata( $attachment_id = 0, $unfiltered = false ) {
+		return $GLOBALS['wcssc_test_attachments'][ (int) $attachment_id ] ?? false;
+	}
+}
+
+if ( ! class_exists( 'WC_Admin_Settings' ) ) {
+	// phpcs:ignore Generic.Files.OneObjectStructurePerFile.MultipleFound
+	class WC_Admin_Settings {
+		/**
+		 * Errors added during a test.
+		 *
+		 * @var string[]
+		 */
+		public static $errors = array();
+
+		public static function add_error( $text ) {
+			self::$errors[] = $text;
+		}
+	}
+}
+
+if ( ! function_exists( '_n' ) ) {
+	function _n( $single, $plural, $number, $domain = 'default' ) {
+		return 1 === (int) $number ? $single : $plural;
+	}
+}

@@ -117,7 +117,7 @@ add_filter( 'wcssc_service_providers', function ( array $providers ) { $provider
 Action channels need a front-end behaviour: `window.wcssc.registerChannel( 'my-id', { icon, onSelect: ( { cart, actions } ) => {} } )`.
 
 Actions: `wcssc_loaded`, `wcssc_cart_shared`, `wcssc_cart_saved`, `wcssc_cart_deleted`, `wcssc_cart_viewed`, `wcssc_before_load_cart`, `wcssc_cart_loaded`, `wcssc_cart_emailed`, `wcssc_order_attributed`, `wcssc_event_recorded`, `wcssc_before_shared_cart`, `wcssc_after_shared_cart_items`, `wcssc_after_shared_cart`, `wcssc_upgraded`.
-Filters: `wcssc_client_config`, `wcssc_share_email`, `wcssc_captcha_verifier`, `wcssc_shared_cart_template`, `wcssc_shared_cart_hidden_blocks`, `wcssc_load_cart_redirect`, `wcssc_rate_limit_enabled`, `wcssc_enable_legacy_rest_routes`, plus the 2.x filters below.
+Filters: `wcssc_client_config`, `wcssc_share_email`, `wcssc_captcha_verifier`, `wcssc_shared_cart_template`, `wcssc_shared_cart_hidden_blocks`, `wcssc_open_graph_image`, `wcssc_link_preview_title`, `wcssc_link_preview_description`, `wcssc_load_cart_redirect`, `wcssc_rate_limit_enabled`, `wcssc_enable_legacy_rest_routes`, plus the 2.x filters below.
 
 ### Add-on extension points
 
@@ -144,7 +144,7 @@ WooCommerce > Settings > Share Cart:
 - **Email**: From address and name, body template (`{cart_link}`, `{blogname}`, `{siteurl}`), emails per visitor per hour.
 - **Saved carts**: My Account menu label, cart name field label.
 - **Security**: captcha provider (reCAPTCHA v2 or Turnstile), site key and secret key.
-- **Advanced**: replace or merge when loading, link expiry, Open Graph tags, activity recording, delete data on uninstall.
+- **Advanced**: replace or merge when loading, link expiry, Open Graph tags the default preview image (at least 1200 × 630, cropped in the media library), the preview title and description templates (`{title}`, `{products}`, `{count}`, `{site}`; automatic when empty), activity recording, delete data on uninstall.
 
 WooCommerce > Share Cart has three tabs: **Overview** (last 30 days: links shared and opened, carts loaded, orders and revenue, top carts, recent activity), **Carts** (the cart list) and **Settings** (the settings tab above). A cart's edit screen shows its products and its activity.
 

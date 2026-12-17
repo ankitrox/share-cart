@@ -207,6 +207,27 @@ final class SettingsRepository {
 	}
 
 	/**
+	 * Attachment id of the default link preview image, 0 when none is set.
+	 */
+	public function open_graph_image_id(): int {
+		return max( 0, (int) $this->get( 'wcssc_og_image_id', 0 ) );
+	}
+
+	/**
+	 * Link preview title template, '' for the automatic title.
+	 */
+	public function preview_title_template(): string {
+		return trim( $this->text( 'wcssc_og_title' ) );
+	}
+
+	/**
+	 * Link preview description template, '' for the automatic description.
+	 */
+	public function preview_description_template(): string {
+		return trim( $this->text( 'wcssc_og_description' ) );
+	}
+
+	/**
 	 * Whether cart activity (shares, views, loads, orders) is recorded.
 	 */
 	public function record_events(): bool {

@@ -12,6 +12,7 @@ use Ankit\WCSSC\Admin\AdminHooks;
 use Ankit\WCSSC\Admin\AdminMenu;
 use Ankit\WCSSC\Admin\AdminTabs;
 use Ankit\WCSSC\Admin\CartMetaBoxes;
+use Ankit\WCSSC\Admin\OpenGraphImageField;
 use Ankit\WCSSC\Admin\OverviewPage;
 use Ankit\WCSSC\Application\Analytics\StatsService;
 use Ankit\WCSSC\Admin\SettingsSchema;
@@ -52,6 +53,7 @@ final class AdminServiceProvider implements ServiceProvider {
 			)
 		);
 		$c->set( AdminTabs::class, static fn() => new AdminTabs() );
+		$c->set( OpenGraphImageField::class, static fn() => new OpenGraphImageField() );
 		$c->set( ActivityFormatter::class, static fn( Container $c ) => new ActivityFormatter( $c->get( CartRepository::class ) ) );
 		$c->set(
 			OverviewPage::class,
@@ -81,6 +83,7 @@ final class AdminServiceProvider implements ServiceProvider {
 
 		if ( is_admin() ) {
 			$c->get( AdminHooks::class )->register();
+			$c->get( OpenGraphImageField::class )->register();
 			$c->get( AdminMenu::class )->register();
 			$c->get( CartMetaBoxes::class )->register();
 		}
