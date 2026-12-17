@@ -204,7 +204,7 @@ final class CartMetaBoxes implements Hookable {
 		/**
 		 * Fires at the end of the products box of the cart edit screen.
 		 *
-		 * @since 3.1.0
+		 * @since 3.0.1
 		 *
 		 * @param SharedCart|null  $cart    Cart, null when not stored yet.
 		 * @param CartPreview|null $preview Preview, null when not stored yet.

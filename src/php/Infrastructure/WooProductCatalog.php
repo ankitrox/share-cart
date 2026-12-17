@@ -51,7 +51,7 @@ final class WooProductCatalog implements ProductCatalog {
 		/**
 		 * Filters what a cart line shows about its product (admin previews).
 		 *
-		 * @since 3.1.0
+		 * @since 3.0.1
 		 *
 		 * @param ProductSummary $summary Summary.
 		 * @param CartItem       $item    Cart line.

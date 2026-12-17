@@ -54,7 +54,7 @@ final class CartBoxes {
 		/**
 		 * Filters the boxes of the cart edit screen.
 		 *
-		 * @since 3.1.0
+		 * @since 3.0.1
 		 *
 		 * @param array<string, array<string, mixed>> $boxes Boxes keyed by id: title, render( ?SharedCart $cart, WP_Post $post ), context, priority, capability.
 		 * @param SharedCart|null                     $cart  Cart, null when not stored yet.

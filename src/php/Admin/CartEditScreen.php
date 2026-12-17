@@ -134,7 +134,7 @@ final class CartEditScreen implements Hookable {
 		/**
 		 * Filters the core boxes hidden on the cart edit screen.
 		 *
-		 * @since 3.1.0
+		 * @since 3.0.1
 		 *
 		 * @param array<string, string> $hidden Box id => context.
 		 */

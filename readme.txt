@@ -215,7 +215,10 @@ The plugin only contacts other services in the cases below.
 * New: default link preview image (`og:image`) under Share Cart > Advanced, used for every shared cart (without one, the first product image is used). Images must be at least 1200 × 630 pixels; larger images can be cropped to 1200 × 630 in the media library, from the centre by default.
 * New: "Preview title" and "Preview description" settings under Share Cart > Advanced, with {title}, {products}, {count} and {site} placeholders. When left empty, cart pages get a title and description built from the cart's products, for example "Cart: High Heel Shoe and Test Product 1".
 * New: cart pages have a meta description and og:site_name, and link previews include the image width, height and alt text.
-* Developers: `wcssc_open_graph_image`, `wcssc_link_preview_title` and `wcssc_link_preview_description` filters.
+* New: redesigned cart screen under WooCommerce > Share Cart > Carts. Products are listed with their image, variation, SKU, quantity and total at today's prices, and missing or out-of-stock products are marked. A side box shows the cart type, owner, creation date and link (with a Copy button), and activity is summed up in views, loads and orders.
+* Improvement: carts open on the classic edit screen instead of the block editor.
+* Fix: saving a shared cart in the admin could change its status or link. The status, slug and author boxes are no longer shown for carts.
+* Developers: `wcssc_open_graph_image`, `wcssc_link_preview_title` and `wcssc_link_preview_description` filters. `wcssc_cart_edit_boxes`, `wcssc_cart_edit_hidden_core_boxes` and `wcssc_product_summary` filters and the `wcssc_cart_products_box_after` action for the cart screen.
 
 = 3.0.0 =
 
@@ -253,7 +256,7 @@ A complete rewrite. Everything from 2.x keeps working.
 == Upgrade Notice ==
 
 = 3.0.1 =
-Adds a link preview image, title and description to Share Cart > Advanced.
+Adds a link preview image, title and description to Share Cart > Advanced, and a redesigned cart screen in the admin.
 
 = 3.0.0 =
 Major update with Cart, Checkout and Mini-Cart block support. Links, saved carts and settings keep working. Needs WordPress 6.6, WooCommerce 8.3 and PHP 7.4. Using reCAPTCHA? Add your secret key under Share Cart > Security.
