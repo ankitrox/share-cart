@@ -5,7 +5,7 @@ Tags: woocommerce, share cart, save cart, cart link, wishlist
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.0.1
 WC requires at least: 8.3
 WC tested up to: 11.3
 License: GPLv2 or later
@@ -33,7 +33,7 @@ It works out of the box with the WooCommerce **Cart and Checkout blocks** (the d
 * **Many ways to share:** Facebook, X (Twitter), WhatsApp, Telegram, LinkedIn, email, copy link and the device's own share sheet. Turn each one on or off.
 * **Email the cart** from your store, with your own sender name, address and message.
 * **One link per cart:** sharing the same cart again returns the same link.
-* **Link previews:** shared links show a title and product image in chats and social posts (Open Graph).
+* **Link previews:** shared links show a title and product image in chats and social posts (Open Graph). Choose your own preview image instead of the product image, cropped to 1200 × 630 pixels in the media library.
 * **Variable products** keep the chosen size, color and other options.
 
 = Saved carts =
@@ -210,6 +210,13 @@ The plugin only contacts other services in the cases below.
 
 == Changelog ==
 
+= 3.0.1 =
+
+* New: default link preview image (`og:image`) under Share Cart > Advanced, used for every shared cart (without one, the first product image is used). Images must be at least 1200 × 630 pixels; larger images can be cropped to 1200 × 630 in the media library, from the centre by default.
+* New: "Preview title" and "Preview description" settings under Share Cart > Advanced, with {title}, {products}, {count} and {site} placeholders. When left empty, cart pages get a title and description built from the cart's products, for example "Cart: High Heel Shoe and Test Product 1".
+* New: cart pages have a meta description and og:site_name, and link previews include the image width, height and alt text.
+* Developers: `wcssc_open_graph_image`, `wcssc_link_preview_title` and `wcssc_link_preview_description` filters.
+
 = 3.0.0 =
 
 A complete rewrite. Everything from 2.x keeps working.
@@ -244,6 +251,9 @@ A complete rewrite. Everything from 2.x keeps working.
 [See the changelog of earlier versions](https://plugins.trac.wordpress.org/browser/woo-save-and-share-cart/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.0.1 =
+Adds a link preview image, title and description to Share Cart > Advanced.
 
 = 3.0.0 =
 Major update with Cart, Checkout and Mini-Cart block support. Links, saved carts and settings keep working. Needs WordPress 6.6, WooCommerce 8.3 and PHP 7.4. Using reCAPTCHA? Add your secret key under Share Cart > Security.

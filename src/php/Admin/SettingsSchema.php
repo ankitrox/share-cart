@@ -9,6 +9,7 @@ namespace Ankit\WCSSC\Admin;
 
 use Ankit\WCSSC\Channels\ChannelRegistry;
 use Ankit\WCSSC\Contracts\Channel;
+use Ankit\WCSSC\Domain\OpenGraphImage;
 use Ankit\WCSSC\Placements\PlacementRegistry;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 
@@ -352,6 +353,37 @@ final class SettingsSchema {
 				'type'    => 'checkbox',
 				'id'      => 'wcssc_open_graph',
 				'default' => 'yes',
+			),
+			array(
+				'name'    => __( 'Default preview image', 'wcssc' ),
+				'type'    => OpenGraphImageField::TYPE,
+				'id'      => OpenGraphImageField::OPTION,
+				'default' => '',
+				'desc'    => sprintf(
+					/* translators: 1: minimum width, 2: minimum height, in pixels. */
+					__( 'Used in link previews of every shared cart. Without one, the first product image is used. At least %1$d × %2$d pixels; larger images can be cropped to that size. Images with a short headline and a call to action (for example "Tap to add to your cart") get more clicks.', 'wcssc' ),
+					OpenGraphImage::MIN_WIDTH,
+					OpenGraphImage::MIN_HEIGHT
+				),
+			),
+			array(
+				'name'        => __( 'Preview title', 'wcssc' ),
+				'type'        => 'text',
+				'id'          => 'wcssc_og_title',
+				'default'     => '',
+				'placeholder' => __( '{title}: {products}', 'wcssc' ),
+				'css'         => 'width: 100%; max-width: 600px;',
+				'desc'        => __( 'Page title and og:title of cart pages, up to 70 characters. Placeholders: {title} the cart title, {products} the product names, {count} the number of items, {site} the site name. Leave empty for "{title}: {products}".', 'wcssc' ),
+			),
+			array(
+				'name'              => __( 'Preview description', 'wcssc' ),
+				'type'              => 'textarea',
+				'id'                => 'wcssc_og_description',
+				'default'           => '',
+				'placeholder'       => __( '{products}, picked for you at {site}. Open the link to add all {count} items to your cart in one click.', 'wcssc' ),
+				'custom_attributes' => array( 'rows' => 3 ),
+				'css'               => 'width: 100%; max-width: 600px;',
+				'desc'              => __( 'og:description and meta description of cart pages. Aim for 80 to 125 characters; longer text is cut at 160. Same placeholders as the title. Leave empty for a description built from the cart\'s products.', 'wcssc' ),
 			),
 			array(
 				'name'     => __( 'Activity', 'wcssc' ),

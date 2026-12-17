@@ -23,6 +23,7 @@ final class Assets implements Hookable {
 	const BLOCKS   = 'wcssc-cart-blocks';
 	const EDITOR   = 'wcssc-blocks-editor';
 	const ADMIN    = 'wcssc-admin';
+	const SETTINGS = 'wcssc-settings';
 
 	/**
 	 * Front-end configuration.
@@ -63,6 +64,7 @@ final class Assets implements Hookable {
 		$this->register_bundle( self::BLOCKS, 'cart-blocks' );
 		$this->register_bundle( self::EDITOR, 'blocks-editor' );
 		$this->register_bundle( self::ADMIN, 'admin' );
+		$this->register_bundle( self::SETTINGS, 'settings' );
 	}
 
 	/**

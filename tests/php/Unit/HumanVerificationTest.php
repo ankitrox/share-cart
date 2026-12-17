@@ -21,7 +21,7 @@ class HumanVerificationTest extends TestCase {
 	}
 
 	public function test_tampered_tokens_fail(): void {
-		$human = new HumanVerification();
+		$human                            = new HumanVerification();
 		list( $time, $nonce, $signature ) = explode( '.', $human->issue() );
 
 		$this->assertFalse( $human->verify( ( $time + 1 ) . '.' . $nonce . '.' . $signature ) );
