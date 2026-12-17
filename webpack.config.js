@@ -22,6 +22,8 @@ module.exports = {
 		'blocks-editor': path.resolve( __dirname, 'src/js/entries/blocks-editor.js' ),
 		// Styles of WooCommerce > Share Cart.
 		admin: path.resolve( __dirname, 'src/js/entries/admin.js' ),
+		// Default link preview image picker in Settings > Share Cart > Advanced.
+		settings: path.resolve( __dirname, 'src/js/entries/settings.js' ),
 	},
 	output: {
 		...config.output,

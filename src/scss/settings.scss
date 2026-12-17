@@ -1,0 +1,54 @@
+.wcssc-og-image {
+	max-width: 600px;
+
+	&__preview {
+
+		img {
+			display: block;
+			max-width: 100%;
+			height: auto;
+			border: 1px solid #c3c4c7;
+		}
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+	}
+
+	&__label-replace,
+	&__remove {
+		display: none;
+	}
+
+	&.has-image {
+
+		.wcssc-og-image__label-choose {
+			display: none;
+		}
+
+		.wcssc-og-image__label-replace {
+			display: inline;
+		}
+
+		.wcssc-og-image__remove {
+			display: inline-block;
+		}
+	}
+
+	&__error[hidden] {
+		display: none;
+	}
+}
+
+.wcssc-og-image__frame-error {
+	margin-top: 15px;
+	color: #d63638;
+	font-weight: 600;
+	line-height: 1.4;
+
+	&[hidden] {
+		display: none;
+	}
+}

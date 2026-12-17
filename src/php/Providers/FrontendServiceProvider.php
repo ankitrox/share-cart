@@ -7,6 +7,7 @@
 
 namespace Ankit\WCSSC\Providers;
 
+use Ankit\WCSSC\Application\LinkPreviewText;
 use Ankit\WCSSC\Application\LoadCartService;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Channels\ChannelRegistry;
@@ -50,9 +51,11 @@ final class FrontendServiceProvider implements ServiceProvider {
 			static fn( Container $c ) => new SharedCartPage(
 				$c->get( CartRepository::class ),
 				$c->get( ShareCartService::class ),
-				$c->get( SettingsRepository::class )
+				$c->get( SettingsRepository::class ),
+				$c->get( LinkPreviewText::class )
 			)
 		);
+		$c->set( LinkPreviewText::class, static fn( Container $c ) => new LinkPreviewText( $c->get( SettingsRepository::class ) ) );
 		$c->set(
 			LoadCartHandler::class,
 			static fn( Container $c ) => new LoadCartHandler(

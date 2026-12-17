@@ -7,6 +7,7 @@
 
 namespace Ankit\WCSSC\Frontend;
 
+use Ankit\WCSSC\Application\LinkPreviewText;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
@@ -45,6 +46,13 @@ final class SharedCartPage implements Hookable {
 	private $settings;
 
 	/**
+	 * Link preview title and description.
+	 *
+	 * @var LinkPreviewText
+	 */
+	private $preview;
+
+	/**
 	 * Cart of the current request.
 	 *
 	 * @var SharedCart|null|false False until looked up.
@@ -64,11 +72,13 @@ final class SharedCartPage implements Hookable {
 	 * @param CartRepository     $carts    Repository.
 	 * @param ShareCartService   $share    Share service.
 	 * @param SettingsRepository $settings Settings.
+	 * @param LinkPreviewText    $preview  Link preview title and description.
 	 */
-	public function __construct( CartRepository $carts, ShareCartService $share, SettingsRepository $settings ) {
+	public function __construct( CartRepository $carts, ShareCartService $share, SettingsRepository $settings, LinkPreviewText $preview ) {
 		$this->carts    = $carts;
 		$this->share    = $share;
 		$this->settings = $settings;
+		$this->preview  = $preview;
 	}
 
 	/**
@@ -79,6 +89,7 @@ final class SharedCartPage implements Hookable {
 		add_filter( 'the_title', array( $this, 'title' ), 10, 2 );
 		add_filter( 'wp_robots', array( $this, 'robots' ) );
 		add_action( 'wp_head', array( $this, 'open_graph' ), 5 );
+		add_filter( 'document_title_parts', array( $this, 'document_title' ) );
 		add_action( 'template_redirect', array( $this, 'track_view' ), 20 );
 		add_filter( 'body_class', array( $this, 'body_class' ) );
 		add_filter( 'render_block', array( $this, 'hide_post_meta_blocks' ), 10, 2 );
@@ -280,24 +291,122 @@ final class SharedCartPage implements Hookable {
 			return;
 		}
 
-		$image = '';
+		$image = $this->open_graph_image( $cart );
+
+		$site        = (string) get_bloginfo( 'name' );
+		$names       = $this->product_names( $cart );
+		$title       = $this->preview->title( $cart, $names, $site );
+		$description = $this->preview->description( $cart, $names, $site );
+
+		if ( '' !== $description ) {
+			printf( "<meta name=\"description\" content=\"%s\" />\n", esc_attr( $description ) );
+		}
+
+		printf( "<meta property=\"og:type\" content=\"website\" />\n<meta property=\"og:site_name\" content=\"%s\" />\n<meta property=\"og:title\" content=\"%s\" />\n<meta property=\"og:description\" content=\"%s\" />\n<meta property=\"og:url\" content=\"%s\" />\n", esc_attr( $site ), esc_attr( $title ), esc_attr( $description ), esc_url( $this->share->url( $cart ) ) );
+
+		if ( ! empty( $image['url'] ) ) {
+			printf( "<meta property=\"og:image\" content=\"%s\" />\n", esc_url( (string) $image['url'] ) );
+
+			if ( ! empty( $image['width'] ) && ! empty( $image['height'] ) ) {
+				printf( "<meta property=\"og:image:width\" content=\"%d\" />\n<meta property=\"og:image:height\" content=\"%d\" />\n", (int) $image['width'], (int) $image['height'] );
+			}
+
+			// Images without alt text are described by the preview title.
+			printf( "<meta property=\"og:image:alt\" content=\"%s\" />\n", esc_attr( ! empty( $image['alt'] ) ? (string) $image['alt'] : $title ) );
+
+			echo "<meta name=\"twitter:card\" content=\"summary_large_image\" />\n";
+		}
+	}
+
+	/**
+	 * Page title of cart pages: the link preview title, followed by the site name.
+	 *
+	 * @param array<string, string> $parts Title parts.
+	 * @return array<string, string>
+	 */
+	public function document_title( $parts ) {
+		$cart = $this->current();
+
+		if ( ! $cart || ! is_array( $parts ) || true !== $this->share->check_access( $cart, 'view' ) ) {
+			return $parts;
+		}
+
+		$parts['title'] = $this->preview->title( $cart, $this->product_names( $cart ), (string) get_bloginfo( 'name' ) );
+
+		return $parts;
+	}
+
+	/**
+	 * Names of the cart's products that still exist, in cart order, once each.
+	 *
+	 * @param SharedCart $cart Cart.
+	 * @return string[]
+	 */
+	private function product_names( SharedCart $cart ): array {
+		$names = array();
+
 		foreach ( $cart->items() as $item ) {
 			$product = wc_get_product( $item->purchasable_id() );
-			if ( $product && $product->get_image_id() ) {
-				$image = (string) wp_get_attachment_image_url( (int) $product->get_image_id(), 'large' );
-				break;
+
+			if ( $product && $product->exists() ) {
+				$names[ $product->get_id() ] = wp_strip_all_tags( $product->get_name() );
 			}
 		}
 
-		$title = $cart->is_saved() ? $cart->title() : $this->settings->shared_cart_title();
-		/* translators: 1: number of items, 2: site name. */
-		$description = sprintf( _n( '%1$d item in a cart shared from %2$s', '%1$d items in a cart shared from %2$s', $cart->item_count(), 'wcssc' ), $cart->item_count(), get_bloginfo( 'name' ) );
+		return array_values( $names );
+	}
 
-		printf( "<meta property=\"og:type\" content=\"website\" />\n<meta property=\"og:title\" content=\"%s\" />\n<meta property=\"og:description\" content=\"%s\" />\n<meta property=\"og:url\" content=\"%s\" />\n", esc_attr( $title ), esc_attr( $description ), esc_url( $this->share->url( $cart ) ) );
+	/**
+	 * Preview image: the default image from Share Cart > Advanced, else the first
+	 * product image of the cart.
+	 *
+	 * @param SharedCart $cart Cart.
+	 * @return array{url?: string, width?: int, height?: int, alt?: string}
+	 */
+	private function open_graph_image( SharedCart $cart ): array {
+		$image = $this->settings->open_graph_image_id() ? $this->attachment_image( $this->settings->open_graph_image_id(), 'full' ) : array();
 
-		if ( $image ) {
-			printf( "<meta property=\"og:image\" content=\"%s\" />\n<meta name=\"twitter:card\" content=\"summary_large_image\" />\n", esc_url( $image ) );
+		if ( empty( $image ) ) {
+			foreach ( $cart->items() as $item ) {
+				$product = wc_get_product( $item->purchasable_id() );
+				if ( $product && $product->get_image_id() ) {
+					$image = $this->attachment_image( (int) $product->get_image_id(), 'large' );
+					break;
+				}
+			}
 		}
+
+		/**
+		 * Filters the Open Graph image of a cart page. Return an empty array for no image.
+		 *
+		 * @since 3.0.1
+		 *
+		 * @param array{url?: string, width?: int, height?: int, alt?: string} $image Image.
+		 * @param SharedCart                                                  $cart  Cart.
+		 */
+		return (array) apply_filters( 'wcssc_open_graph_image', $image, $cart );
+	}
+
+	/**
+	 * URL, size and alt text of an attachment image.
+	 *
+	 * @param int    $attachment_id Attachment id.
+	 * @param string $size          Image size.
+	 * @return array{url?: string, width?: int, height?: int, alt?: string}
+	 */
+	private function attachment_image( int $attachment_id, string $size ): array {
+		$src = wp_get_attachment_image_src( $attachment_id, $size );
+
+		if ( ! $src ) {
+			return array();
+		}
+
+		return array(
+			'url'    => (string) $src[0],
+			'width'  => (int) $src[1],
+			'height' => (int) $src[2],
+			'alt'    => trim( (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) ),
+		);
 	}
 
 	/**

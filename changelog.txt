@@ -2,6 +2,12 @@
 
 Older versions of Save and Share Cart for WooCommerce. The latest changes are in readme.txt.
 
+= 3.0.1 =
+* New: default link preview image (`og:image`) under Share Cart > Advanced, used for every shared cart (without one, the first product image is used). Images must be at least 1200 × 630 pixels; larger images can be cropped to 1200 × 630 in the media library, from the centre by default.
+* New: "Preview title" and "Preview description" settings under Share Cart > Advanced, with {title}, {products}, {count} and {site} placeholders. When left empty, cart pages get a title and description built from the cart's products, for example "Cart: High Heel Shoe and Test Product 1".
+* New: cart pages have a meta description and og:site_name, and link previews include the image width, height and alt text.
+* Developers: `wcssc_open_graph_image`, `wcssc_link_preview_title` and `wcssc_link_preview_description` filters.
+
 = 2.0.8 =
 * Fix: fatal error when the vendor folder was not found.
 
