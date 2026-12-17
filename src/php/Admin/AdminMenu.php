@@ -168,7 +168,7 @@ final class AdminMenu implements Hookable {
 			return '';
 		}
 
-		if ( 'edit-' . PostType::NAME === $screen->id ) {
+		if ( in_array( $screen->id, array( 'edit-' . PostType::NAME, PostType::NAME ), true ) ) {
 			return 'carts';
 		}
 

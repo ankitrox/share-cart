@@ -11,9 +11,12 @@ use Ankit\WCSSC\Admin\ActivityFormatter;
 use Ankit\WCSSC\Admin\AdminHooks;
 use Ankit\WCSSC\Admin\AdminMenu;
 use Ankit\WCSSC\Admin\AdminTabs;
+use Ankit\WCSSC\Admin\CartBoxes;
+use Ankit\WCSSC\Admin\CartEditScreen;
 use Ankit\WCSSC\Admin\CartMetaBoxes;
 use Ankit\WCSSC\Admin\OverviewPage;
 use Ankit\WCSSC\Application\Analytics\StatsService;
+use Ankit\WCSSC\Application\Preview\CartPreviewBuilder;
 use Ankit\WCSSC\Admin\SettingsSchema;
 use Ankit\WCSSC\Channels\ChannelRegistry;
 use Ankit\WCSSC\Container;
@@ -28,7 +31,7 @@ use Ankit\WCSSC\Privacy\PrivacyHandler;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Share Cart page, settings, notices, list columns, cart boxes and privacy tools.
+ * Share Cart page, settings, notices, list columns, cart edit screen and privacy tools.
  */
 final class AdminServiceProvider implements ServiceProvider {
 
@@ -62,10 +65,14 @@ final class AdminServiceProvider implements ServiceProvider {
 			)
 		);
 		$c->set( AdminMenu::class, static fn( Container $c ) => new AdminMenu( $c->get( AdminTabs::class ), $c->get( OverviewPage::class ) ) );
+		$c->set( CartBoxes::class, static fn() => new CartBoxes() );
+		$c->set( CartEditScreen::class, static fn( Container $c ) => new CartEditScreen( $c->get( CartBoxes::class ), $c->get( CartRepository::class ) ) );
 		$c->set(
 			CartMetaBoxes::class,
 			static fn( Container $c ) => new CartMetaBoxes(
+				$c->get( CartBoxes::class ),
 				$c->get( CartRepository::class ),
+				$c->get( CartPreviewBuilder::class ),
 				$c->get( StatsService::class ),
 				$c->get( ActivityFormatter::class )
 			)
@@ -83,6 +90,7 @@ final class AdminServiceProvider implements ServiceProvider {
 			$c->get( AdminHooks::class )->register();
 			$c->get( AdminMenu::class )->register();
 			$c->get( CartMetaBoxes::class )->register();
+			$c->get( CartEditScreen::class )->register();
 		}
 	}
 }
