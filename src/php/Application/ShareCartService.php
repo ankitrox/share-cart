@@ -14,13 +14,15 @@ use Ankit\WCSSC\Domain\SharedCart;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 use Ankit\WCSSC\Infrastructure\TokenGenerator;
 use Ankit\WCSSC\Infrastructure\WooCartGateway;
-use Ankit\WCSSC\Install\Installer;
+use Ankit\WCSSC\Infrastructure\GuestAccount;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Turns the visitor's current cart into a shared cart. Sharing the same contents
- * again returns the existing link instead of creating a new post.
+ * again returns the existing link instead of creating a new post: for customers,
+ * any link of theirs; for guests, only a link shared in the same session, because
+ * all guests have the same owner.
  */
 class ShareCartService {
 
@@ -80,8 +82,11 @@ class ShareCartService {
 			throw new CartException( 'wcssc_empty_cart', __( 'Your cart is empty, there is nothing to share yet.', 'wcssc' ) );
 		}
 
-		$author   = $user_id > 0 ? $user_id : Installer::ensure_guest_user();
-		$existing = $this->carts->find_shared_by_fingerprint( SharedCart::fingerprint( $items ), $author );
+		$fingerprint = SharedCart::fingerprint( $items );
+		$author      = $user_id > 0 ? $user_id : GuestAccount::ensure();
+		$existing    = $user_id > 0
+			? $this->carts->find_shared_by_fingerprint( $fingerprint, $author )
+			: $this->guest_share( $fingerprint, $author );
 
 		if ( $existing ) {
 			return $existing;
@@ -94,6 +99,10 @@ class ShareCartService {
 			)
 		);
 
+		if ( $user_id <= 0 && $cart->id() ) {
+			$this->woo->remember_guest_share( $fingerprint, (int) $cart->id() );
+		}
+
 		/**
 		 * Fires when a new share link is created.
 		 *
@@ -102,6 +111,29 @@ class ShareCartService {
 		 * @param SharedCart $cart Cart.
 		 */
 		do_action( 'wcssc_cart_shared', $cart );
+
+		return $cart;
+	}
+
+	/**
+	 * Link the guest already shared for these contents in this session, if it still
+	 * exists unchanged.
+	 *
+	 * @param string $fingerprint Cart fingerprint.
+	 * @param int    $guest_id    Guest owner.
+	 */
+	private function guest_share( string $fingerprint, int $guest_id ): ?SharedCart {
+		$id   = $this->woo->guest_shares()->find( $fingerprint );
+		$cart = $id > 0 ? $this->carts->find( $id ) : null;
+
+		if (
+			! $cart
+			|| $cart->is_saved()
+			|| $cart->author_id() !== $guest_id
+			|| $cart->contents_fingerprint() !== $fingerprint
+		) {
+			return null;
+		}
 
 		return $cart;
 	}

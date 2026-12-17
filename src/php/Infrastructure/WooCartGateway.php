@@ -9,6 +9,7 @@ namespace Ankit\WCSSC\Infrastructure;
 
 use Ankit\WCSSC\Domain\Attribution;
 use Ankit\WCSSC\Domain\CartItem;
+use Ankit\WCSSC\Domain\GuestShares;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -138,6 +139,25 @@ class WooCartGateway {
 		if ( function_exists( 'WC' ) && WC()->session ) {
 			WC()->session->set( 'wcssc_source_cart', null );
 			WC()->session->set( 'wcssc_source_attribution', null );
+		}
+	}
+
+	/**
+	 * Carts the visitor shared as a guest during this session.
+	 */
+	public function guest_shares(): GuestShares {
+		return GuestShares::from_array( $this->ensure_loaded() && WC()->session ? WC()->session->get( 'wcssc_guest_shares' ) : null );
+	}
+
+	/**
+	 * Remembers a cart the visitor shared as a guest, for this session only.
+	 *
+	 * @param string $fingerprint Cart fingerprint.
+	 * @param int    $cart_id     Cart id.
+	 */
+	public function remember_guest_share( string $fingerprint, int $cart_id ): void {
+		if ( $this->ensure_loaded() && WC()->session ) {
+			WC()->session->set( 'wcssc_guest_shares', $this->guest_shares()->with( $fingerprint, $cart_id )->to_array() );
 		}
 	}
 

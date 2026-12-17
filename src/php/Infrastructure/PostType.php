@@ -27,6 +27,38 @@ final class PostType implements Hookable {
 	public function register(): void {
 		add_action( 'init', array( $this, 'register_post_type' ), 5 );
 		add_action( 'init', array( $this, 'register_post_status' ), 5 );
+		add_filter( 'rest_user_query', array( $this, 'exclude_from_rest_user_query' ) );
+	}
+
+	/**
+	 * Core's public users endpoint lists the authors of published posts of every post
+	 * type in REST. Saved carts are published posts, so customers who saved a cart
+	 * would be listed (name, slug, avatar) to anyone. Carts do not count as posts there.
+	 *
+	 * @param array $args WP_User_Query arguments.
+	 * @return array
+	 */
+	public function exclude_from_rest_user_query( $args ) {
+		return is_array( $args ) ? self::without_cart_post_type( $args ) : $args;
+	}
+
+	/**
+	 * Removes the cart post type from a user query's "has_published_posts".
+	 *
+	 * @param array $args WP_User_Query arguments.
+	 */
+	public static function without_cart_post_type( array $args ): array {
+		// true means public post types, which carts are not.
+		if ( empty( $args['has_published_posts'] ) || true === $args['has_published_posts'] ) {
+			return $args;
+		}
+
+		$types = array_values( array_diff( (array) $args['has_published_posts'], array( self::NAME ) ) );
+
+		// An empty list would drop the condition and list every user: match no post type instead.
+		$args['has_published_posts'] = $types ? $types : array( self::NAME . '-none' );
+
+		return $args;
 	}
 
 	/**

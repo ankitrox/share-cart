@@ -10,6 +10,7 @@ namespace Ankit\WCSSC\Install;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
 use Ankit\WCSSC\Infrastructure\Database\Schema;
+use Ankit\WCSSC\Infrastructure\GuestAccount;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -22,6 +23,8 @@ defined( 'ABSPATH' ) || exit;
 final class Upgrader implements Hookable {
 
 	const OPTION = 'wcssc_db_version';
+
+	const GUEST_ACCOUNT_OPTION = 'wcssc_guest_account_secured';
 
 	/**
 	 * Cart repository.
@@ -60,6 +63,15 @@ final class Upgrader implements Hookable {
 			update_option( self::OPTION, WCSSC_VERSION, true );
 		}
 
+		// Once per site: replaces a guest user the plugin did not create and removes the
+		// role 2.x gave it. Not tied to a version so that it also runs on 3.0.x sites.
+		// Marked done even if the user cannot be created (e.g. a plugin blocks new users),
+		// so it is not retried on every request: the next guest share calls ensure() again.
+		if ( 'yes' !== get_option( self::GUEST_ACCOUNT_OPTION ) ) {
+			GuestAccount::ensure();
+			update_option( self::GUEST_ACCOUNT_OPTION, 'yes', true );
+		}
+
 		if ( 'yes' === get_option( 'wcssc_flush_rewrite' ) ) {
 			delete_option( 'wcssc_flush_rewrite' );
 			flush_rewrite_rules( false );
@@ -94,7 +106,7 @@ final class Upgrader implements Hookable {
 	 * lazily when read, and in the background by Action Scheduler.
 	 */
 	private function upgrade_to_3_0_0(): void {
-		Installer::ensure_guest_user();
+		GuestAccount::ensure();
 
 		add_option( 'wcssc_placements', SettingsRepository::DEFAULT_PLACEMENTS );
 		add_option( 'wcssc_captcha_provider', '' !== trim( (string) get_option( 'wcssc_captcha_key', '' ) ) ? 'recaptcha_v2' : 'none' );

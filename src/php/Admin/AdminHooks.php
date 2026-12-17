@@ -11,6 +11,7 @@ use Ankit\WCSSC\Contracts\CaptchaVerifier;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
 use Ankit\WCSSC\Domain\SharedCart;
+use Ankit\WCSSC\Infrastructure\GuestAccount;
 use Ankit\WCSSC\Infrastructure\PostType;
 
 defined( 'ABSPATH' ) || exit;
@@ -63,6 +64,7 @@ final class AdminHooks implements Hookable {
 		add_action( 'admin_notices', array( $this, 'notices' ) );
 		add_filter( 'manage_' . PostType::NAME . '_posts_columns', array( $this, 'columns' ) );
 		add_action( 'manage_' . PostType::NAME . '_posts_custom_column', array( $this, 'column' ), 10, 2 );
+		add_action( 'load-edit.php', array( $this, 'label_guest_authors' ) );
 		add_action( 'woocommerce_update_options_wcssc', array( $this, 'after_save' ) );
 		add_filter( 'post_row_actions', array( $this, 'row_actions' ), 10, 2 );
 	}
@@ -136,6 +138,38 @@ final class AdminHooks implements Hookable {
 				esc_html__( 'Open security settings', 'wcssc' )
 			);
 		}
+	}
+
+	/**
+	 * On the cart list, shows "Guest" in the Author column for carts shared by guests
+	 * instead of the name of the user that stores them.
+	 */
+	public function label_guest_authors(): void {
+		$screen = get_current_screen();
+
+		if ( $screen && PostType::NAME === $screen->post_type ) {
+			add_filter( 'the_author', array( $this, 'guest_author_name' ) );
+		}
+	}
+
+	/**
+	 * Author name of the cart in the current list row.
+	 *
+	 * @param string|null $name Author name.
+	 * @return string|null
+	 */
+	public function guest_author_name( $name ) {
+		$post = get_post();
+
+		if ( ! $post instanceof \WP_Post || PostType::NAME !== $post->post_type ) {
+			return $name;
+		}
+
+		$created = strtotime( $post->post_date_gmt . ' UTC' );
+
+		return GuestAccount::owns_as_guest( (int) $post->post_author, false === $created ? null : $created )
+			? __( 'Guest', 'wcssc' )
+			: $name;
 	}
 
 	/**
