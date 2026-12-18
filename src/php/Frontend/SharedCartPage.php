@@ -379,7 +379,7 @@ final class SharedCartPage implements Hookable {
 		/**
 		 * Filters the Open Graph image of a cart page. Return an empty array for no image.
 		 *
-		 * @since 3.0.1
+		 * @since 3.1.0
 		 *
 		 * @param array{url?: string, width?: int, height?: int, alt?: string} $image Image.
 		 * @param SharedCart                                                  $cart  Cart.

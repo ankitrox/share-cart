@@ -2,11 +2,21 @@
 
 Older versions of Save and Share Cart for WooCommerce. The latest changes are in readme.txt.
 
-= 3.0.1 =
+= 3.1.0 =
+* Security: a shared cart can only be opened by someone who has its link. Carts are no longer listed or found by id on the front end (`?post_type=wcssc-cart`, `?p=<id>`), and the `wp/v2/wcssc-cart/<id>` REST endpoint only returns a cart to its owner or to an editor.
+* Security: the user that stores carts shared by guests (`wcssc_user`) is locked down. It has no role and cannot sign in, use application passwords or reset its password, and the plugin never takes over an account someone registered under that name.
+* Security: customers who saved a cart are no longer listed by the public users REST endpoint.
+* Improvement: a guest who shares the same cart again gets the same link, and never another guest's link.
+* Improvement: carts shared by guests show "Guest" as their owner in the cart list and on the cart screen.
+* Fix: block themes no longer show leftover "— by" or "Written by … in" text under the title of cart pages.
 * New: default link preview image (`og:image`) under Share Cart > Advanced, used for every shared cart (without one, the first product image is used). Images must be at least 1200 × 630 pixels; larger images can be cropped to 1200 × 630 in the media library, from the centre by default.
 * New: "Preview title" and "Preview description" settings under Share Cart > Advanced, with {title}, {products}, {count} and {site} placeholders. When left empty, cart pages get a title and description built from the cart's products, for example "Cart: High Heel Shoe and Test Product 1".
 * New: cart pages have a meta description and og:site_name, and link previews include the image width, height and alt text.
-* Developers: `wcssc_open_graph_image`, `wcssc_link_preview_title` and `wcssc_link_preview_description` filters.
+* New: redesigned cart screen under WooCommerce > Share Cart > Carts. Products are listed with their image, variation, SKU, quantity and total at today's prices, and missing or out-of-stock products are marked. A side box shows the cart type, owner, creation date and link (with a Copy button), and activity is summed up in views, loads and orders.
+* Improvement: carts open on the classic edit screen instead of the block editor.
+* Fix: saving a shared cart in the admin could change its status or link. The status, slug and author boxes are no longer shown for carts.
+* Developers: `wcssc_open_graph_image`, `wcssc_link_preview_title` and `wcssc_link_preview_description` filters. `wcssc_cart_edit_boxes`, `wcssc_cart_edit_hidden_core_boxes` and `wcssc_product_summary` filters and the `wcssc_cart_products_box_after` action for the cart screen.
+* Developers: `wp/v2/wcssc-cart/<id>` no longer returns carts to visitors or to customers who do not own them. Listing and deleting your own saved carts there work as before.
 
 = 2.0.8 =
 * Fix: fatal error when the vendor folder was not found.

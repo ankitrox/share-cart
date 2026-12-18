@@ -5,7 +5,7 @@ Tags: woocommerce, share cart, save cart, cart link, wishlist
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.0.1
+Stable tag: 3.1.0
 WC requires at least: 8.3
 WC tested up to: 11.3
 License: GPLv2 or later
@@ -210,8 +210,14 @@ The plugin only contacts other services in the cases below.
 
 == Changelog ==
 
-= 3.0.1 =
+= 3.1.0 =
 
+* Security: a shared cart can only be opened by someone who has its link. Carts are no longer listed or found by id on the front end (`?post_type=wcssc-cart`, `?p=<id>`), and the `wp/v2/wcssc-cart/<id>` REST endpoint only returns a cart to its owner or to an editor.
+* Security: the user that stores carts shared by guests (`wcssc_user`) is locked down. It has no role and cannot sign in, use application passwords or reset its password, and the plugin never takes over an account someone registered under that name.
+* Security: customers who saved a cart are no longer listed by the public users REST endpoint.
+* Improvement: a guest who shares the same cart again gets the same link, and never another guest's link.
+* Improvement: carts shared by guests show "Guest" as their owner in the cart list and on the cart screen.
+* Fix: block themes no longer show leftover "— by" or "Written by … in" text under the title of cart pages.
 * New: default link preview image (`og:image`) under Share Cart > Advanced, used for every shared cart (without one, the first product image is used). Images must be at least 1200 × 630 pixels; larger images can be cropped to 1200 × 630 in the media library, from the centre by default.
 * New: "Preview title" and "Preview description" settings under Share Cart > Advanced, with {title}, {products}, {count} and {site} placeholders. When left empty, cart pages get a title and description built from the cart's products, for example "Cart: High Heel Shoe and Test Product 1".
 * New: cart pages have a meta description and og:site_name, and link previews include the image width, height and alt text.
@@ -219,6 +225,7 @@ The plugin only contacts other services in the cases below.
 * Improvement: carts open on the classic edit screen instead of the block editor.
 * Fix: saving a shared cart in the admin could change its status or link. The status, slug and author boxes are no longer shown for carts.
 * Developers: `wcssc_open_graph_image`, `wcssc_link_preview_title` and `wcssc_link_preview_description` filters. `wcssc_cart_edit_boxes`, `wcssc_cart_edit_hidden_core_boxes` and `wcssc_product_summary` filters and the `wcssc_cart_products_box_after` action for the cart screen.
+* Developers: `wp/v2/wcssc-cart/<id>` no longer returns carts to visitors or to customers who do not own them. Listing and deleting your own saved carts there work as before.
 
 = 3.0.0 =
 
@@ -255,8 +262,8 @@ A complete rewrite. Everything from 2.x keeps working.
 
 == Upgrade Notice ==
 
-= 3.0.1 =
-Adds a link preview image, title and description to Share Cart > Advanced, and a redesigned cart screen in the admin.
+= 3.1.0 =
+Security update: share links can no longer be found without their link, and the guest user that stores guests' carts is locked down. Also adds link preview settings and a redesigned cart screen. Recommended for all sites.
 
 = 3.0.0 =
 Major update with Cart, Checkout and Mini-Cart block support. Links, saved carts and settings keep working. Needs WordPress 6.6, WooCommerce 8.3 and PHP 7.4. Using reCAPTCHA? Add your secret key under Share Cart > Security.

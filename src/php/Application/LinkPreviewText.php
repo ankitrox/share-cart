@@ -59,7 +59,7 @@ final class LinkPreviewText {
 		/**
 		 * Filters the link preview title of a cart page (og:title and the page title).
 		 *
-		 * @since 3.0.1
+		 * @since 3.1.0
 		 *
 		 * @param string     $title Title.
 		 * @param SharedCart $cart  Cart.
@@ -90,7 +90,7 @@ final class LinkPreviewText {
 		/**
 		 * Filters the link preview description of a cart page (og:description and the meta description).
 		 *
-		 * @since 3.0.1
+		 * @since 3.1.0
 		 *
 		 * @param string     $description Description.
 		 * @param SharedCart $cart        Cart.
