@@ -249,7 +249,8 @@ final class SharedCartPage implements Hookable {
 	}
 
 	/**
-	 * 2.x titled shared carts "Shared cart - <hash>"; show the configured title instead.
+	 * 2.x titled shared carts "Shared cart - <hash>"; show the configured title
+	 * instead, or what wcssc_cart_display_title returns.
 	 *
 	 * @param string $title Title.
 	 * @param int    $id    Post id.
@@ -259,11 +260,18 @@ final class SharedCartPage implements Hookable {
 			return $title;
 		}
 
-		if ( SharedCart::STATUS_SHARED === get_post_status( $id ) ) {
-			return esc_html( $this->settings->shared_cart_title() );
+		if ( SharedCart::STATUS_SHARED !== get_post_status( $id ) && ! has_filter( 'wcssc_cart_display_title' ) ) {
+			return $title;
 		}
 
-		return $title;
+		$current = $this->current();
+		$cart    = $current && $current->id() === (int) $id ? $current : $this->carts->find( (int) $id );
+
+		if ( ! $cart ) {
+			return $title;
+		}
+
+		return esc_html( $this->share->display_title( $cart ) );
 	}
 
 	/**

@@ -197,7 +197,7 @@ final class PostTypeCartRepository implements CartRepository {
 	/**
 	 * {@inheritDoc}
 	 */
-	public function find_expired_shared_ids( \DateTimeImmutable $before, int $limit ): array {
+	public function find_expired_shared_ids( \DateTimeImmutable $before, int $limit, int $offset = 0 ): array {
 		return array_map(
 			'intval',
 			get_posts(
@@ -205,6 +205,9 @@ final class PostTypeCartRepository implements CartRepository {
 					'post_type'        => PostType::NAME,
 					'post_status'      => SharedCart::STATUS_SHARED,
 					'numberposts'      => $limit,
+					'offset'           => max( 0, $offset ),
+					'orderby'          => 'ID',
+					'order'            => 'ASC',
 					'fields'           => 'ids',
 					'suppress_filters' => true,
 					'date_query'       => array(

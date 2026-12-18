@@ -172,7 +172,9 @@ final class CartMetaBoxes implements Hookable {
 
 		$status = in_array( $post->post_status, array( SharedCart::STATUS_SHARED, SharedCart::STATUS_SAVED ), true ) ? $post->post_status : SharedCart::STATUS_SAVED;
 
-		echo '<div class="wcssc-cart-summary__actions">';
+		// id="submitpost" lets WordPress's post.js handle these buttons as on any
+		// edit screen: without it, the "Leave site?" warning stays on after saving.
+		echo '<div id="submitpost" class="wcssc-cart-summary__actions">';
 		$trash = current_user_can( 'delete_post', $post->ID ) ? get_delete_post_link( $post->ID ) : '';
 		if ( $trash && $cart ) {
 			printf( '<a class="submitdelete deletion" href="%1$s">%2$s</a>', esc_url( $trash ), esc_html__( 'Move to Trash', 'wcssc' ) );

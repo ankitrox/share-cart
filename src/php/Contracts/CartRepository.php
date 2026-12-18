@@ -71,13 +71,14 @@ interface CartRepository {
 	public function increment_stat( int $id, string $stat ): void;
 
 	/**
-	 * Ids of shared (not saved) carts created before a date.
+	 * Ids of shared (not saved) carts created before a date, oldest id first.
 	 *
 	 * @param \DateTimeImmutable $before Cut-off.
 	 * @param int                $limit  Batch size.
+	 * @param int                $offset Number of matching carts to skip (those kept on an earlier pass).
 	 * @return int[]
 	 */
-	public function find_expired_shared_ids( \DateTimeImmutable $before, int $limit ): array;
+	public function find_expired_shared_ids( \DateTimeImmutable $before, int $limit, int $offset = 0 ): array;
 
 	/**
 	 * Ids of carts still stored in the 2.x format.

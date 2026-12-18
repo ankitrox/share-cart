@@ -187,7 +187,20 @@ final class CartEditScreen implements Hookable {
 	 * @param \WP_Post $post Post.
 	 */
 	public function description( $post ): void {
-		if ( ! $this->has_description || ! $post instanceof \WP_Post || PostType::NAME !== $post->post_type || SharedCart::STATUS_SHARED === $post->post_status ) {
+		if ( ! $this->has_description || ! $post instanceof \WP_Post || PostType::NAME !== $post->post_type ) {
+			return;
+		}
+
+		/**
+		 * Filters whether the cart edit screen shows the description field. Shared
+		 * links have none by default; saved carts and new carts do.
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param bool     $show Whether to show it.
+		 * @param \WP_Post $post Post.
+		 */
+		if ( ! apply_filters( 'wcssc_cart_edit_show_description', SharedCart::STATUS_SHARED !== $post->post_status, $post ) ) {
 			return;
 		}
 

@@ -88,7 +88,18 @@ class ShareCartService {
 			? $this->carts->find_shared_by_fingerprint( $fingerprint, $author )
 			: $this->guest_share( $fingerprint, $author );
 
-		if ( $existing ) {
+		/**
+		 * Filters whether an existing shared cart with the same contents is reused
+		 * instead of creating a new link. Restricted carts are never reused by
+		 * default.
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param bool       $reuse    Whether to reuse it.
+		 * @param SharedCart $existing Existing cart.
+		 * @param int        $user_id  Current user, 0 for guests.
+		 */
+		if ( $existing && apply_filters( 'wcssc_reuse_shared_cart', ! $existing->is_restricted(), $existing, $user_id ) ) {
 			return $existing;
 		}
 
@@ -169,6 +180,8 @@ class ShareCartService {
 		/**
 		 * Filters access to a cart. Return a WP_Error to block it, e.g. for expired
 		 * or password-protected links. Its message is shown to the visitor.
+		 * Restricted carts (SharedCart::is_restricted()) start with a
+		 * wcssc_cart_restricted error: return true to grant access.
 		 *
 		 * @since 3.0.0
 		 *
@@ -176,9 +189,23 @@ class ShareCartService {
 		 * @param SharedCart     $cart    Cart.
 		 * @param string         $context view or load.
 		 */
-		$access = apply_filters( 'wcssc_cart_access', true, $cart, $context );
+		$access = apply_filters( 'wcssc_cart_access', $this->default_access( $cart ), $cart, $context );
 
 		return is_wp_error( $access ) ? $access : true;
+	}
+
+	/**
+	 * Access before extensions decide: open, unless the cart is restricted.
+	 *
+	 * @param SharedCart $cart Cart.
+	 * @return true|\WP_Error
+	 */
+	private function default_access( SharedCart $cart ) {
+		if ( ! $cart->is_restricted() ) {
+			return true;
+		}
+
+		return new \WP_Error( 'wcssc_cart_restricted', __( 'This cart link is not available.', 'wcssc' ), array( 'status' => 403 ) );
 	}
 
 	/**
@@ -204,7 +231,29 @@ class ShareCartService {
 	 * @param SharedCart $cart Cart.
 	 */
 	public function display_title( SharedCart $cart ): string {
-		return $cart->is_saved() ? $cart->title() : $this->settings->shared_cart_title();
+		return self::filter_display_title( $cart->is_saved() ? $cart->title() : $this->settings->shared_cart_title(), $cart );
+	}
+
+	/**
+	 * Lets extensions change the title shown for a cart: the cart page heading,
+	 * the {title} of the link preview and the REST responses.
+	 *
+	 * @param string     $title Default title.
+	 * @param SharedCart $cart  Cart.
+	 */
+	public static function filter_display_title( string $title, SharedCart $cart ): string {
+		/**
+		 * Filters the title shown for a cart (page heading, link preview {title},
+		 * REST responses), e.g. to show a name chosen for a shared link.
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param string     $title Title: the cart's name for saved carts, the configured title for shared links.
+		 * @param SharedCart $cart  Cart.
+		 */
+		$filtered = apply_filters( 'wcssc_cart_display_title', $title, $cart );
+
+		return is_string( $filtered ) && '' !== trim( $filtered ) ? $filtered : $title;
 	}
 
 	/**

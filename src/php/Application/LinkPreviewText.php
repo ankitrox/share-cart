@@ -107,7 +107,7 @@ final class LinkPreviewText {
 	 * @return array<string, string>
 	 */
 	private function vars( SharedCart $cart, array $product_names, string $site ): array {
-		$title = $cart->is_saved() && '' !== trim( $cart->title() ) ? $cart->title() : $this->settings->shared_cart_title();
+		$title = ShareCartService::filter_display_title( $cart->is_saved() && '' !== trim( $cart->title() ) ? $cart->title() : $this->settings->shared_cart_title(), $cart );
 
 		return array(
 			'{title}'    => $title,

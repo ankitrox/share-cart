@@ -157,3 +157,47 @@ if ( ! function_exists( '_n' ) ) {
 		return 1 === (int) $number ? $single : $plural;
 	}
 }
+
+if ( ! class_exists( 'WP_Error' ) ) {
+	// phpcs:ignore Generic.Files.OneObjectStructurePerFile.MultipleFound
+	class WP_Error {
+		/**
+		 * Code.
+		 *
+		 * @var string
+		 */
+		private $code;
+
+		/**
+		 * Message.
+		 *
+		 * @var string
+		 */
+		private $message;
+
+		public function __construct( $code = '', $message = '', $data = '' ) {
+			$this->code    = (string) $code;
+			$this->message = (string) $message;
+		}
+
+		public function get_error_code() {
+			return $this->code;
+		}
+
+		public function get_error_message() {
+			return $this->message;
+		}
+	}
+}
+
+if ( ! function_exists( 'is_wp_error' ) ) {
+	function is_wp_error( $thing ) {
+		return $thing instanceof WP_Error;
+	}
+}
+
+if ( ! function_exists( '__return_false' ) ) {
+	function __return_false() {
+		return false;
+	}
+}

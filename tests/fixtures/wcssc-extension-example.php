@@ -87,6 +87,62 @@ add_action(
 			}
 		);
 
+		// Carts with example.restricted = yes are restricted: closed unless granted.
+		// Visitors with ?example_key=open are granted access.
+		add_filter(
+			'wcssc_prepare_cart',
+			static function ( $cart ) {
+				return 'yes' === $cart->attribute( 'example.restricted' ) ? $cart->with_attribute( \Ankit\WCSSC\Domain\SharedCart::ATTRIBUTE_RESTRICTED, true ) : $cart;
+			}
+		);
+		add_filter(
+			'wcssc_cart_access',
+			static function ( $access, $cart ) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- test fixture.
+				$granted = isset( $_GET['example_key'] ) && 'open' === $_GET['example_key'];
+				return $cart->is_restricted() && $granted && is_wp_error( $access ) && 'wcssc_cart_restricted' === $access->get_error_code() ? true : $access;
+			},
+			10,
+			2
+		);
+
+		// Example links never expire, are never reused, and always replace the cart.
+		add_filter(
+			'wcssc_cart_expires',
+			static function ( $expires, $cart ) {
+				return 'yes' === $cart->attribute( 'example.keep' ) ? false : $expires;
+			},
+			10,
+			2
+		);
+		add_filter(
+			'wcssc_reuse_shared_cart',
+			static function ( $reuse, $existing ) {
+				return 'yes' === $existing->attribute( 'example.blocked' ) ? false : $reuse;
+			},
+			10,
+			2
+		);
+		add_filter(
+			'wcssc_load_cart_mode',
+			static function ( $mode, $cart ) {
+				return 'yes' === $cart->attribute( 'example.replace' ) ? 'replace' : $mode;
+			},
+			10,
+			2
+		);
+
+		// Carts with example.named = yes show their own title and keep a description.
+		add_filter(
+			'wcssc_cart_display_title',
+			static function ( $title, $cart ) {
+				return 'yes' === $cart->attribute( 'example.named' ) && '' !== $cart->title() ? $cart->title() : $title;
+			},
+			10,
+			2
+		);
+		add_filter( 'wcssc_cart_edit_show_description', '__return_true' );
+
 		// Template and REST additions.
 		add_action(
 			'wcssc_after_shared_cart_items',

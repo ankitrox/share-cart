@@ -22,6 +22,13 @@ final class SharedCart {
 	const STATUS_SAVED  = 'publish';
 
 	/**
+	 * Attribute that marks a cart as restricted: nobody may view or load it unless
+	 * a wcssc_cart_access callback grants access. If the extension that restricted
+	 * the cart is turned off, the cart stays closed instead of becoming public.
+	 */
+	const ATTRIBUTE_RESTRICTED = 'wcssc.restricted';
+
+	/**
 	 * Id, null until stored.
 	 *
 	 * @var int|null
@@ -292,6 +299,13 @@ final class SharedCart {
 	 */
 	public function attribute( string $key, $fallback = null ) {
 		return array_key_exists( $key, $this->attributes ) ? $this->attributes[ $key ] : $fallback;
+	}
+
+	/**
+	 * Whether access needs an explicit grant, see ATTRIBUTE_RESTRICTED.
+	 */
+	public function is_restricted(): bool {
+		return (bool) $this->attribute( self::ATTRIBUTE_RESTRICTED, false );
 	}
 
 	/**

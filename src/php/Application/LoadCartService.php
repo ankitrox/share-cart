@@ -64,7 +64,18 @@ class LoadCartService {
 	 * @param Attribution|null $attribution Channel and UTM tags of the visit.
 	 */
 	public function load( SharedCart $cart, ?string $mode = null, ?Attribution $attribution = null ): LoadResult {
-		$mode        = $mode ? $mode : $this->settings->load_mode();
+		$mode = $mode ? $mode : $this->settings->load_mode();
+
+		/**
+		 * Filters how a cart is loaded: replace empties the visitor's cart first,
+		 * merge adds to it.
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param string     $mode replace or merge.
+		 * @param SharedCart $cart Cart.
+		 */
+		$mode        = 'merge' === apply_filters( 'wcssc_load_cart_mode', $mode, $cart ) ? 'merge' : 'replace';
 		$attribution = $attribution ? $attribution : new Attribution();
 
 		/**

@@ -9,6 +9,7 @@ namespace Ankit\WCSSC\Maintenance;
 
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
+use Ankit\WCSSC\Domain\SharedCart;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 
 defined( 'ABSPATH' ) || exit;
@@ -74,34 +75,58 @@ final class ExpiredCartsCleaner implements Hookable {
 
 	/**
 	 * Action Scheduler callback.
+	 *
+	 * @param mixed $offset Carts kept by earlier batches of this run.
 	 */
-	public function handle(): void {
-		$this->run();
+	public function handle( $offset = 0 ): void {
+		$this->run( is_numeric( $offset ) ? (int) $offset : 0 );
 	}
 
 	/**
 	 * Deletes one batch; schedules another run if more remain.
 	 *
+	 * Carts that an extension keeps (wcssc_cart_expires) stay at the start of the
+	 * list, so the next batch skips them.
+	 *
+	 * @param int $offset Carts kept by earlier batches of this run.
 	 * @return int Number of deleted carts.
 	 */
-	public function run(): int {
+	public function run( int $offset = 0 ): int {
 		$days = $this->settings->shared_link_expiry_days();
 
 		if ( $days <= 0 ) {
 			return 0;
 		}
 
-		$before = new \DateTimeImmutable( '-' . $days . ' days', new \DateTimeZone( 'UTC' ) );
-		$ids    = $this->carts->find_expired_shared_ids( $before, self::BATCH );
+		$before  = new \DateTimeImmutable( '-' . $days . ' days', new \DateTimeZone( 'UTC' ) );
+		$ids     = $this->carts->find_expired_shared_ids( $before, self::BATCH, $offset );
+		$deleted = 0;
 
 		foreach ( $ids as $id ) {
+			$cart = $this->carts->find( $id );
+
+			/**
+			 * Filters whether an old shared link is deleted by the expiry job.
+			 * Return false to keep it, e.g. for links built by a store manager.
+			 *
+			 * @since 3.2.0
+			 *
+			 * @param bool       $expires Whether to delete it.
+			 * @param SharedCart $cart    Cart.
+			 */
+			if ( $cart && ! apply_filters( 'wcssc_cart_expires', true, $cart ) ) {
+				++$offset;
+				continue;
+			}
+
 			$this->carts->delete( $id );
+			++$deleted;
 		}
 
 		if ( count( $ids ) === self::BATCH && function_exists( 'as_enqueue_async_action' ) ) {
-			as_enqueue_async_action( self::HOOK, array(), 'wcssc' );
+			as_enqueue_async_action( self::HOOK, array( $offset ), 'wcssc' );
 		}
 
-		return count( $ids );
+		return $deleted;
 	}
 }
