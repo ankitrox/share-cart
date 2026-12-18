@@ -16,8 +16,34 @@ defined( 'ABSPATH' ) || exit;
  * The 2.x front end listed and deleted saved carts through the core posts endpoint.
  * It stays available (and locked down) for code that still uses it; the plugin
  * itself uses wcssc/v2/carts.
+ *
+ * Reading one cart by id is limited to its owner and editors: the response holds
+ * the slug, which is the secret token of the share link, and ids are sequential.
  */
 class LegacyPostsController extends WP_REST_Posts_Controller {
+
+	/**
+	 * Only the owner (or a user who can edit the cart) may read a cart by id.
+	 *
+	 * @param \WP_REST_Request $request Request.
+	 * @return true|WP_Error
+	 */
+	public function get_item_permissions_check( $request ) {
+		$post = $this->get_post( $request['id'] );
+
+		if ( is_wp_error( $post ) ) {
+			return $post;
+		}
+
+		$owner = is_user_logged_in() && get_current_user_id() === (int) $post->post_author;
+
+		if ( ! $owner && ! current_user_can( 'edit_post', $post->ID ) ) {
+			// Same answer as for a cart that does not exist, so ids cannot be probed.
+			return new WP_Error( 'rest_post_invalid_id', __( 'Invalid post ID.' ), array( 'status' => 404 ) ); // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- core's own message.
+		}
+
+		return parent::get_item_permissions_check( $request );
+	}
 
 	/**
 	 * Logged-in users may list carts; the query is limited to their own.

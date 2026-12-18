@@ -76,8 +76,9 @@ templates/single-saved-cart.php   Shared cart page (overridable from the theme)
 
 ### Request flows
 
-- **Share**: the button opens the dialog → `POST wcssc/v2/share` → `ShareCartService` reads the session cart through `WooCartGateway`, returns the existing link for identical contents or stores a new `formed` cart with a random token.
-- **Open a link**: `/wcssc-cart/<token>/` → `SharedCartPage` renders the template with live prices.
+- **Share**: the button opens the dialog → `POST wcssc/v2/share` → `ShareCartService` reads the session cart through `WooCartGateway`, returns the existing link for identical contents or stores a new `formed` cart with a random token. Customers get back any earlier link of theirs; guests only a link they shared in the same WooCommerce session (`Domain\GuestShares`), because every guest cart has the same owner.
+- **Guest owner**: `Infrastructure\GuestAccount` manages the `wcssc_user` user. It only trusts a user it created (marked with `_wcssc_guest_account`, or the 2.x user: login `wcssc_user`, no email), never an account someone registered under that name. The user has no role and cannot sign in, use application passwords or reset its password. `Install\Upgrader` locks it down once per site (`wcssc_guest_account_secured`). When it replaces an untrusted user, it records it in `wcssc_former_guest_users` (user id → time), so the carts guests shared under that user still show as "Guest" in the admin; carts that user creates later show its name.
+- **Open a link**: `/wcssc-cart/<token>/` → `SharedCartPage` renders the template with live prices. The token is the only way in: `Frontend\CartQueryGuard` turns other front-end cart queries (`?post_type=wcssc-cart`, `?p=<id>`, feeds) into a 404, and `wp/v2/wcssc-cart/<id>` answers only the owner or an editor.
 - **Load**: `/wcssc-cart/<token>/?wcssc_load=1` → `LoadCartHandler` → `LoadCartService` replaces (or merges) the visitor's cart, skips unavailable products, redirects to the cart. No nonce, like WooCommerce's `?add-to-cart=`, so it works on cached pages.
 - **Save**: `POST wcssc/v2/carts` (logged in) → a `publish` cart owned by the customer, listed by `GET wcssc/v2/carts` and deleted with `DELETE wcssc/v2/carts/<id>`.
 - **Email**: `POST wcssc/v2/email` with the cart token. The body comes from the settings template, and the link is built on the server.

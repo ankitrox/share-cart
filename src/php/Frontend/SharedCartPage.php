@@ -445,7 +445,8 @@ final class SharedCartPage implements Hookable {
 	/**
 	 * Block themes print the author, date, comments and post navigation in the single
 	 * template. On cart pages that would reveal who shared the cart, so those
-	 * blocks are hidden.
+	 * blocks are hidden, together with the words that join them ("— by", "Written
+	 * by … in") and a template part left empty by that.
 	 *
 	 * @param string $content Block HTML.
 	 * @param array  $block   Parsed block.
@@ -477,7 +478,26 @@ final class SharedCartPage implements Hookable {
 			)
 		);
 
-		return in_array( $block['blockName'], $hidden, true ) ? '' : $content;
+		if ( PostMetaBlocks::is_meta_only( $block, $hidden ) ) {
+			return '';
+		}
+
+		// E.g. Twenty Twenty-Four's "post-meta" part, once its line is hidden.
+		if ( 'core/template-part' === $block['blockName'] && self::is_blank( (string) $content ) ) {
+			return '';
+		}
+
+		return $content;
+	}
+
+	/**
+	 * Whether rendered HTML shows nothing: no text and no media.
+	 *
+	 * @param string $html HTML.
+	 */
+	private static function is_blank( string $html ): bool {
+		return '' === trim( html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' ) )
+			&& ! preg_match( '/<(img|svg|video|iframe|picture|canvas|input|button)\b/i', $html );
 	}
 
 	/**

@@ -17,6 +17,7 @@ use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\ServiceProvider;
 use Ankit\WCSSC\Frontend\AccountPage;
 use Ankit\WCSSC\Frontend\Assets;
+use Ankit\WCSSC\Frontend\CartQueryGuard;
 use Ankit\WCSSC\Frontend\ClientConfig;
 use Ankit\WCSSC\Frontend\LoadCartHandler;
 use Ankit\WCSSC\Frontend\MountPoint;
@@ -74,6 +75,7 @@ final class FrontendServiceProvider implements ServiceProvider {
 			)
 		);
 		$c->set( Shortcode::class, static fn( Container $c ) => new Shortcode( $c->get( MountPoint::class ) ) );
+		$c->set( CartQueryGuard::class, static fn() => new CartQueryGuard() );
 	}
 
 	/**
@@ -85,5 +87,6 @@ final class FrontendServiceProvider implements ServiceProvider {
 		$c->get( LoadCartHandler::class )->register();
 		$c->get( AccountPage::class )->register();
 		$c->get( Shortcode::class )->register();
+		$c->get( CartQueryGuard::class )->register();
 	}
 }

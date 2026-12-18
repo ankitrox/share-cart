@@ -21,6 +21,7 @@ use Ankit\WCSSC\Contracts\CaptchaVerifier;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\ProductCatalog;
 use Ankit\WCSSC\Contracts\ServiceProvider;
+use Ankit\WCSSC\Infrastructure\GuestAccount;
 use Ankit\WCSSC\Infrastructure\LegacyCartNormalizer;
 use Ankit\WCSSC\Infrastructure\PostType;
 use Ankit\WCSSC\Infrastructure\PostTypeCartRepository;
@@ -54,6 +55,7 @@ final class CoreServiceProvider implements ServiceProvider {
 		$c->set( ChannelRegistry::class, static fn() => new ChannelRegistry() );
 		$c->set( CaptchaVerifier::class, static fn( Container $c ) => CaptchaFactory::from_settings( $c->get( SettingsRepository::class ) ) );
 		$c->set( PostType::class, static fn() => new PostType() );
+		$c->set( GuestAccount::class, static fn() => new GuestAccount() );
 		$c->set( Upgrader::class, static fn( Container $c ) => new Upgrader( $c->get( CartRepository::class ) ) );
 
 		$c->set(
@@ -104,6 +106,7 @@ final class CoreServiceProvider implements ServiceProvider {
 		add_action( 'init', array( $this, 'load_textdomain' ), 1 );
 
 		$c->get( PostType::class )->register();
+		$c->get( GuestAccount::class )->register();
 		$c->get( Upgrader::class )->register();
 		$c->get( OrderAttribution::class )->register();
 	}

@@ -19,9 +19,15 @@ foreach ( $wcssc_ids as $wcssc_id ) {
 	wp_delete_post( (int) $wcssc_id, true );
 }
 
-// Guest user that owned anonymous shared carts.
-$wcssc_user = (int) get_option( 'wcssc_user' );
-if ( $wcssc_user ) {
+// Guest user that owned anonymous shared carts. Only a user the plugin created
+// (marked, or the 2.x user: "wcssc_user" without an email), never a person's account.
+$wcssc_user  = (int) get_option( 'wcssc_user' );
+$wcssc_guest = $wcssc_user ? get_userdata( $wcssc_user ) : false;
+if (
+	$wcssc_guest
+	&& '' === trim( (string) $wcssc_guest->user_email )
+	&& ( get_user_meta( $wcssc_user, '_wcssc_guest_account', true ) || 'wcssc_user' === $wcssc_guest->user_login )
+) {
 	require_once ABSPATH . 'wp-admin/includes/user.php';
 	wp_delete_user( $wcssc_user );
 }

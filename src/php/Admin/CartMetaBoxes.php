@@ -14,6 +14,7 @@ use Ankit\WCSSC\Application\Preview\CartPreviewLine;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
 use Ankit\WCSSC\Domain\SharedCart;
+use Ankit\WCSSC\Infrastructure\GuestAccount;
 use Ankit\WCSSC\Infrastructure\PostType;
 
 defined( 'ABSPATH' ) || exit;
@@ -384,9 +385,10 @@ final class CartMetaBoxes implements Hookable {
 	 * @param SharedCart $cart Cart.
 	 */
 	private function owner( SharedCart $cart ): string {
-		$author = $cart->author_id();
+		$author  = $cart->author_id();
+		$created = $cart->created_at();
 
-		if ( $author <= 0 || (int) get_option( 'wcssc_user', 0 ) === $author ) {
+		if ( GuestAccount::owns_as_guest( $author, $created ? $created->getTimestamp() : null ) ) {
 			return esc_html__( 'Guest', 'wcssc' );
 		}
 
