@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Save and Share Cart for WooCommerce 3.0.0\n"
+"Project-Id-Version: Save and Share Cart for WooCommerce 3.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/share-cart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-16T06:28:08+00:00\n"
+"POT-Creation-Date: 2026-12-18T07:32:19+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: wcssc\n"
@@ -50,13 +50,14 @@ msgid "When"
 msgstr ""
 
 #: src/php/Admin/ActivityFormatter.php:92
-#: src/php/Admin/CartMetaBoxes.php:72
-#: src/php/Admin/SettingsSchema.php:357
+#: src/php/Admin/CartMetaBoxes.php:115
+#: src/php/Admin/SettingsSchema.php:389
 #: src/php/Privacy/PrivacyHandler.php:189
 msgid "Activity"
 msgstr ""
 
 #: src/php/Admin/ActivityFormatter.php:94
+#: src/php/Admin/CartMetaBoxes.php:97
 #: src/php/Admin/OverviewPage.php:100
 #: src/php/Privacy/PrivacyHandler.php:193
 #: src/js/components/SavedCarts/SavedCartRow.js:26
@@ -73,52 +74,61 @@ msgstr ""
 msgid "%s ago"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:114
+#: src/php/Admin/AdminHooks.php:116
 #: src/php/Admin/AdminMenu.php:80
 msgid "Settings"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:128
+#: src/php/Admin/AdminHooks.php:130
 msgid "Save and Share Cart: the JavaScript build is missing. Run \"npm install && npm run build\" in the plugin folder."
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:134
+#: src/php/Admin/AdminHooks.php:136
 msgid "Save and Share Cart: add your captcha secret key so captchas are verified on the server. Until then bots can skip the captcha."
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:136
+#: src/php/Admin/AdminHooks.php:138
 msgid "Open security settings"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:151
+#: src/php/Admin/AdminHooks.php:171
+#: src/php/Admin/CartMetaBoxes.php:392
+msgid "Guest"
+msgstr ""
+
+#: src/php/Admin/AdminHooks.php:185
 msgid "Type"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:152
+#: src/php/Admin/AdminHooks.php:186
+#: src/php/Admin/CartMetaBoxes.php:150
 #: src/js/components/SavedCarts/SavedCartRow.js:36
 #: src/js/components/SavedCarts/SavedCarts.js:87
 msgid "Items"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:153
+#: src/php/Admin/AdminHooks.php:187
+#: src/php/Admin/CartMetaBoxes.php:228
 msgid "Views"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:154
+#: src/php/Admin/AdminHooks.php:188
 msgid "Loads"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:155
+#: src/php/Admin/AdminHooks.php:189
+#: src/php/Admin/CartMetaBoxes.php:230
 #: src/php/Admin/OverviewPage.php:81
 #: src/php/Admin/OverviewPage.php:100
 msgid "Orders"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:216
+#: src/php/Admin/AdminHooks.php:250
 msgid "Saved"
 msgstr ""
 
-#: src/php/Admin/AdminHooks.php:216
+#: src/php/Admin/AdminHooks.php:250
+#: src/php/Admin/CartMetaBoxes.php:139
 msgid "Shared link"
 msgstr ""
 
@@ -138,30 +148,181 @@ msgstr ""
 msgid "Share Cart"
 msgstr ""
 
-#: src/php/Admin/CartMetaBoxes.php:69
+#: src/php/Admin/CartEditScreen.php:89
+msgid "Cart updated."
+msgstr ""
+
+#: src/php/Admin/CartEditScreen.php:90
+msgid "Cart saved."
+msgstr ""
+
+#: src/php/Admin/CartEditScreen.php:196
+#: src/php/Privacy/PrivacyHandler.php:121
+msgid "Description"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:106
 #: src/php/Privacy/PrivacyHandler.php:125
 msgid "Products"
 msgstr ""
 
-#: src/php/Admin/CartMetaBoxes.php:85
-msgid "This cart is empty."
+#: src/php/Admin/CartMetaBoxes.php:139
+msgid "Saved cart"
 msgstr ""
 
-#: src/php/Admin/CartMetaBoxes.php:92
-msgid "(deleted)"
+#: src/php/Admin/CartMetaBoxes.php:143
+msgid "Owner"
 msgstr ""
 
-#: src/php/Admin/CartMetaBoxes.php:96
+#: src/php/Admin/CartMetaBoxes.php:146
+msgid "Created"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:156
+#: src/js/components/views/ChannelsView.js:55
+msgid "Cart link"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:160
+msgid "Copied"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:161
+#: src/js/components/views/ChannelsView.js:75
+msgid "Copy"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:166
 msgid "Open the cart page"
 msgstr ""
 
-#. translators: 1: views, 2: loads, 3: orders.
-#: src/php/Admin/CartMetaBoxes.php:113
-msgid "Opened %1$s times, added to a cart %2$s times, %3$s orders."
+#. translators: Accessibility text.
+#: src/php/Admin/CartMetaBoxes.php:168
+msgid "(opens in a new tab)"
 msgstr ""
 
-#: src/php/Admin/CartMetaBoxes.php:125
+#: src/php/Admin/CartMetaBoxes.php:178
+msgid "Move to Trash"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:184
+msgid "Update"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:184
+msgid "Save"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:200
+msgid "This cart is empty."
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:223
+#: src/php/Admin/CartMetaBoxes.php:246
 msgid "No activity recorded yet."
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:229
+#: src/php/Admin/OverviewPage.php:80
+#: src/php/Application/Analytics/StatsService.php:149
+msgid "Added to a cart"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:262
+#: templates/single-saved-cart.php:41
+#: templates/single-saved-cart.php:70
+msgid "Product"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:263
+#: templates/single-saved-cart.php:43
+#: templates/single-saved-cart.php:82
+msgid "Quantity"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:264
+msgid "Total"
+msgstr ""
+
+#. translators: %s: number of items.
+#: src/php/Admin/CartMetaBoxes.php:276
+msgid "%s item"
+msgid_plural "%s items"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of cart lines.
+#: src/php/Admin/CartMetaBoxes.php:283
+msgid "%s product can no longer be bought."
+msgid_plural "%s products can no longer be bought."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/php/Admin/CartMetaBoxes.php:289
+#: templates/single-saved-cart.php:44
+#: templates/single-saved-cart.php:85
+msgid "Subtotal"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:291
+msgid "At today’s prices"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:308
+msgid "Deleted"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:311
+msgid "Not for sale"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:314
+msgid "Out of stock"
+msgstr ""
+
+#. translators: %d: product id.
+#: src/php/Admin/CartMetaBoxes.php:319
+msgid "Product #%d"
+msgstr ""
+
+#. translators: %s: product SKU.
+#: src/php/Admin/CartMetaBoxes.php:343
+msgid "SKU: %s"
+msgstr ""
+
+#: src/php/Admin/CartMetaBoxes.php:352
+msgid "Quantity:"
+msgstr ""
+
+#. translators: %s: unit price.
+#: src/php/Admin/CartMetaBoxes.php:364
+msgid "%s each"
+msgstr ""
+
+#. translators: %d: user id.
+#: src/php/Admin/CartMetaBoxes.php:399
+msgid "Deleted user #%d"
+msgstr ""
+
+#: src/php/Admin/OpenGraphImageField.php:45
+msgid "The default preview image must be an image from the media library."
+msgstr ""
+
+#. translators: 1: image width, 2: image height, 3: minimum width, 4: minimum height, in pixels.
+#: src/php/Admin/OpenGraphImageField.php:51
+msgid "The default preview image is %1$d × %2$d pixels. Choose an image of at least %3$d × %4$d pixels."
+msgstr ""
+
+#: src/php/Admin/OpenGraphImageField.php:139
+msgid "Choose image"
+msgstr ""
+
+#: src/php/Admin/OpenGraphImageField.php:140
+msgid "Replace image"
+msgstr ""
+
+#: src/php/Admin/OpenGraphImageField.php:142
+msgid "Remove image"
 msgstr ""
 
 #: src/php/Admin/OverviewPage.php:68
@@ -185,11 +346,6 @@ msgstr ""
 
 #: src/php/Admin/OverviewPage.php:79
 msgid "Links opened"
-msgstr ""
-
-#: src/php/Admin/OverviewPage.php:80
-#: src/php/Application/Analytics/StatsService.php:149
-msgid "Added to a cart"
 msgstr ""
 
 #: src/php/Admin/OverviewPage.php:82
@@ -217,18 +373,18 @@ msgstr ""
 msgid "No activity yet. Shares, visits and orders from shared carts will show up here."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:55
+#: src/php/Admin/SettingsSchema.php:56
 msgid "General"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:56
+#: src/php/Admin/SettingsSchema.php:57
 #: src/php/Channels/ChannelRegistry.php:113
 msgid "Email"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:57
-#: src/php/Admin/SettingsSchema.php:250
-#: src/php/Admin/SettingsSchema.php:259
+#: src/php/Admin/SettingsSchema.php:58
+#: src/php/Admin/SettingsSchema.php:251
+#: src/php/Admin/SettingsSchema.php:260
 #: src/php/Infrastructure/SettingsRepository.php:88
 #: src/php/Privacy/PrivacyHandler.php:67
 #: src/php/Privacy/PrivacyHandler.php:87
@@ -236,216 +392,250 @@ msgstr ""
 msgid "Saved carts"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:58
+#: src/php/Admin/SettingsSchema.php:59
 msgid "Security"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:59
-#: src/php/Admin/SettingsSchema.php:324
+#: src/php/Admin/SettingsSchema.php:60
+#: src/php/Admin/SettingsSchema.php:325
 msgid "Advanced"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:117
+#: src/php/Admin/SettingsSchema.php:118
 msgid "Share button"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:119
+#: src/php/Admin/SettingsSchema.php:120
 msgid "Shoppers press this button to get a link to their cart."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:123
+#: src/php/Admin/SettingsSchema.php:124
 msgid "Show the button in"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:129
+#: src/php/Admin/SettingsSchema.php:130
 msgid "In the Cart and Checkout blocks the button is a block inside the order summary: you can move it in the Site Editor. It can also be placed anywhere with the \"Share Cart\" block or the [wcssc_share_cart] shortcode."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:132
+#: src/php/Admin/SettingsSchema.php:133
 msgid "Position in the classic cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:138
+#: src/php/Admin/SettingsSchema.php:139
 msgid "Before cart table"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:139
+#: src/php/Admin/SettingsSchema.php:140
 msgid "After cart table"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:140
+#: src/php/Admin/SettingsSchema.php:141
 msgid "Before cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:141
+#: src/php/Admin/SettingsSchema.php:142
 msgid "After cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:142
+#: src/php/Admin/SettingsSchema.php:143
 msgid "Beside the \"Update cart\" button"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:143
+#: src/php/Admin/SettingsSchema.php:144
 msgid "Below \"Proceed to checkout\""
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:147
+#: src/php/Admin/SettingsSchema.php:148
 msgid "Button text"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:149
+#: src/php/Admin/SettingsSchema.php:150
 #: src/php/Infrastructure/SettingsRepository.php:74
 #: src/js/entries/blocks-editor.js:24
 msgid "Share cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:153
+#: src/php/Admin/SettingsSchema.php:154
 msgid "Shared cart page title"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:155
+#: src/php/Admin/SettingsSchema.php:156
 #: src/php/Infrastructure/SettingsRepository.php:81
 msgid "Shared cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:157
+#: src/php/Admin/SettingsSchema.php:158
 msgid "Title of shared cart pages. Saved carts use the name the customer gave them."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:164
+#: src/php/Admin/SettingsSchema.php:165
 msgid "Sharing options"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:166
+#: src/php/Admin/SettingsSchema.php:167
 msgid "Choose how shoppers can share their cart link."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:175
+#: src/php/Admin/SettingsSchema.php:176
 msgid "Enabled options"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:200
+#: src/php/Admin/SettingsSchema.php:201
 msgid "Email cart settings"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:206
+#: src/php/Admin/SettingsSchema.php:207
 msgid "\"From\" address"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:208
+#: src/php/Admin/SettingsSchema.php:209
 msgid "Leave empty to use the WordPress default."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:212
+#: src/php/Admin/SettingsSchema.php:213
 msgid "\"From\" name"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:217
+#: src/php/Admin/SettingsSchema.php:218
 msgid "Email body"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:222
+#: src/php/Admin/SettingsSchema.php:223
 msgid "Placeholders: {cart_link} the shared cart link, {blogname} the site name, {siteurl} the site address."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:226
+#: src/php/Admin/SettingsSchema.php:227
 msgid "Emails per visitor per hour"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:252
+#: src/php/Admin/SettingsSchema.php:253
 msgid "Logged-in customers can save carts and find them in My Account. Enable the \"Save cart\" sharing option in General."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:256
+#: src/php/Admin/SettingsSchema.php:257
 msgid "My Account menu label"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:262
+#: src/php/Admin/SettingsSchema.php:263
 msgid "Cart name field label"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:265
+#: src/php/Admin/SettingsSchema.php:266
 #: src/php/Infrastructure/SettingsRepository.php:95
 msgid "Cart name"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:282
+#: src/php/Admin/SettingsSchema.php:283
 msgid "Bot protection"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:284
+#: src/php/Admin/SettingsSchema.php:285
 msgid "Ask visitors to solve a captcha before they can share or email a cart. Emails are also rate limited (see Email)."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:288
+#: src/php/Admin/SettingsSchema.php:289
 msgid "Captcha"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:293
+#: src/php/Admin/SettingsSchema.php:294
 msgid "None"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:294
+#: src/php/Admin/SettingsSchema.php:295
 msgid "Google reCAPTCHA v2 (checkbox)"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:295
+#: src/php/Admin/SettingsSchema.php:296
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:299
+#: src/php/Admin/SettingsSchema.php:300
 msgid "Site key"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:304
+#: src/php/Admin/SettingsSchema.php:305
 msgid "Secret key"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:307
+#: src/php/Admin/SettingsSchema.php:308
 msgid "Required to verify captchas on the server. Without it the captcha is only checked in the browser."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:329
+#: src/php/Admin/SettingsSchema.php:330
 msgid "When a shared cart is loaded"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:334
+#: src/php/Admin/SettingsSchema.php:335
 msgid "Replace the visitor's cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:335
+#: src/php/Admin/SettingsSchema.php:336
 msgid "Add to the visitor's cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:339
+#: src/php/Admin/SettingsSchema.php:340
 msgid "Delete shared links after (days)"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:347
+#: src/php/Admin/SettingsSchema.php:348
 msgid "Anonymous share links older than this are deleted daily. Saved carts are never deleted. 0 keeps links forever."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:350
+#: src/php/Admin/SettingsSchema.php:351
 msgid "Link previews"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:351
+#: src/php/Admin/SettingsSchema.php:352
 msgid "Add Open Graph tags (title, image) to shared cart pages"
 msgstr ""
 
 #: src/php/Admin/SettingsSchema.php:358
+#: src/js/admin/og-image/picker.js:104
+msgid "Default preview image"
+msgstr ""
+
+#. translators: 1: minimum width, 2: minimum height, in pixels.
+#: src/php/Admin/SettingsSchema.php:364
+msgid "Used in link previews of every shared cart. Without one, the first product image is used. At least %1$d × %2$d pixels; larger images can be cropped to that size. Images with a short headline and a call to action (for example \"Tap to add to your cart\") get more clicks."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:370
+msgid "Preview title"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:374
+msgid "{title}: {products}"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:376
+msgid "Page title and og:title of cart pages, up to 70 characters. Placeholders: {title} the cart title, {products} the product names, {count} the number of items, {site} the site name. Leave empty for \"{title}: {products}\"."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:379
+msgid "Preview description"
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:383
+msgid "{products}, picked for you at {site}. Open the link to add all {count} items to your cart in one click."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:386
+msgid "og:description and meta description of cart pages. Aim for 80 to 125 characters; longer text is cut at 160. Same placeholders as the title. Leave empty for a description built from the cart's products."
+msgstr ""
+
+#: src/php/Admin/SettingsSchema.php:390
 msgid "Record cart activity (links shared, views, loads and orders) for the Share Cart overview"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:362
+#: src/php/Admin/SettingsSchema.php:394
 msgid "No IP addresses are stored. Visitors are counted with an anonymous id that changes every day."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:365
+#: src/php/Admin/SettingsSchema.php:397
 msgid "Uninstall"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:366
+#: src/php/Admin/SettingsSchema.php:398
 msgid "Delete all carts, activity and settings when the plugin is deleted"
 msgstr ""
 
@@ -491,6 +681,28 @@ msgstr ""
 msgid "The email could not be sent right now. Please try again later."
 msgstr ""
 
+#. translators: Placeholders, keep them in English: {products} product names, {site} site name, {count} number of items.
+#: src/php/Application/LinkPreviewText.php:83
+msgid "{products}, picked for you at {site}. Open the link to add it to your cart in one click."
+msgid_plural "{products}, picked for you at {site}. Open the link to add all {count} items to your cart in one click."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: Placeholder, keep it in English: {site} site name.
+#: src/php/Application/LinkPreviewText.php:85
+msgid "A cart picked for you at {site}. Open the link to add the products to your cart in one click."
+msgstr ""
+
+#. translators: 1: comma-separated product names, 2: number of other products.
+#: src/php/Application/LinkPreviewText.php:147
+msgid "%1$s and %2$d more"
+msgstr ""
+
+#. translators: 1: comma-separated product names, 2: last product name.
+#: src/php/Application/LinkPreviewText.php:155
+msgid "%1$s and %2$s"
+msgstr ""
+
 #: src/php/Application/SavedCartsService.php:67
 msgid "Please log in to save carts."
 msgstr ""
@@ -508,11 +720,11 @@ msgstr ""
 msgid "This cart does not exist."
 msgstr ""
 
-#: src/php/Application/ShareCartService.php:80
+#: src/php/Application/ShareCartService.php:82
 msgid "Your cart is empty, there is nothing to share yet."
 msgstr ""
 
-#: src/php/Application/ShareCartService.php:162
+#: src/php/Application/ShareCartService.php:194
 msgid "This cart link is no longer available."
 msgstr ""
 
@@ -549,11 +761,11 @@ msgstr ""
 msgid "Save cart (logged-in customers)"
 msgstr ""
 
-#: src/php/Compat/LegacyPostsController.php:30
+#: src/php/Compat/LegacyPostsController.php:56
 msgid "You must be logged in to view saved carts."
 msgstr ""
 
-#: src/php/Compat/LegacyPostsController.php:68
+#: src/php/Compat/LegacyPostsController.php:94
 msgid "You are not allowed to delete this cart."
 msgstr ""
 
@@ -594,13 +806,6 @@ msgstr[1] ""
 msgid "The shared cart was added to your cart."
 msgstr ""
 
-#. translators: 1: number of items, 2: site name.
-#: src/php/Frontend/SharedCartPage.php:294
-msgid "%1$d item in a cart shared from %2$s"
-msgid_plural "%1$d items in a cart shared from %2$s"
-msgstr[0] ""
-msgstr[1] ""
-
 #: src/php/Http/AbstractController.php:67
 msgid "Too many requests. Please wait a moment and try again."
 msgstr ""
@@ -622,79 +827,87 @@ msgstr ""
 msgid "Sorry, you are not allowed to view cart activity."
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:37
+#: src/php/Infrastructure/GuestAccount.php:158
+msgid "This account cannot be used to sign in."
+msgstr ""
+
+#: src/php/Infrastructure/GuestAccount.php:222
+msgid "Guest shopper"
+msgstr ""
+
+#: src/php/Infrastructure/PostType.php:69
 msgctxt "Post type general name"
 msgid "Saved Carts"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:38
+#: src/php/Infrastructure/PostType.php:70
 msgctxt "Post type singular name"
 msgid "Saved Cart"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:39
+#: src/php/Infrastructure/PostType.php:71
 msgctxt "Admin Menu text"
 msgid "Saved Carts"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:40
+#: src/php/Infrastructure/PostType.php:72
 msgctxt "Add New on Toolbar"
 msgid "Saved Cart"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:41
+#: src/php/Infrastructure/PostType.php:73
 msgid "Add New"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:42
+#: src/php/Infrastructure/PostType.php:74
 msgid "Add New Saved Cart"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:43
+#: src/php/Infrastructure/PostType.php:75
 msgid "New Saved Cart"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:44
+#: src/php/Infrastructure/PostType.php:76
 msgid "Edit Saved Cart"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:45
+#: src/php/Infrastructure/PostType.php:77
 msgid "View Saved Cart"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:46
+#: src/php/Infrastructure/PostType.php:78
 msgid "All Shared & Saved Carts"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:47
+#: src/php/Infrastructure/PostType.php:79
 msgid "Search Carts"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:48
+#: src/php/Infrastructure/PostType.php:80
 msgid "No carts found."
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:49
+#: src/php/Infrastructure/PostType.php:81
 msgid "No carts found in Trash."
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:50
+#: src/php/Infrastructure/PostType.php:82
 msgctxt "Screen reader text"
 msgid "Filter carts list"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:51
+#: src/php/Infrastructure/PostType.php:83
 msgctxt "Screen reader text"
 msgid "Carts list"
 msgstr ""
 
-#: src/php/Infrastructure/PostType.php:95
+#: src/php/Infrastructure/PostType.php:127
 msgctxt "Cart status"
 msgid "Shared"
 msgstr ""
 
 #. translators: %s: number of carts.
-#: src/php/Infrastructure/PostType.php:101
+#: src/php/Infrastructure/PostType.php:133
 msgid "Shared <span class=\"count\">(%s)</span>"
 msgid_plural "Shared <span class=\"count\">(%s)</span>"
 msgstr[0] ""
@@ -709,10 +922,6 @@ msgid ""
 "Open it here: {cart_link}\n"
 "\n"
 "{siteurl}"
-msgstr ""
-
-#: src/php/Install/Installer.php:63
-msgid "Guest shopper"
 msgstr ""
 
 #: src/php/Placements/CartBlockPlacement.php:57
@@ -749,10 +958,6 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
-#: src/php/Privacy/PrivacyHandler.php:121
-msgid "Description"
-msgstr ""
-
 #: src/php/Privacy/PrivacyHandler.php:129
 #: src/js/entries/blocks-editor.js:41
 msgid "Link"
@@ -774,24 +979,9 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: templates/single-saved-cart.php:41
-#: templates/single-saved-cart.php:70
-msgid "Product"
-msgstr ""
-
 #: templates/single-saved-cart.php:42
 #: templates/single-saved-cart.php:79
 msgid "Price"
-msgstr ""
-
-#: templates/single-saved-cart.php:43
-#: templates/single-saved-cart.php:82
-msgid "Quantity"
-msgstr ""
-
-#: templates/single-saved-cart.php:44
-#: templates/single-saved-cart.php:85
-msgid "Subtotal"
 msgstr ""
 
 #: templates/single-saved-cart.php:75
@@ -820,6 +1010,15 @@ msgstr ""
 
 #: woo-save-share-cart.php:38
 msgid "Save and Share Cart for WooCommerce is missing its Composer autoloader. Run \"composer install\" in the plugin folder."
+msgstr ""
+
+#. translators: 1: image width, 2: image height, 3: minimum width, 4: minimum height, in pixels.
+#: src/js/admin/og-image/picker.js:29
+msgid "This image is %1$d × %2$d pixels. Choose an image of at least %3$d × %4$d pixels."
+msgstr ""
+
+#: src/js/admin/og-image/picker.js:97
+msgid "Select"
 msgstr ""
 
 #: src/js/api/client.js:54
@@ -933,14 +1132,6 @@ msgstr ""
 
 #: src/js/components/views/ChannelsView.js:47
 msgid "Anyone with this link can see the products in your cart and add them to their own cart."
-msgstr ""
-
-#: src/js/components/views/ChannelsView.js:55
-msgid "Cart link"
-msgstr ""
-
-#: src/js/components/views/ChannelsView.js:75
-msgid "Copy"
 msgstr ""
 
 #: src/js/components/views/EmailForm.js:33
