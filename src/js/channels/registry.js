@@ -21,7 +21,20 @@
  * @property {Object} actions   Store actions (setView, setNotice...).
  */
 
-const behaviours = new Map();
+/**
+ * Behaviours of the page, shared by every bundle that includes this file (the
+ * classic mounts and the Cart block), so a channel registered through either
+ * bundle's window.wcssc.registerChannel works whichever bundle opened the dialog.
+ *
+ * @return {Map<string, ChannelBehaviour>} Behaviours by channel id.
+ */
+function behaviours() {
+	const root = typeof window !== 'undefined' ? window : globalThis;
+	if ( ! ( root.wcsscChannelBehaviours instanceof Map ) ) {
+		root.wcsscChannelBehaviours = new Map();
+	}
+	return root.wcsscChannelBehaviours;
+}
 
 /**
  * Registers or replaces a channel behaviour.
@@ -30,7 +43,8 @@ const behaviours = new Map();
  * @param {ChannelBehaviour} behaviour Behaviour.
  */
 export function registerChannel( id, behaviour ) {
-	behaviours.set( id, { ...( behaviours.get( id ) || {} ), ...behaviour } );
+	const all = behaviours();
+	all.set( id, { ...( all.get( id ) || {} ), ...behaviour } );
 }
 
 /**
@@ -40,7 +54,7 @@ export function registerChannel( id, behaviour ) {
  * @return {ChannelBehaviour} Behaviour.
  */
 export function getChannelBehaviour( id ) {
-	return behaviours.get( id ) || {};
+	return behaviours().get( id ) || {};
 }
 
 /**

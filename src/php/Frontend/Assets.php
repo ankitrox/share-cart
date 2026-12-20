@@ -78,12 +78,54 @@ final class Assets implements Hookable {
 	}
 
 	/**
-	 * Enqueues the classic front-end bundle and its configuration.
+	 * Enqueues the classic front-end bundle and its configuration, then the
+	 * add-on scripts that extend the share UI.
 	 */
 	public function enqueue_frontend(): void {
 		$this->print_config( self::FRONTEND );
 		wp_enqueue_script( self::FRONTEND );
 		wp_enqueue_style( self::FRONTEND );
+
+		foreach ( $this->extension_handles( 'classic' ) as $handle ) {
+			wp_enqueue_script( $handle );
+			if ( wp_style_is( $handle, 'registered' ) ) {
+				wp_enqueue_style( $handle );
+			}
+		}
+	}
+
+	/**
+	 * Registered script handles of add-ons that extend the share UI (channels,
+	 * dialog views, saved cart actions). They load wherever the share button or
+	 * My Account > Saved carts does, after the plugin's own bundle; a style
+	 * registered under the same handle is enqueued with the script.
+	 *
+	 * @param string $context "classic" (classic placements, My Account) or "blocks" (Cart and Checkout blocks).
+	 * @return string[]
+	 */
+	public function extension_handles( string $context ): array {
+		/**
+		 * Filters the add-on scripts loaded with the share UI. Register the
+		 * scripts on init (priority 9 or lower, before WooCommerce registers its
+		 * blocks); unregistered handles are ignored.
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param string[] $handles Script handles.
+		 * @param string   $context "classic" or "blocks".
+		 */
+		$handles = (array) apply_filters( 'wcssc_frontend_extension_scripts', array(), $context );
+
+		return array_values(
+			array_unique(
+				array_filter(
+					array_map( 'strval', $handles ),
+					static function ( string $handle ): bool {
+						return '' !== $handle && wp_script_is( $handle, 'registered' );
+					}
+				)
+			)
+		);
 	}
 
 	/**

@@ -39,8 +39,11 @@ final class Plugin {
 	 * 1: wcssc_cart_expires, wcssc_reuse_shared_cart, wcssc_load_cart_mode and
 	 *    restricted carts (SharedCart::ATTRIBUTE_RESTRICTED).
 	 * 2: wcssc_cart_display_title and wcssc_cart_edit_show_description.
+	 * 3: wcssc_frontend_extension_scripts, and in JavaScript the wcssc.ready
+	 *    action, channel behaviours shared by every bundle of the page and the
+	 *    wcssc.savedCart.actions filter.
 	 */
-	const API_REVISION = 2;
+	const API_REVISION = 3;
 
 	/**
 	 * Singleton instance.

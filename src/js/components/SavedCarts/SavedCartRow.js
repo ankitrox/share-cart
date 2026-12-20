@@ -1,5 +1,6 @@
-import { useState } from '@wordpress/element';
+import { Fragment, useState } from '@wordpress/element';
 import { __, _n, sprintf } from '@wordpress/i18n';
+import { applyFilters } from '@wordpress/hooks';
 import { copyText } from '../../utils/clipboard';
 
 export default function SavedCartRow( { cart, onDelete } ) {
@@ -20,6 +21,13 @@ export default function SavedCartRow( { cart, onDelete } ) {
 		setCopied( await copyText( cart.url ) );
 		setTimeout( () => setCopied( false ), 2000 );
 	};
+
+	/**
+	 * Extra actions of a saved cart, shown before "Delete":
+	 * wp.hooks.addFilter( 'wcssc.savedCart.actions', 'my-plugin', ( actions, cart ) =>
+	 *     [ ...actions, { id: 'my-action', render: ( cart ) => <button … /> } ] ).
+	 */
+	const extraActions = applyFilters( 'wcssc.savedCart.actions', [], cart );
 
 	return (
 		<tr className={ `wcssc-saved-cart is-${ mode }` }>
@@ -79,6 +87,19 @@ export default function SavedCartRow( { cart, onDelete } ) {
 								? __( 'Copied!', 'wcssc' )
 								: __( 'Copy link', 'wcssc' ) }
 						</button>
+						{ Array.isArray( extraActions ) &&
+							extraActions
+								.filter(
+									( action ) =>
+										action &&
+										action.id &&
+										typeof action.render === 'function'
+								)
+								.map( ( action ) => (
+									<Fragment key={ action.id }>
+										{ action.render( cart ) }
+									</Fragment>
+								) ) }
 						<button
 							type="button"
 							className="button wp-element-button"

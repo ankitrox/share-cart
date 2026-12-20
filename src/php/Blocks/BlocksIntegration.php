@@ -14,7 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Loads the inner block script with the Cart/Checkout blocks (front end and
- * editor) and passes the configuration through wcSettings as "wcssc_data".
+ * editor), plus the add-on scripts of the wcssc_frontend_extension_scripts
+ * filter, and passes the configuration through wcSettings as "wcssc_data".
  */
 final class BlocksIntegration implements IntegrationInterface {
 
@@ -45,8 +46,14 @@ final class BlocksIntegration implements IntegrationInterface {
 	 * {@inheritDoc}
 	 */
 	public function initialize() {
-		if ( wp_style_is( Assets::BLOCKS, 'registered' ) && ! is_admin() ) {
-			wp_enqueue_style( Assets::BLOCKS );
+		if ( is_admin() ) {
+			return;
+		}
+
+		foreach ( array_merge( array( Assets::BLOCKS ), $this->assets->extension_handles( 'blocks' ) ) as $handle ) {
+			if ( wp_style_is( $handle, 'registered' ) ) {
+				wp_enqueue_style( $handle );
+			}
 		}
 	}
 
@@ -54,7 +61,12 @@ final class BlocksIntegration implements IntegrationInterface {
 	 * {@inheritDoc}
 	 */
 	public function get_script_handles() {
-		return wp_script_is( Assets::BLOCKS, 'registered' ) ? array( Assets::BLOCKS ) : array();
+		if ( ! wp_script_is( Assets::BLOCKS, 'registered' ) ) {
+			return array();
+		}
+
+		// Add-on scripts that extend the share UI load after the block script.
+		return array_merge( array( Assets::BLOCKS ), $this->assets->extension_handles( 'blocks' ) );
 	}
 
 	/**

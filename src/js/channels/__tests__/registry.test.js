@@ -31,6 +31,21 @@ describe( 'channel registry', () => {
 		expect( ids ).toEqual( [ 'test-shown', 'unknown' ] );
 	} );
 
+	it( 'shares behaviours page-wide, so every bundle sees them', () => {
+		registerChannel( 'test-shared', { inline: true } );
+		expect(
+			globalThis.wcsscChannelBehaviours.get( 'test-shared' )
+		).toEqual( { inline: true } );
+
+		// Registered through another bundle's copy of the registry.
+		globalThis.wcsscChannelBehaviours.set( 'test-other', {
+			inline: false,
+		} );
+		expect( getChannelBehaviour( 'test-other' ) ).toEqual( {
+			inline: false,
+		} );
+	} );
+
 	it( 'merges behaviours registered in several steps', () => {
 		registerChannel( 'test-merge', { inline: true } );
 		registerChannel( 'test-merge', { onSelect: () => {} } );

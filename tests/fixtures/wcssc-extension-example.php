@@ -176,5 +176,59 @@ add_action(
 				);
 			}
 		);
+
+		// Front-end script that extends the share UI (API revision 3): an action
+		// channel with its own dialog view, and a saved cart action.
+		add_action(
+			'wcssc_register_channels',
+			static function ( $channels ) {
+				$channels->add( new \Ankit\WCSSC\Channels\ActionChannel( 'example', 'Example', 'wcssc_example_channel', true ) );
+			}
+		);
+		add_action(
+			'init',
+			static function () {
+				wp_register_script( 'wcssc-example-ui', false, array( 'wp-hooks', 'wp-element' ), '1.0', array( 'in_footer' => true ) );
+				wp_add_inline_script(
+					'wcssc-example-ui',
+					<<<'JS'
+( function ( wp ) {
+	var el = wp.element.createElement;
+	var init = function ( api ) {
+		api.registerChannel( 'example', {
+			onSelect: function ( ctx ) { ctx.actions.setView( 'example' ); },
+		} );
+	};
+	if ( window.wcssc && window.wcssc.registerChannel ) {
+		init( window.wcssc );
+	} else {
+		wp.hooks.addAction( 'wcssc.ready', 'wcssc-example', init );
+	}
+	wp.hooks.addFilter( 'wcssc.dialog.views', 'wcssc-example', function ( views ) {
+		views.example = {
+			title: 'Example view',
+			Component: function ( props ) { return el( 'p', { className: 'wcssc-example-view' }, props.cart.url ); },
+		};
+		return views;
+	} );
+	wp.hooks.addFilter( 'wcssc.savedCart.actions', 'wcssc-example', function ( actions, cart ) {
+		return actions.concat( [ {
+			id: 'example',
+			render: function () { return el( 'span', { className: 'wcssc-example-action' }, cart.token ); },
+		} ] );
+	} );
+} )( window.wp );
+JS
+				);
+			},
+			5
+		);
+		add_filter(
+			'wcssc_frontend_extension_scripts',
+			static function ( array $handles ) {
+				$handles[] = 'wcssc-example-ui';
+				return $handles;
+			}
+		);
 	}
 );
