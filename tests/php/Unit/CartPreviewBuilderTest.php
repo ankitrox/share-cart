@@ -98,6 +98,21 @@ class CartPreviewBuilderTest extends TestCase {
 		$this->assertSame( 7.0, $preview->subtotal(), 'The subtotal is informative: it includes every priced line.' );
 	}
 
+	public function test_products_sold_individually_count_once(): void {
+		$preview = $this->builder(
+			array(
+				1 => array(
+					'price'             => 5,
+					'sold_individually' => true,
+				),
+			)
+		)->build( array( new CartItem( 1, 3 ) ) );
+
+		$this->assertSame( 1, $preview->lines()[0]->quantity(), 'WooCommerce adds one, as the cart page shows.' );
+		$this->assertSame( 5.0, $preview->lines()[0]->total() );
+		$this->assertSame( 1, $preview->item_count() );
+	}
+
 	public function test_previews_a_stored_cart(): void {
 		$cart    = SharedCart::new_saved( array( new CartItem( 1, 2 ) ), 3, 'Campaign', '', 'tok' );
 		$preview = $this->builder( array( 1 => array( 'price' => 2 ) ) )->for_cart( $cart );

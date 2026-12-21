@@ -8,6 +8,8 @@
 namespace Ankit\WCSSC\Frontend;
 
 use Ankit\WCSSC\Application\LinkPreviewText;
+use Ankit\WCSSC\Application\Preview\CartPreview;
+use Ankit\WCSSC\Application\Preview\CartPreviewBuilder;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Contracts\CartRepository;
 use Ankit\WCSSC\Contracts\Hookable;
@@ -53,6 +55,13 @@ final class SharedCartPage implements Hookable {
 	private $preview;
 
 	/**
+	 * Cart previews (live products and prices).
+	 *
+	 * @var CartPreviewBuilder
+	 */
+	private $previews;
+
+	/**
 	 * Cart of the current request.
 	 *
 	 * @var SharedCart|null|false False until looked up.
@@ -73,12 +82,14 @@ final class SharedCartPage implements Hookable {
 	 * @param ShareCartService   $share    Share service.
 	 * @param SettingsRepository $settings Settings.
 	 * @param LinkPreviewText    $preview  Link preview title and description.
+	 * @param CartPreviewBuilder $previews Cart previews.
 	 */
-	public function __construct( CartRepository $carts, ShareCartService $share, SettingsRepository $settings, LinkPreviewText $preview ) {
+	public function __construct( CartRepository $carts, ShareCartService $share, SettingsRepository $settings, LinkPreviewText $preview, CartPreviewBuilder $previews ) {
 		$this->carts    = $carts;
 		$this->share    = $share;
 		$this->settings = $settings;
 		$this->preview  = $preview;
+		$this->previews = $previews;
 	}
 
 	/**
@@ -89,6 +100,7 @@ final class SharedCartPage implements Hookable {
 		add_filter( 'the_title', array( $this, 'title' ), 10, 2 );
 		add_filter( 'wp_robots', array( $this, 'robots' ) );
 		add_action( 'wp_head', array( $this, 'open_graph' ), 5 );
+		add_action( 'wp_head', array( $this, 'canonical' ), 9 );
 		add_filter( 'document_title_parts', array( $this, 'document_title' ) );
 		add_action( 'template_redirect', array( $this, 'track_view' ), 20 );
 		add_filter( 'body_class', array( $this, 'body_class' ) );
@@ -179,6 +191,7 @@ final class SharedCartPage implements Hookable {
 		$cart        = $this->legacy_items( $shared_cart );
 		$load_url    = $this->share->load_url( $shared_cart, $this->request_attribution() );
 		$unavailable = count( $shared_cart->items() ) - count( $cart );
+		$summary     = $this->summary( $this->previews->for_cart( $shared_cart ) );
 
 		/**
 		 * Filters extra variables for the shared cart template, available as $template_vars.
@@ -324,6 +337,109 @@ final class SharedCartPage implements Hookable {
 
 			echo "<meta name=\"twitter:card\" content=\"summary_large_image\" />\n";
 		}
+
+		// Shown as extra lines by Slack, Discord and other link previews.
+		$totals = $this->totals( $this->previews->for_cart( $cart ) );
+
+		if ( $totals['count'] > 0 ) {
+			printf( "<meta name=\"twitter:label1\" content=\"%s\" />\n<meta name=\"twitter:data1\" content=\"%s\" />\n", esc_attr__( 'Items', 'wcssc' ), esc_attr( number_format_i18n( $totals['count'] ) ) );
+
+			if ( null !== $totals['total'] ) {
+				printf( "<meta name=\"twitter:label2\" content=\"%s\" />\n<meta name=\"twitter:data2\" content=\"%s\" />\n", esc_attr__( 'Estimated total', 'wcssc' ), esc_attr( self::price_text( $totals['total'] ) ) );
+			}
+		}
+	}
+
+	/**
+	 * Canonical link of shared links. WordPress prints one only for published posts,
+	 * which saved carts are. It points to the cart's own address, without the
+	 * channel and UTM tags of a visit.
+	 */
+	public function canonical(): void {
+		$cart = $this->current();
+
+		if ( ! $cart || $cart->is_saved() || ! has_action( 'wp_head', 'rel_canonical' ) ) {
+			return;
+		}
+
+		$url = $this->carts->url( $cart );
+
+		if ( '' !== $url ) {
+			printf( "<link rel=\"canonical\" href=\"%s\" />\n", esc_url( $url ) );
+		}
+	}
+
+	/**
+	 * Number of items and estimated total of the products that still exist.
+	 *
+	 * @param CartPreview $preview Cart preview.
+	 * @return array{count: int, total: float|null} Total is null when no product has a price.
+	 */
+	private function totals( CartPreview $preview ): array {
+		$count = 0;
+		$total = null;
+
+		foreach ( $preview->lines() as $line ) {
+			if ( ! $line->exists() ) {
+				continue;
+			}
+
+			$count += $line->quantity();
+
+			if ( null !== $line->total() ) {
+				$total = (float) $total + (float) $line->total();
+			}
+		}
+
+		return array(
+			'count' => $count,
+			'total' => $total,
+		);
+	}
+
+	/**
+	 * One sentence about the cart for the table caption, read by screen readers and
+	 * by tools that read the page as text: "3 items from Store, estimated total $120.00."
+	 *
+	 * @param CartPreview $preview Cart preview.
+	 */
+	private function summary( CartPreview $preview ): string {
+		$totals = $this->totals( $preview );
+
+		if ( $totals['count'] < 1 ) {
+			return '';
+		}
+
+		$site = html_entity_decode( wp_strip_all_tags( (string) get_bloginfo( 'name' ) ), ENT_QUOTES, 'UTF-8' );
+		/* translators: 1: number of items, 2: site name. */
+		$items = sprintf( _n( '%1$s item from %2$s', '%1$s items from %2$s', $totals['count'], 'wcssc' ), number_format_i18n( $totals['count'] ), $site );
+
+		if ( null === $totals['total'] ) {
+			/* translators: %s: number of items and site name, e.g. "3 items from Store". */
+			$summary = sprintf( __( '%s.', 'wcssc' ), $items );
+		} else {
+			/* translators: 1: number of items and site name, e.g. "3 items from Store", 2: price. */
+			$summary = sprintf( __( '%1$s, estimated total %2$s.', 'wcssc' ), $items, self::price_text( $totals['total'] ) );
+		}
+
+		/**
+		 * Filters the one-sentence summary of a cart page (the caption of its product table).
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param string      $summary Summary, plain text.
+		 * @param CartPreview $preview Cart preview.
+		 */
+		return (string) apply_filters( 'wcssc_shared_cart_summary', $summary, $preview );
+	}
+
+	/**
+	 * A price as plain text, e.g. "$120.00".
+	 *
+	 * @param float $amount Amount.
+	 */
+	private static function price_text( float $amount ): string {
+		return trim( html_entity_decode( wp_strip_all_tags( wc_price( $amount ) ), ENT_QUOTES, 'UTF-8' ) );
 	}
 
 	/**
@@ -350,7 +466,7 @@ final class SharedCartPage implements Hookable {
 	 * @param SharedCart $cart Cart.
 	 * @return string[]
 	 */
-	private function product_names( SharedCart $cart ): array {
+	public function product_names( SharedCart $cart ): array {
 		$names = array();
 
 		foreach ( $cart->items() as $item ) {
@@ -429,7 +545,7 @@ final class SharedCartPage implements Hookable {
 
 		$agent = isset( $_SERVER['HTTP_USER_AGENT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) ) : '';
 
-		if ( '' === $agent || preg_match( '/bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram/i', $agent ) ) {
+		if ( '' === $agent || self::is_bot( $agent ) ) {
 			return;
 		}
 
@@ -448,6 +564,30 @@ final class SharedCartPage implements Hookable {
 		 * @param Attribution $attribution Channel and UTM tags of the link.
 		 */
 		do_action( 'wcssc_cart_viewed', $cart, $this->request_attribution() );
+	}
+
+	/**
+	 * Whether a user agent belongs to a crawler, a link preview or an AI assistant
+	 * fetching the page, whose visits are not counted as views.
+	 *
+	 * @param string $agent User agent.
+	 */
+	public static function is_bot( string $agent ): bool {
+		$pattern = 'bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram'
+			. '|chatgpt|openai|claude|anthropic|perplexity|cohere|mistralai|meta-externalagent|meta-externalfetcher|google-extended|bytespider';
+
+		/**
+		 * Filters the user agents whose visits are not counted as cart views: a
+		 * regular expression fragment (alternatives separated by |), matched
+		 * case-insensitively.
+		 *
+		 * @since 3.2.0
+		 *
+		 * @param string $pattern Pattern.
+		 */
+		$pattern = (string) apply_filters( 'wcssc_bot_user_agents', $pattern );
+
+		return '' !== $pattern && 1 === preg_match( '~' . str_replace( '~', '\\~', $pattern ) . '~i', $agent );
 	}
 
 	/**

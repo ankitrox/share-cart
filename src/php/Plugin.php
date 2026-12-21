@@ -42,8 +42,10 @@ final class Plugin {
 	 * 3: wcssc_frontend_extension_scripts, and in JavaScript the wcssc.ready
 	 *    action, channel behaviours shared by every bundle of the page and the
 	 *    wcssc.savedCart.actions filter.
+	 * 4: wcssc_structured_data, wcssc_structured_data_product,
+	 *    wcssc_shared_cart_summary and wcssc_bot_user_agents.
 	 */
-	const API_REVISION = 3;
+	const API_REVISION = 4;
 
 	/**
 	 * Singleton instance.

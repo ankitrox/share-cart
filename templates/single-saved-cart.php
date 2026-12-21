@@ -11,11 +11,12 @@
  * @var array                      $cart        Lines in WooCommerce cart item format; 'data' is the live WC_Product.
  * @var string                     $load_url    URL that loads this cart into the visitor's cart.
  * @var int                        $unavailable Number of lines whose product no longer exists.
+ * @var string                     $summary     One sentence about the cart, e.g. "3 items from Store, estimated total $120.00." (since 3.2.0).
  * @var \Ankit\WCSSC\Domain\SharedCart $shared_cart The cart.
  * @var array                      $template_vars Extra variables from the wcssc_shared_cart_template_vars filter.
  *
  * @package Ankit\WCSSC
- * @version 3.0.0
+ * @version 3.2.0
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -35,6 +36,9 @@ $wcssc_total = 0.0;
 	<?php else : ?>
 
 		<table class="shop_table shop_table_responsive cart wcssc-shared-cart__table" cellspacing="0">
+			<?php if ( ! empty( $summary ) ) : ?>
+				<caption class="screen-reader-text wcssc-shared-cart__summary"><?php echo esc_html( $summary ); ?></caption>
+			<?php endif; ?>
 			<thead>
 				<tr>
 					<th class="product-thumbnail"><span class="screen-reader-text"><?php esc_html_e( 'Image', 'wcssc' ); ?></span></th>

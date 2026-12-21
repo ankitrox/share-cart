@@ -9,7 +9,9 @@ namespace Ankit\WCSSC\Providers;
 
 use Ankit\WCSSC\Application\LinkPreviewText;
 use Ankit\WCSSC\Application\LoadCartService;
+use Ankit\WCSSC\Application\Preview\CartPreviewBuilder;
 use Ankit\WCSSC\Application\ShareCartService;
+use Ankit\WCSSC\Application\StructuredData\CartSchemaBuilder;
 use Ankit\WCSSC\Channels\ChannelRegistry;
 use Ankit\WCSSC\Container;
 use Ankit\WCSSC\Contracts\CaptchaVerifier;
@@ -23,6 +25,7 @@ use Ankit\WCSSC\Frontend\LoadCartHandler;
 use Ankit\WCSSC\Frontend\MountPoint;
 use Ankit\WCSSC\Frontend\SharedCartPage;
 use Ankit\WCSSC\Frontend\Shortcode;
+use Ankit\WCSSC\Frontend\StructuredData;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
 use Ankit\WCSSC\Infrastructure\WooCartGateway;
 
@@ -53,7 +56,20 @@ final class FrontendServiceProvider implements ServiceProvider {
 				$c->get( CartRepository::class ),
 				$c->get( ShareCartService::class ),
 				$c->get( SettingsRepository::class ),
-				$c->get( LinkPreviewText::class )
+				$c->get( LinkPreviewText::class ),
+				$c->get( CartPreviewBuilder::class )
+			)
+		);
+		$c->set( CartSchemaBuilder::class, static fn() => new CartSchemaBuilder() );
+		$c->set(
+			StructuredData::class,
+			static fn( Container $c ) => new StructuredData(
+				$c->get( SharedCartPage::class ),
+				$c->get( ShareCartService::class ),
+				$c->get( SettingsRepository::class ),
+				$c->get( LinkPreviewText::class ),
+				$c->get( CartPreviewBuilder::class ),
+				$c->get( CartSchemaBuilder::class )
 			)
 		);
 		$c->set( LinkPreviewText::class, static fn( Container $c ) => new LinkPreviewText( $c->get( SettingsRepository::class ) ) );
@@ -84,6 +100,7 @@ final class FrontendServiceProvider implements ServiceProvider {
 	public function boot( Container $c ): void {
 		$c->get( Assets::class )->register();
 		$c->get( SharedCartPage::class )->register();
+		$c->get( StructuredData::class )->register();
 		$c->get( LoadCartHandler::class )->register();
 		$c->get( AccountPage::class )->register();
 		$c->get( Shortcode::class )->register();

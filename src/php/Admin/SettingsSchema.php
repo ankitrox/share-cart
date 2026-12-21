@@ -386,6 +386,14 @@ final class SettingsSchema {
 				'desc'              => __( 'og:description and meta description of cart pages. Aim for 80 to 125 characters; longer text is cut at 160. Same placeholders as the title. Leave empty for a description built from the cart\'s products.', 'wcssc' ),
 			),
 			array(
+				'name'     => __( 'Structured data', 'wcssc' ),
+				'desc'     => __( 'Describe the products of cart pages in schema.org structured data (JSON-LD)', 'wcssc' ),
+				'type'     => 'checkbox',
+				'id'       => 'wcssc_structured_data',
+				'default'  => 'yes',
+				'desc_tip' => __( 'Helps assistants, shopping agents and link previews understand a cart link: products, quantities, prices and availability. Cart pages stay hidden from search engines.', 'wcssc' ),
+			),
+			array(
 				'name'     => __( 'Activity', 'wcssc' ),
 				'desc'     => __( 'Record cart activity (links shared, views, loads and orders) for the Share Cart overview', 'wcssc' ),
 				'type'     => 'checkbox',

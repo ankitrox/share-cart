@@ -207,6 +207,13 @@ final class SettingsRepository {
 	}
 
 	/**
+	 * Whether cart pages describe their products in structured data (JSON-LD).
+	 */
+	public function structured_data_enabled(): bool {
+		return $this->flag( 'wcssc_structured_data', true );
+	}
+
+	/**
 	 * Attachment id of the default link preview image, 0 when none is set.
 	 */
 	public function open_graph_image_id(): int {

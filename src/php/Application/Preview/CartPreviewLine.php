@@ -57,10 +57,10 @@ final class CartPreviewLine {
 	}
 
 	/**
-	 * Quantity.
+	 * Quantity: 1 for products sold individually, as WooCommerce adds them.
 	 */
 	public function quantity(): int {
-		return $this->item->quantity();
+		return $this->product && $this->product->sold_individually() ? 1 : $this->item->quantity();
 	}
 
 	/**
@@ -83,6 +83,6 @@ final class CartPreviewLine {
 	public function total(): ?float {
 		$price = $this->product ? $this->product->price() : null;
 
-		return null === $price ? null : $price * $this->item->quantity();
+		return null === $price ? null : $price * $this->quantity();
 	}
 }

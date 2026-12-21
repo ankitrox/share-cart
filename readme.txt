@@ -34,6 +34,7 @@ It works out of the box with the WooCommerce **Cart and Checkout blocks** (the d
 * **Email the cart** from your store, with your own sender name, address and message.
 * **One link per cart:** sharing the same cart again returns the same link.
 * **Link previews:** shared links show a title and product image in chats and social posts (Open Graph). Choose your own preview image instead of the product image, cropped to 1200 × 630 pixels in the media library.
+* **Structured data:** cart pages describe their products, quantities, prices and availability in schema.org markup (JSON-LD), so AI assistants, shopping agents and link previews understand a cart link. Cart pages stay hidden from search engines.
 * **Variable products** keep the chosen size, color and other options.
 
 = Saved carts =

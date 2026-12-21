@@ -160,6 +160,26 @@ add_action(
 			2
 		);
 
+		// Structured data: a custom property on every product, and an uptime monitor
+		// that is not counted as a visitor.
+		add_filter(
+			'wcssc_structured_data_product',
+			static function ( array $node ) {
+				$node['additionalProperty'][] = array(
+					'@type' => 'PropertyValue',
+					'name'  => 'example',
+					'value' => 'yes',
+				);
+				return $node;
+			}
+		);
+		add_filter(
+			'wcssc_bot_user_agents',
+			static function ( $pattern ) {
+				return $pattern . '|example-monitor';
+			}
+		);
+
 		// A custom event type, recorded on every shared cart view.
 		add_filter(
 			'wcssc_event_types',
