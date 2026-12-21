@@ -5,7 +5,7 @@ Tags: woocommerce, share cart, save cart, cart link, wishlist
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.1.1
 WC requires at least: 8.3
 WC tested up to: 11.3
 License: GPLv2 or later
@@ -211,6 +211,18 @@ The plugin only contacts other services in the cases below.
 
 == Changelog ==
 
+= 3.1.1 =
+
+* New: cart pages describe their products, quantities, prices and availability in schema.org structured data (JSON-LD), so AI assistants, shopping agents and link previews understand a cart link. Cart pages stay hidden from search engines. Turn it off under Share Cart > Advanced > Structured data.
+* New: link previews in Slack, Discord and similar apps show the number of items and the estimated total of a cart.
+* Improvement: shared cart pages have a canonical link without the channel and UTM tags of a visit.
+* Improvement: the product table of a cart page has a one-sentence summary for screen readers, for example "3 items from Store, estimated total $120.00."
+* Improvement: visits from AI assistants (ChatGPT, Claude, Perplexity, Meta AI and others) are no longer counted as cart views.
+* Fix: products sold individually are counted and priced once in cart previews, as WooCommerce adds them.
+* Fix: the "Leave site?" warning no longer appears after saving a cart on its edit screen.
+* Developers: new extension points, listed by `Plugin::API_REVISION` (now 4): restricted carts (`SharedCart::ATTRIBUTE_RESTRICTED`), `wcssc_cart_expires`, `wcssc_reuse_shared_cart`, `wcssc_load_cart_mode`, `wcssc_cart_display_title`, `wcssc_cart_edit_show_description`, `wcssc_frontend_extension_scripts`, `wcssc_structured_data`, `wcssc_structured_data_product`, `wcssc_shared_cart_summary` and `wcssc_bot_user_agents`. In JavaScript: the `wcssc.ready` action, the `wcssc.savedCart.actions` filter, and channel behaviours shared by every script on the page.
+* Developers: the shared cart template gets a `$summary` variable. Template overrides keep working without it.
+
 = 3.1.0 =
 
 * Security: a shared cart can only be opened by someone who has its link. Carts are no longer listed or found by id on the front end (`?post_type=wcssc-cart`, `?p=<id>`), and the `wp/v2/wcssc-cart/<id>` REST endpoint only returns a cart to its owner or to an editor.
@@ -262,6 +274,9 @@ A complete rewrite. Everything from 2.x keeps working.
 [See the changelog of earlier versions](https://plugins.trac.wordpress.org/browser/woo-save-and-share-cart/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 3.1.1 =
+Adds structured data (JSON-LD) to cart pages, item count and total in link previews, and new hooks for extensions. Safe to update: links, saved carts and settings keep working.
 
 = 3.1.0 =
 Security update: share links can no longer be found without their link, and the guest user that stores guests' carts is locked down. Also adds link preview settings and a redesigned cart screen. Recommended for all sites.

@@ -93,7 +93,7 @@ class ShareCartService {
 		 * instead of creating a new link. Restricted carts are never reused by
 		 * default.
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param bool       $reuse    Whether to reuse it.
 		 * @param SharedCart $existing Existing cart.
@@ -246,7 +246,7 @@ class ShareCartService {
 		 * Filters the title shown for a cart (page heading, link preview {title},
 		 * REST responses), e.g. to show a name chosen for a shared link.
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param string     $title Title: the cart's name for saved carts, the configured title for shared links.
 		 * @param SharedCart $cart  Cart.

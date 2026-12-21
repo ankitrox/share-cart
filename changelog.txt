@@ -2,6 +2,17 @@
 
 Older versions of Save and Share Cart for WooCommerce. The latest changes are in readme.txt.
 
+= 3.1.1 =
+* New: cart pages describe their products, quantities, prices and availability in schema.org structured data (JSON-LD), so AI assistants, shopping agents and link previews understand a cart link. Cart pages stay hidden from search engines. Turn it off under Share Cart > Advanced > Structured data.
+* New: link previews in Slack, Discord and similar apps show the number of items and the estimated total of a cart.
+* Improvement: shared cart pages have a canonical link without the channel and UTM tags of a visit.
+* Improvement: the product table of a cart page has a one-sentence summary for screen readers, for example "3 items from Store, estimated total $120.00."
+* Improvement: visits from AI assistants (ChatGPT, Claude, Perplexity, Meta AI and others) are no longer counted as cart views.
+* Fix: products sold individually are counted and priced once in cart previews, as WooCommerce adds them.
+* Fix: the "Leave site?" warning no longer appears after saving a cart on its edit screen.
+* Developers: new extension points, listed by `Plugin::API_REVISION` (now 4): restricted carts (`SharedCart::ATTRIBUTE_RESTRICTED`), `wcssc_cart_expires`, `wcssc_reuse_shared_cart`, `wcssc_load_cart_mode`, `wcssc_cart_display_title`, `wcssc_cart_edit_show_description`, `wcssc_frontend_extension_scripts`, `wcssc_structured_data`, `wcssc_structured_data_product`, `wcssc_shared_cart_summary` and `wcssc_bot_user_agents`. In JavaScript: the `wcssc.ready` action, the `wcssc.savedCart.actions` filter, and channel behaviours shared by every script on the page.
+* Developers: the shared cart template gets a `$summary` variable. Template overrides keep working without it.
+
 = 3.1.0 =
 * Security: a shared cart can only be opened by someone who has its link. Carts are no longer listed or found by id on the front end (`?post_type=wcssc-cart`, `?p=<id>`), and the `wp/v2/wcssc-cart/<id>` REST endpoint only returns a cart to its owner or to an editor.
 * Security: the user that stores carts shared by guests (`wcssc_user`) is locked down. It has no role and cannot sign in, use application passwords or reset its password, and the plugin never takes over an account someone registered under that name.

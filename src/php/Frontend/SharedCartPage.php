@@ -425,7 +425,7 @@ final class SharedCartPage implements Hookable {
 		/**
 		 * Filters the one-sentence summary of a cart page (the caption of its product table).
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param string      $summary Summary, plain text.
 		 * @param CartPreview $preview Cart preview.
@@ -581,7 +581,7 @@ final class SharedCartPage implements Hookable {
 		 * regular expression fragment (alternatives separated by |), matched
 		 * case-insensitively.
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param string $pattern Pattern.
 		 */

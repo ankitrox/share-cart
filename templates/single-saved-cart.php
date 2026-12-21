@@ -11,12 +11,12 @@
  * @var array                      $cart        Lines in WooCommerce cart item format; 'data' is the live WC_Product.
  * @var string                     $load_url    URL that loads this cart into the visitor's cart.
  * @var int                        $unavailable Number of lines whose product no longer exists.
- * @var string                     $summary     One sentence about the cart, e.g. "3 items from Store, estimated total $120.00." (since 3.2.0).
+ * @var string                     $summary     One sentence about the cart, e.g. "3 items from Store, estimated total $120.00." (since 3.1.1).
  * @var \Ankit\WCSSC\Domain\SharedCart $shared_cart The cart.
  * @var array                      $template_vars Extra variables from the wcssc_shared_cart_template_vars filter.
  *
  * @package Ankit\WCSSC
- * @version 3.2.0
+ * @version 3.1.1
  */
 
 defined( 'ABSPATH' ) || exit;

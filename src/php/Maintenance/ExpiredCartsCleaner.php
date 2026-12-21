@@ -109,7 +109,7 @@ final class ExpiredCartsCleaner implements Hookable {
 			 * Filters whether an old shared link is deleted by the expiry job.
 			 * Return false to keep it, e.g. for links built by a store manager.
 			 *
-			 * @since 3.2.0
+			 * @since 3.1.1
 			 *
 			 * @param bool       $expires Whether to delete it.
 			 * @param SharedCart $cart    Cart.

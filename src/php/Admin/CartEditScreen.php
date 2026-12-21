@@ -195,7 +195,7 @@ final class CartEditScreen implements Hookable {
 		 * Filters whether the cart edit screen shows the description field. Shared
 		 * links have none by default; saved carts and new carts do.
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param bool     $show Whether to show it.
 		 * @param \WP_Post $post Post.

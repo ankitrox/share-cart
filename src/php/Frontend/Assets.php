@@ -109,7 +109,7 @@ final class Assets implements Hookable {
 		 * scripts on init (priority 9 or lower, before WooCommerce registers its
 		 * blocks); unregistered handles are ignored.
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param string[] $handles Script handles.
 		 * @param string   $context "classic" or "blocks".

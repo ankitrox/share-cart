@@ -70,7 +70,7 @@ class LoadCartService {
 		 * Filters how a cart is loaded: replace empties the visitor's cart first,
 		 * merge adds to it.
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param string     $mode replace or merge.
 		 * @param SharedCart $cart Cart.

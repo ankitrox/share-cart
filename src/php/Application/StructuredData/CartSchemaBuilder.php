@@ -65,7 +65,7 @@ final class CartSchemaBuilder {
 			 * Filters the Product node of a cart line in the cart page's structured data.
 			 * Return an empty array to leave the product out.
 			 *
-			 * @since 3.2.0
+			 * @since 3.1.1
 			 *
 			 * @param array<string, mixed> $node Product node.
 			 * @param CartPreviewLine      $line Cart line with its product.
@@ -111,7 +111,7 @@ final class CartSchemaBuilder {
 		 * Filters the structured data (JSON-LD) of a cart page. Return an empty array
 		 * to print none.
 		 *
-		 * @since 3.2.0
+		 * @since 3.1.1
 		 *
 		 * @param array<string, mixed> $document JSON-LD document with an @graph.
 		 * @param SharedCart           $cart     Cart.
