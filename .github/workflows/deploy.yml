@@ -76,6 +76,8 @@ jobs:
     name: Deploy
     needs: verify
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # Create the GitHub release.
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -106,3 +108,19 @@ jobs:
         with:
           name: woo-save-and-share-cart-${{ github.ref_name }}
           path: ${{ steps.deploy.outputs.zip-path }}
+
+      # GitHub only marks Releases as "Latest", not plain tags: publish one for
+      # this tag with its readme.txt changelog and the zip, and mark it Latest.
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          ZIP: ${{ steps.deploy.outputs.zip-path }}
+        run: |
+          awk -v h="= ${TAG} =" '$0 == h { on = 1; next } on && /^(= .* =|== .* ==)$/ { exit } on' readme.txt > notes.md
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$ZIP" --clobber
+            gh release edit "$TAG" --latest --draft=false
+          else
+            gh release create "$TAG" "$ZIP" --verify-tag --title "$TAG" --notes-file notes.md --latest
+          fi
