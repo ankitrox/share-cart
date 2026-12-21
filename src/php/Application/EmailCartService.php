@@ -51,9 +51,10 @@ class EmailCartService {
 	 * @param SharedCart $cart    Cart.
 	 * @param string     $to      Recipient.
 	 * @param string     $subject Subject, optional.
+	 * @param array      $fields  Values of the extra Email form fields (EmailFields), already cleaned.
 	 * @throws CartException When the address is invalid or sending fails.
 	 */
-	public function send( SharedCart $cart, string $to, string $subject = '' ): void {
+	public function send( SharedCart $cart, string $to, string $subject = '', array $fields = array() ): void {
 		$to = sanitize_email( $to );
 
 		if ( ! is_email( $to ) ) {
@@ -78,9 +79,11 @@ class EmailCartService {
 		 * Filters the share email before it is sent.
 		 *
 		 * @since 3.0.0
+		 * @since 3.2.0 The $fields argument.
 		 *
-		 * @param array      $email { to, subject, body, headers }.
-		 * @param SharedCart $cart  Cart.
+		 * @param array                 $email  { to, subject, body, headers }.
+		 * @param SharedCart            $cart   Cart.
+		 * @param array<string, string> $fields Values of the extra Email form fields (wcssc_email_fields), keyed by id.
 		 */
 		$email = apply_filters(
 			'wcssc_share_email',
@@ -90,7 +93,8 @@ class EmailCartService {
 				'body'    => $body,
 				'headers' => $headers,
 			),
-			$cart
+			$cart,
+			$fields
 		);
 
 		if ( ! wp_mail( $email['to'], $email['subject'], $email['body'], $email['headers'] ) ) {

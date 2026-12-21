@@ -30,6 +30,33 @@ add_action(
 			}
 		);
 
+		// Extra field of the Email form; its value reaches wcssc_share_email.
+		add_filter(
+			'wcssc_email_fields',
+			static function ( array $fields ) {
+				$fields['example_note'] = array(
+					'label'      => 'Example note',
+					'type'       => 'textarea',
+					'max_length' => 100,
+					'validate'   => static function ( $value ) {
+						return false === stripos( $value, 'http' ) ? true : 'No links, please.';
+					},
+				);
+				return $fields;
+			}
+		);
+		add_filter(
+			'wcssc_share_email',
+			static function ( array $email, $cart, array $fields = array() ) {
+				if ( ! empty( $fields['example_note'] ) ) {
+					$email['body'] = $fields['example_note'] . "\n\n" . $email['body'];
+				}
+				return $email;
+			},
+			10,
+			3
+		);
+
 		// Settings section with one field.
 		add_filter(
 			'wcssc_settings_sections',

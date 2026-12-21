@@ -9,6 +9,7 @@ namespace Ankit\WCSSC\Providers;
 
 use Ankit\WCSSC\Application\Captcha\CaptchaFactory;
 use Ankit\WCSSC\Application\EmailCartService;
+use Ankit\WCSSC\Application\EmailFields;
 use Ankit\WCSSC\Application\HumanVerification;
 use Ankit\WCSSC\Application\LoadCartService;
 use Ankit\WCSSC\Application\OrderAttribution;
@@ -83,6 +84,7 @@ final class CoreServiceProvider implements ServiceProvider {
 				$c->get( SettingsRepository::class )
 			)
 		);
+		$c->set( EmailFields::class, static fn() => new EmailFields() );
 		$c->set(
 			EmailCartService::class,
 			static fn( Container $c ) => new EmailCartService(

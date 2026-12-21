@@ -15,15 +15,16 @@
 
 /**
  * @typedef {Object} Config
- * @property {string}                              restUrl    Base URL of wcssc/v2, ending with a slash.
- * @property {string}                              nonce      wp_rest nonce for logged-in users, empty for guests.
- * @property {boolean}                             isLoggedIn Whether the visitor is logged in.
- * @property {string}                              buttonText Share button label.
- * @property {string}                              shareText  Text used by social channels.
- * @property {ChannelConfig[]}                     channels   Enabled channels.
- * @property {{provider: string, siteKey: string}} captcha    Captcha settings.
- * @property {{cartName: string}}                  labels     Labels from the settings.
- * @property {{savedCarts: string}}                urls       Useful URLs.
+ * @property {string}                              restUrl     Base URL of wcssc/v2, ending with a slash.
+ * @property {string}                              nonce       wp_rest nonce for logged-in users, empty for guests.
+ * @property {boolean}                             isLoggedIn  Whether the visitor is logged in.
+ * @property {string}                              buttonText  Share button label.
+ * @property {string}                              shareText   Text used by social channels.
+ * @property {ChannelConfig[]}                     channels    Enabled channels.
+ * @property {{provider: string, siteKey: string}} captcha     Captcha settings.
+ * @property {{cartName: string}}                  labels      Labels from the settings.
+ * @property {{savedCarts: string}}                urls        Useful URLs.
+ * @property {Array<Object>}                       emailFields Extra fields of the Email form (wcssc_email_fields).
  */
 
 const DEFAULTS = {
@@ -36,6 +37,7 @@ const DEFAULTS = {
 	captcha: { provider: 'none', siteKey: '' },
 	labels: { cartName: 'Cart name' },
 	urls: { savedCarts: '' },
+	emailFields: [],
 };
 
 let current = null;

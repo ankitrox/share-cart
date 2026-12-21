@@ -31,7 +31,7 @@ export const createShareLink = ( args = {} ) =>
 /**
  * Emails a cart.
  *
- * @param {{cart: string, to: string, subject?: string, verification?: string}} args
+ * @param {{cart: string, to: string, subject?: string, fields?: Object<string, string>, verification?: string}} args
  * @return {Promise<{success: boolean, message: string}>} Result.
  */
 export const emailCart = ( args ) =>

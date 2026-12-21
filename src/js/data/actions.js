@@ -74,11 +74,11 @@ export const clearNotice = () => ( { type: 'SET_NOTICE', notice: null } );
 /**
  * Emails the current link.
  *
- * @param {{to: string, subject?: string}} fields Form fields.
+ * @param {{to: string, subject?: string, fields?: Object<string, string>}} form Form values; `fields` holds the extra fields (wcssc_email_fields).
  * @return {Promise<boolean>} Whether it was sent.
  */
 export const sendEmail =
-	( { to, subject = '' } ) =>
+	( { to, subject = '', fields = {} } ) =>
 	async ( { dispatch, select } ) => {
 		const cart = select.getCart();
 		if ( ! cart ) {
@@ -91,6 +91,8 @@ export const sendEmail =
 				cart: cart.token,
 				to,
 				subject,
+				// Only when there are extra fields, so requests stay as before otherwise.
+				...( Object.keys( fields ).length ? { fields } : {} ),
 				verification: select.getVerification(),
 			} );
 			dispatch.setNotice(

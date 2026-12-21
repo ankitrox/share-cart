@@ -7,6 +7,7 @@
 
 namespace Ankit\WCSSC\Providers;
 
+use Ankit\WCSSC\Application\EmailFields;
 use Ankit\WCSSC\Application\LinkPreviewText;
 use Ankit\WCSSC\Application\LoadCartService;
 use Ankit\WCSSC\Application\Preview\CartPreviewBuilder;
@@ -45,7 +46,8 @@ final class FrontendServiceProvider implements ServiceProvider {
 			static fn( Container $c ) => new ClientConfig(
 				$c->get( SettingsRepository::class ),
 				$c->get( ChannelRegistry::class ),
-				$c->get( CaptchaVerifier::class )
+				$c->get( CaptchaVerifier::class ),
+				$c->get( EmailFields::class )
 			)
 		);
 		$c->set( Assets::class, static fn( Container $c ) => new Assets( $c->get( ClientConfig::class ) ) );

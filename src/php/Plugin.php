@@ -44,8 +44,10 @@ final class Plugin {
 	 *    wcssc.savedCart.actions filter.
 	 * 4: wcssc_structured_data, wcssc_structured_data_product,
 	 *    wcssc_shared_cart_summary and wcssc_bot_user_agents.
+	 * 5: wcssc_email_fields (extra fields of the Email form) and the $fields
+	 *    argument of wcssc_share_email.
 	 */
-	const API_REVISION = 4;
+	const API_REVISION = 5;
 
 	/**
 	 * Singleton instance.

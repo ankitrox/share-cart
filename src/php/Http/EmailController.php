@@ -8,6 +8,7 @@
 namespace Ankit\WCSSC\Http;
 
 use Ankit\WCSSC\Application\EmailCartService;
+use Ankit\WCSSC\Application\EmailFields;
 use Ankit\WCSSC\Application\HumanVerification;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Contracts\CaptchaVerifier;
@@ -32,6 +33,13 @@ final class EmailController extends AbstractController {
 	 * @var EmailCartService
 	 */
 	private $email;
+
+	/**
+	 * Extra form fields.
+	 *
+	 * @var EmailFields|null
+	 */
+	private $fields;
 
 	/**
 	 * Captcha verifier.
@@ -70,14 +78,16 @@ final class EmailController extends AbstractController {
 	 * @param HumanVerification  $human    Human verification.
 	 * @param RateLimiter        $limiter  Rate limiter.
 	 * @param SettingsRepository $settings Settings.
+	 * @param EmailFields|null   $fields   Extra form fields.
 	 */
-	public function __construct( ShareCartService $share, EmailCartService $email, CaptchaVerifier $captcha, HumanVerification $human, RateLimiter $limiter, SettingsRepository $settings ) {
+	public function __construct( ShareCartService $share, EmailCartService $email, CaptchaVerifier $captcha, HumanVerification $human, RateLimiter $limiter, SettingsRepository $settings, ?EmailFields $fields = null ) {
 		parent::__construct( $share );
 		$this->email    = $email;
 		$this->captcha  = $captcha;
 		$this->human    = $human;
 		$this->limiter  = $limiter;
 		$this->settings = $settings;
+		$this->fields   = $fields;
 	}
 
 	/**
@@ -113,6 +123,12 @@ final class EmailController extends AbstractController {
 							'default'           => '',
 							'sanitize_callback' => 'sanitize_text_field',
 						),
+						'fields'       => array(
+							'description'          => __( 'Values of the extra form fields (wcssc_email_fields), keyed by field id.', 'wcssc' ),
+							'type'                 => 'object',
+							'default'              => array(),
+							'additionalProperties' => array( 'type' => array( 'string', 'number', 'boolean', 'null' ) ),
+						),
 					),
 				),
 			)
@@ -133,8 +149,9 @@ final class EmailController extends AbstractController {
 		}
 
 		try {
-			$cart = $this->share->get( (string) $request['cart'] );
-			$this->email->send( $cart, (string) $request['to'], (string) $request['subject'] );
+			$fields = $this->fields ? $this->fields->clean( $request['fields'] ) : array();
+			$cart   = $this->share->get( (string) $request['cart'] );
+			$this->email->send( $cart, (string) $request['to'], (string) $request['subject'], $fields );
 		} catch ( CartException $e ) {
 			return $this->error( $e );
 		}

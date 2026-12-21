@@ -8,6 +8,7 @@
 namespace Ankit\WCSSC\Providers;
 
 use Ankit\WCSSC\Application\EmailCartService;
+use Ankit\WCSSC\Application\EmailFields;
 use Ankit\WCSSC\Application\HumanVerification;
 use Ankit\WCSSC\Application\SavedCartsService;
 use Ankit\WCSSC\Application\ShareCartService;
@@ -55,7 +56,8 @@ final class RestServiceProvider implements ServiceProvider {
 				$c->get( CaptchaVerifier::class ),
 				$c->get( HumanVerification::class ),
 				$c->get( RateLimiter::class ),
-				$c->get( SettingsRepository::class )
+				$c->get( SettingsRepository::class ),
+				$c->get( EmailFields::class )
 			)
 		);
 	}
