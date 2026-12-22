@@ -21,6 +21,8 @@ Logged-in customers can also **save carts** with a name and a note, and come bac
 
 It works out of the box with the WooCommerce **Cart and Checkout blocks** (the default since WooCommerce 8.3), the **Mini-Cart block** and the classic cart, checkout and mini cart widget. No page editing needed: activate the plugin and the button is there.
 
+> **New: Save and Share Cart Pro.** Build carts for your customers, keep coupons in shared links, print cart QR codes and send beautifully designed cart emails. [Explore Pro features](https://sharecart.ankitgade.in/) · [Pricing](https://sharecart.ankitgade.in/pricing.html)
+
 = How it works =
 
 1. A shopper fills their cart and presses **Share cart**.
@@ -73,6 +75,35 @@ Each cart's edit screen lists its products and its own activity.
 * Saved carts and activity are included in the WordPress **personal data export and erase** tools.
 * Optionally delete old share links automatically, and all plugin data when the plugin is deleted.
 
+= Go further with Save and Share Cart Pro =
+
+Everything above is free, with no limits on carts, links or shoppers. When you want to sell more with cart links, **[Save and Share Cart Pro](https://sharecart.ankitgade.in/)** adds four modules. Switch each one on or off under **WooCommerce > Share Cart > Pro**: a module that is off does not load at all.
+
+**🛒 Cart builder: carts made by your team**
+
+Build a cart in the admin and send the link: products and variations, quantities, coupons, your own name and description, and a custom link. Decide who can open it (anyone with the link, specific customers, or a password) and whether shoppers may change it or must buy it as it is. Perfect for quotes, B2B orders, bundles, "starter kits" and private offers. [Cart builder docs](https://sharecart.ankitgade.in/features/cart-builder/)
+
+**🏷️ Coupon support: discounts that travel with the link**
+
+Coupons applied to a cart are kept when it is shared or saved, and applied again when the cart is loaded, with all of WooCommerce's coupon rules checked. Share a cart with a discount already in it. [Coupon support docs](https://sharecart.ankitgade.in/features/coupon-support/)
+
+**📱 Cart QR codes: from print to cart in one scan**
+
+A QR code of any cart link in the share dialog, in My Account > Saved carts and in the admin. Download it as PNG or SVG in your colors and put it on flyers, packaging, invoices or a shop counter. [Cart QR code docs](https://sharecart.ankitgade.in/features/cart-qr-code/)
+
+**✉️ Email templates: cart emails that sell**
+
+Turn the plain "email this cart" message into a designed email with your logo, colors and fonts, product images and prices, one **Add all to cart** button and a personal message from the sender. Choose from four designs (Classic, Showcase, Personal Note and Bold) and check them in a live preview. [Email templates docs](https://sharecart.ankitgade.in/features/email-templates/)
+
+**Why Pro?**
+
+* One plan with every feature, for 1, 5 or unlimited websites. Local development sites do not count.
+* 3-day trial and 7-day money-back guarantee.
+* Email support and updates while your license is active.
+* Built on this plugin: your carts, links and settings stay where they are, and the free plugin keeps working on its own if you ever remove Pro.
+
+[Read the Pro documentation](https://sharecart.ankitgade.in/) · [See pricing](https://sharecart.ankitgade.in/pricing.html)
+
 = Upgrading from 2.x =
 
 Version 3 is a complete rewrite that keeps everything you already have: links shared years ago still open, and saved carts, settings, template overrides and REST routes keep working. Stored carts are converted to a lighter format in the background.
@@ -86,9 +117,10 @@ Add share channels and button placements, attach your own data to carts, control
 * **Get a second opinion:** a shopper sends their cart to a partner, friend or family member before buying.
 * **Gift lists and group orders:** someone puts together a list of products and shares it, and others buy from it.
 * **Customer support:** a shopper shares their cart so your team sees exactly what they have. Or your team builds a cart and sends the link to the customer.
-* **Sales and quotes:** your staff prepare a cart for a business customer, who checks out in one click.
+* **Sales and quotes:** your staff prepare a cart for a business customer, who checks out in one click. With [Pro's Cart builder](https://sharecart.ankitgade.in/features/cart-builder/) they build it in the admin, add coupons and lock it to that customer.
 * **Bundles in marketing:** put a ready-made cart link in a newsletter, social post or ad ("Everything you need for your first aquarium") so customers add the whole set at once.
 * **Influencers and creators:** creators share their favourite products as one cart, and the UTM tags show which links brought in orders.
+* **Print and in-store:** with [Pro's QR codes](https://sharecart.ankitgade.in/features/cart-qr-code/), put a cart on a flyer, a package insert or a counter sign, and shoppers scan it straight into their cart.
 * **Shop now, buy later:** customers save carts for the next payday, a recurring order or a project, like a wish list.
 
 == Installation ==
@@ -113,6 +145,14 @@ WooCommerce must be installed and active.
 4. Optionally, turn on a captcha under **Security**.
 
 The button appears in the Cart block, the classic cart page and the mini cart straight away. To move it inside the Cart block, edit the cart page in the Site Editor: it is the **Share Cart Button** block in the order summary.
+
+= Adding Pro (optional) =
+
+1. Get [Save and Share Cart Pro](https://sharecart.ankitgade.in/pricing.html) and download the Pro zip from your purchase email or customer account.
+2. Keep this plugin installed and active, then upload the Pro zip under **Plugins > Add New Plugin > Upload Plugin** and activate it.
+3. Enter your license key, then switch modules on under **WooCommerce > Share Cart > Pro**.
+
+See the [Pro documentation](https://sharecart.ankitgade.in/) for each feature.
 
 == Frequently Asked Questions ==
 
@@ -142,7 +182,7 @@ They see the products with current prices and stock, and a button to add them al
 
 = Are coupons shared too? =
 
-No. A shared cart contains the products, quantities and chosen options. Prices always come from your store when the link is opened.
+Not in the free plugin. A shared cart contains the products, quantities and chosen options, and prices always come from your store when the link is opened. The [Coupon support](https://sharecart.ankitgade.in/features/coupon-support/) module of Save and Share Cart Pro keeps a cart's coupons with its link and applies them again when it is loaded, if they are still valid.
 
 = Do old links keep working after I update from version 2? =
 
@@ -183,6 +223,22 @@ Yes. The plugin supports WooCommerce High-Performance Order Storage.
 = What happens to my data if I delete the plugin? =
 
 It is kept, so nothing is lost if you reinstall. To remove all carts, activity and settings, tick **Advanced > Uninstall** before deleting the plugin.
+
+= Is there a Pro version? =
+
+Yes. [Save and Share Cart Pro](https://sharecart.ankitgade.in/) is a paid add-on with a Cart builder, Coupon support, Cart QR codes and Email templates. Everything described above stays free, and this plugin works fully without Pro.
+
+= Do I need the free plugin to use Pro? =
+
+Yes. Pro adds features to this plugin, so keep both installed and active. If you remove Pro or your license expires, the Pro modules switch off, and this plugin, your saved carts and your shared links keep working.
+
+= Where can I find the Pro documentation and pricing? =
+
+The documentation for every Pro feature is at [sharecart.ankitgade.in](https://sharecart.ankitgade.in/), and plans are on the [pricing page](https://sharecart.ankitgade.in/pricing.html). Pro has a 3-day trial and a 7-day money-back guarantee.
+
+= Where do I get support? =
+
+For the free plugin, ask in the [support forum](https://wordpress.org/support/plugin/woo-save-and-share-cart/). Pro customers get email support at contact@ankitgade.in while their license is active.
 
 = How do I translate the plugin? =
 
