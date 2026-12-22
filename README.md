@@ -2,6 +2,7 @@
 
 Shoppers share their WooCommerce cart as a link (social networks, email, copy, the device share sheet) and logged-in customers save carts for later under **My Account > Saved carts**. The button works in the Cart, Checkout and Mini-Cart blocks as well as the classic cart, checkout and mini cart widget.
 
+- [Pro add-on](#pro-add-on)
 - [Requirements](#requirements)
 - [Development](#development)
 - [Architecture](#architecture)
@@ -9,6 +10,21 @@ Shoppers share their WooCommerce cart as a link (social networks, email, copy, t
 - [Backward compatibility with 2.x](#backward-compatibility-with-2x)
 - [Settings](#settings)
 - [Translations](#translations)
+
+## Pro add-on
+
+[Save and Share Cart Pro](https://sharecart.ankitgade.in/) is a paid add-on that turns cart links into a sales tool. Each feature is a module you switch on or off under **WooCommerce > Share Cart > Pro**:
+
+| Module | What it does |
+| --- | --- |
+| [Cart builder](https://sharecart.ankitgade.in/features/cart-builder/) | Build carts for customers in the admin: products, quantities, coupons, a custom link, who can open it (anyone with the link, specific users, a password) and whether it can be changed. |
+| [Coupon support](https://sharecart.ankitgade.in/features/coupon-support/) | Keeps the coupons of a shared or saved cart and applies them again when the cart is loaded, if they are still valid. |
+| [Cart QR code](https://sharecart.ankitgade.in/features/cart-qr-code/) | A QR code of any cart link in the share dialog, My Account and the admin, downloadable as PNG or SVG in your colors. |
+| [Email templates](https://sharecart.ankitgade.in/features/email-templates/) | Shared carts arrive as designed emails with your logo, colors and fonts, product images and prices, an "Add all to cart" button and a personal message. |
+
+Pro needs this plugin, installed and active, and builds only on its public [add-on extension points](#add-on-extension-points). This plugin never depends on Pro: removing Pro, or letting its license expire, leaves carts, links and settings working as before.
+
+[Documentation](https://sharecart.ankitgade.in/) · [Pricing](https://sharecart.ankitgade.in/pricing.html) (3-day trial, 7-day money-back guarantee)
 
 ## Requirements
 
