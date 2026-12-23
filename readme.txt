@@ -17,6 +17,8 @@ Shoppers share their cart as a link or save it for later. Works with the Cart, C
 
 **Turn a cart into a link.** Shoppers press **Share cart**, pick WhatsApp, email, Facebook or any other option, and send the link. Whoever opens it sees the same products with today's prices and adds them all to their own cart in one click.
 
+https://www.youtube.com/watch?v=f5MVD0rRuKc
+
 Logged-in customers can also **save carts** with a name and a note, and come back to them from My Account.
 
 It works out of the box with the WooCommerce **Cart and Checkout blocks** (the default since WooCommerce 8.3), the **Mini-Cart block** and the classic cart, checkout and mini cart widget. No page editing needed: activate the plugin and the button is there.
