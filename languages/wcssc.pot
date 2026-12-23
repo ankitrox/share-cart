@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Save and Share Cart for WooCommerce 3.1.1\n"
+"Project-Id-Version: Save and Share Cart for WooCommerce 3.1.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/share-cart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-21T05:16:15+00:00\n"
+"POT-Creation-Date: 2026-12-23T14:49:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: wcssc\n"
@@ -51,14 +51,14 @@ msgstr ""
 
 #: src/php/Admin/ActivityFormatter.php:92
 #: src/php/Admin/CartMetaBoxes.php:115
-#: src/php/Admin/SettingsSchema.php:397
+#: src/php/Admin/SettingsSchema.php:411
 #: src/php/Privacy/PrivacyHandler.php:189
 msgid "Activity"
 msgstr ""
 
 #: src/php/Admin/ActivityFormatter.php:94
 #: src/php/Admin/CartMetaBoxes.php:97
-#: src/php/Admin/OverviewPage.php:100
+#: src/php/Admin/OverviewPage.php:103
 #: src/php/Privacy/PrivacyHandler.php:193
 #: src/js/components/SavedCarts/SavedCartRow.js:34
 #: src/js/components/SavedCarts/SavedCarts.js:86
@@ -120,7 +120,7 @@ msgstr ""
 #: src/php/Admin/AdminHooks.php:189
 #: src/php/Admin/CartMetaBoxes.php:232
 #: src/php/Admin/OverviewPage.php:81
-#: src/php/Admin/OverviewPage.php:100
+#: src/php/Admin/OverviewPage.php:103
 msgid "Orders"
 msgstr ""
 
@@ -143,8 +143,8 @@ msgstr ""
 
 #: src/php/Admin/AdminMenu.php:88
 #: src/php/Admin/AdminMenu.php:89
-#: src/php/Admin/AdminMenu.php:109
-#: src/php/Admin/AdminTabs.php:125
+#: src/php/Admin/AdminMenu.php:112
+#: src/php/Admin/AdminTabs.php:146
 #: src/php/Admin/SettingsPage.php:32
 msgid "Share Cart"
 msgstr ""
@@ -199,6 +199,12 @@ msgstr ""
 
 #. translators: Accessibility text.
 #: src/php/Admin/CartMetaBoxes.php:168
+#: src/php/Admin/Promotions/UpsellPrompts.php:144
+#: src/php/Admin/Promotions/UpsellPrompts.php:169
+#: templates/admin/promotions/pro-tab.php:68
+#: templates/admin/promotions/pro-tab.php:88
+#: templates/admin/prompts/line.php:33
+#: templates/admin/prompts/parts/actions.php:38
 msgid "(opens in a new tab)"
 msgstr ""
 
@@ -350,7 +356,7 @@ msgid "Links opened"
 msgstr ""
 
 #: src/php/Admin/OverviewPage.php:82
-#: src/php/Admin/OverviewPage.php:100
+#: src/php/Admin/OverviewPage.php:103
 msgid "Revenue"
 msgstr ""
 
@@ -358,20 +364,251 @@ msgstr ""
 msgid "Revenue counts paid orders placed after a shared cart was added to a cart, minus refunds."
 msgstr ""
 
-#: src/php/Admin/OverviewPage.php:98
+#: src/php/Admin/OverviewPage.php:101
 msgid "Top carts"
 msgstr ""
 
-#: src/php/Admin/OverviewPage.php:111
+#: src/php/Admin/OverviewPage.php:114
 msgid "No orders from shared carts yet."
 msgstr ""
 
-#: src/php/Admin/OverviewPage.php:115
+#: src/php/Admin/OverviewPage.php:118
 msgid "Recent activity"
 msgstr ""
 
-#: src/php/Admin/OverviewPage.php:119
+#: src/php/Admin/OverviewPage.php:122
 msgid "No activity yet. Shares, visits and orders from shared carts will show up here."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:143
+msgid "Get Pro"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:168
+msgid "Pro features"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:188
+msgid "Pro"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:219
+msgid "Save and Share Cart Pro"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:220
+msgid "Turn shared carts into orders"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:221
+msgid "Build carts for your customers, send them as branded emails, print them as QR codes and keep their coupons. Four modules you switch on one by one."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:222
+msgid "7-day money-back guarantee. Your carts and settings stay as they are."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:226
+msgid "Start the 3-day trial"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:231
+msgid "See plans and prices"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:247
+msgid "Cart Builder"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:248
+msgid "Build a cart in the admin for a customer: products, quantities, coupons, your own link, who can open it and whether they can change it."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:249
+msgid "How Cart Builder works"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:254
+msgid "Email Templates"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:255
+msgid "Shared carts arrive as designed emails with your logo and colours, product photos and prices, and an Add all to cart button."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:256
+msgid "See the four templates"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:261
+msgid "Cart QR Code"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:262
+msgid "A QR code for any cart link, in the share dialog, My Account and the admin. Download it as PNG or SVG for flyers and counters."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:263
+msgid "How QR codes work"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:268
+msgid "Coupon Support"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:269
+msgid "Coupons on a shared or saved cart come back when it is loaded, so the discount you promised is already applied."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:270
+msgid "How coupons carry over"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:276
+msgid "One plan, every feature"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:276
+msgid "For 1, 5 or unlimited sites. Local development sites don’t count."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:277
+msgid "Try it for 3 days"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:277
+msgid "Cancel before the trial ends and you pay nothing."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:278
+msgid "Installs next to this plugin"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:278
+msgid "Upload the Pro zip and this tab becomes its module switches."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:320
+#: src/php/Admin/Promotions/UpsellPrompts.php:414
+msgid "See what Pro adds"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:325
+msgid "Remind me in 30 days"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:331
+msgid "Don’t show again"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:338
+msgid "Save and Share Cart Pro helps those links sell: designed share emails, QR codes, coupons that carry over and carts you build for customers. Try every feature free for 3 days."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:347
+msgid "Shared carts are bringing you orders"
+msgstr ""
+
+#. translators: %s: number of shared carts.
+#: src/php/Admin/Promotions/UpsellPrompts.php:365
+msgid "Your shoppers have shared %s carts"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:382
+msgid "A month of shared carts"
+msgstr ""
+
+#. translators: %s: number of orders.
+#: src/php/Admin/Promotions/UpsellPrompts.php:403
+msgid "Shared carts brought you %s orders in the last 30 days"
+msgstr ""
+
+#. translators: %s: number of shared carts.
+#: src/php/Admin/Promotions/UpsellPrompts.php:407
+msgid "Shoppers shared %s carts in the last 30 days"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:409
+msgid "Get more of them sent, opened and bought: designed share emails, QR codes for print, and carts you build for a customer yourself."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:411
+msgid "Hide for 60 days"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:437
+#: src/php/Admin/Promotions/UpsellPrompts.php:466
+#: src/php/Admin/Promotions/UpsellPrompts.php:487
+msgid "PRO"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:438
+msgid "Send this as a designed email"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:439
+msgid "Your logo and colours, product photos and prices, an Add all to cart button and the sender’s own message. This text stays as the plain-text version."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:441
+msgid "Preview of a designed cart email"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:443
+msgid "Hide for 90 days"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:446
+msgid "Get Email Templates"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:451
+msgid "See the 4 templates"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:467
+msgid "QR code"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:468
+msgid "Shoppers scan a cart on another device, and you can print it for your counter."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:471
+msgid "Learn more"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:486
+msgid "Create a cart for a customer"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:490
+msgid "Build a cart for a customer, send one link"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:491
+msgid "Pick products and quantities, add a coupon, choose the link and who can open it. Your customer gets a cart that’s ready to check out."
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:494
+msgid "Get Cart Builder"
+msgstr ""
+
+#: src/php/Admin/Promotions/UpsellPrompts.php:499
+msgid "How it works"
+msgstr ""
+
+#: src/php/Admin/Prompts/DismissLink.php:90
+#: src/php/Http/PromptsController.php:118
+msgid "This prompt action is not valid."
+msgstr ""
+
+#: src/php/Admin/Prompts/PromptView.php:114
+msgid "Dismiss"
+msgstr ""
+
+#: src/php/Admin/Seen/NewBadge.php:28
+msgid "New"
 msgstr ""
 
 #: src/php/Admin/SettingsSchema.php:56
@@ -384,8 +621,8 @@ msgid "Email"
 msgstr ""
 
 #: src/php/Admin/SettingsSchema.php:58
-#: src/php/Admin/SettingsSchema.php:251
-#: src/php/Admin/SettingsSchema.php:260
+#: src/php/Admin/SettingsSchema.php:265
+#: src/php/Admin/SettingsSchema.php:274
 #: src/php/Infrastructure/SettingsRepository.php:88
 #: src/php/Privacy/PrivacyHandler.php:67
 #: src/php/Privacy/PrivacyHandler.php:87
@@ -398,7 +635,7 @@ msgid "Security"
 msgstr ""
 
 #: src/php/Admin/SettingsSchema.php:60
-#: src/php/Admin/SettingsSchema.php:325
+#: src/php/Admin/SettingsSchema.php:339
 msgid "Advanced"
 msgstr ""
 
@@ -481,174 +718,174 @@ msgstr ""
 msgid "Enabled options"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:201
+#: src/php/Admin/SettingsSchema.php:209
 msgid "Email cart settings"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:207
+#: src/php/Admin/SettingsSchema.php:215
 msgid "\"From\" address"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:209
+#: src/php/Admin/SettingsSchema.php:217
 msgid "Leave empty to use the WordPress default."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:213
+#: src/php/Admin/SettingsSchema.php:221
 msgid "\"From\" name"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:218
+#: src/php/Admin/SettingsSchema.php:226
 msgid "Email body"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:223
+#: src/php/Admin/SettingsSchema.php:231
 msgid "Placeholders: {cart_link} the shared cart link, {blogname} the site name, {siteurl} the site address."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:227
+#: src/php/Admin/SettingsSchema.php:241
 msgid "Emails per visitor per hour"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:253
+#: src/php/Admin/SettingsSchema.php:267
 msgid "Logged-in customers can save carts and find them in My Account. Enable the \"Save cart\" sharing option in General."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:257
+#: src/php/Admin/SettingsSchema.php:271
 msgid "My Account menu label"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:263
+#: src/php/Admin/SettingsSchema.php:277
 msgid "Cart name field label"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:266
+#: src/php/Admin/SettingsSchema.php:280
 #: src/php/Infrastructure/SettingsRepository.php:95
 msgid "Cart name"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:283
+#: src/php/Admin/SettingsSchema.php:297
 msgid "Bot protection"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:285
+#: src/php/Admin/SettingsSchema.php:299
 msgid "Ask visitors to solve a captcha before they can share or email a cart. Emails are also rate limited (see Email)."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:289
+#: src/php/Admin/SettingsSchema.php:303
 msgid "Captcha"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:294
+#: src/php/Admin/SettingsSchema.php:308
 msgid "None"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:295
+#: src/php/Admin/SettingsSchema.php:309
 msgid "Google reCAPTCHA v2 (checkbox)"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:296
+#: src/php/Admin/SettingsSchema.php:310
 msgid "Cloudflare Turnstile"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:300
+#: src/php/Admin/SettingsSchema.php:314
 msgid "Site key"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:305
+#: src/php/Admin/SettingsSchema.php:319
 msgid "Secret key"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:308
+#: src/php/Admin/SettingsSchema.php:322
 msgid "Required to verify captchas on the server. Without it the captcha is only checked in the browser."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:330
+#: src/php/Admin/SettingsSchema.php:344
 msgid "When a shared cart is loaded"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:335
+#: src/php/Admin/SettingsSchema.php:349
 msgid "Replace the visitor's cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:336
+#: src/php/Admin/SettingsSchema.php:350
 msgid "Add to the visitor's cart"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:340
+#: src/php/Admin/SettingsSchema.php:354
 msgid "Delete shared links after (days)"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:348
+#: src/php/Admin/SettingsSchema.php:362
 msgid "Anonymous share links older than this are deleted daily. Saved carts are never deleted. 0 keeps links forever."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:351
+#: src/php/Admin/SettingsSchema.php:365
 msgid "Link previews"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:352
+#: src/php/Admin/SettingsSchema.php:366
 msgid "Add Open Graph tags (title, image) to shared cart pages"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:358
+#: src/php/Admin/SettingsSchema.php:372
 #: src/js/admin/og-image/picker.js:104
 msgid "Default preview image"
 msgstr ""
 
 #. translators: 1: minimum width, 2: minimum height, in pixels.
-#: src/php/Admin/SettingsSchema.php:364
+#: src/php/Admin/SettingsSchema.php:378
 msgid "Used in link previews of every shared cart. Without one, the first product image is used. At least %1$d × %2$d pixels; larger images can be cropped to that size. Images with a short headline and a call to action (for example \"Tap to add to your cart\") get more clicks."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:370
+#: src/php/Admin/SettingsSchema.php:384
 msgid "Preview title"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:374
+#: src/php/Admin/SettingsSchema.php:388
 msgid "{title}: {products}"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:376
+#: src/php/Admin/SettingsSchema.php:390
 msgid "Page title and og:title of cart pages, up to 70 characters. Placeholders: {title} the cart title, {products} the product names, {count} the number of items, {site} the site name. Leave empty for \"{title}: {products}\"."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:379
+#: src/php/Admin/SettingsSchema.php:393
 msgid "Preview description"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:383
+#: src/php/Admin/SettingsSchema.php:397
 msgid "{products}, picked for you at {site}. Open the link to add all {count} items to your cart in one click."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:386
+#: src/php/Admin/SettingsSchema.php:400
 msgid "og:description and meta description of cart pages. Aim for 80 to 125 characters; longer text is cut at 160. Same placeholders as the title. Leave empty for a description built from the cart's products."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:389
+#: src/php/Admin/SettingsSchema.php:403
 msgid "Structured data"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:390
+#: src/php/Admin/SettingsSchema.php:404
 msgid "Describe the products of cart pages in schema.org structured data (JSON-LD)"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:394
+#: src/php/Admin/SettingsSchema.php:408
 msgid "Helps assistants, shopping agents and link previews understand a cart link: products, quantities, prices and availability. Cart pages stay hidden from search engines."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:398
+#: src/php/Admin/SettingsSchema.php:412
 msgid "Record cart activity (links shared, views, loads and orders) for the Share Cart overview"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:402
+#: src/php/Admin/SettingsSchema.php:416
 msgid "No IP addresses are stored. Visitors are counted with an anonymous id that changes every day."
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:405
+#: src/php/Admin/SettingsSchema.php:419
 msgid "Uninstall"
 msgstr ""
 
-#: src/php/Admin/SettingsSchema.php:406
+#: src/php/Admin/SettingsSchema.php:420
 msgid "Delete all carts, activity and settings when the plugin is deleted"
 msgstr ""
 
@@ -680,18 +917,35 @@ msgstr ""
 msgid "Refund"
 msgstr ""
 
-#: src/php/Application/EmailCartService.php:60
-#: src/js/components/views/EmailForm.js:19
+#: src/php/Application/EmailCartService.php:61
+#: src/js/components/views/EmailForm.js:29
 msgid "Please enter a valid email address."
 msgstr ""
 
 #. translators: %s: site name.
-#: src/php/Application/EmailCartService.php:67
+#: src/php/Application/EmailCartService.php:68
 msgid "A cart from %s was shared with you"
 msgstr ""
 
-#: src/php/Application/EmailCartService.php:97
+#: src/php/Application/EmailCartService.php:101
 msgid "The email could not be sent right now. Please try again later."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/php/Application/EmailFields.php:127
+#: src/js/data/emailFields.js:74
+msgid "%s is required."
+msgstr ""
+
+#. translators: 1: field label, 2: maximum number of characters.
+#: src/php/Application/EmailFields.php:132
+#: src/js/data/emailFields.js:80
+msgid "%1$s can be at most %2$d characters long."
+msgstr ""
+
+#. translators: %s: field label.
+#: src/php/Application/EmailFields.php:151
+msgid "%s is not valid."
 msgstr ""
 
 #. translators: Placeholders, keep them in English: {products} product names, {site} site name, {count} number of items.
@@ -804,7 +1058,7 @@ msgid "Loading your saved carts…"
 msgstr ""
 
 #. translators: %s: site name.
-#: src/php/Frontend/ClientConfig.php:74
+#: src/php/Frontend/ClientConfig.php:84
 msgid "Check out my cart on %s"
 msgstr ""
 
@@ -859,13 +1113,22 @@ msgstr ""
 msgid "Please log in to manage saved carts."
 msgstr ""
 
-#: src/php/Http/EmailController.php:145
+#: src/php/Http/EmailController.php:127
+msgid "Values of the extra form fields (wcssc_email_fields), keyed by field id."
+msgstr ""
+
+#: src/php/Http/EmailController.php:162
 msgid "Email sent successfully."
 msgstr ""
 
-#: src/php/Http/EmailController.php:158
+#: src/php/Http/EmailController.php:175
 #: src/php/Http/ShareController.php:112
 msgid "Please confirm you are not a robot."
+msgstr ""
+
+#: src/php/Http/PromptsController.php:100
+#: src/php/Http/SeenController.php:89
+msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
 #: src/php/Http/StatsController.php:125
@@ -989,7 +1252,7 @@ msgstr ""
 msgid "Mini cart (widget and block)"
 msgstr ""
 
-#: src/php/Plugin.php:165
+#: src/php/Plugin.php:174
 msgid "Save and Share Cart for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
 
@@ -1014,6 +1277,23 @@ msgstr ""
 
 #: src/php/Privacy/PrivacyHandler.php:236
 msgid "When you share or save a cart we store the products and quantities in it. Saved carts are linked to your account until you delete them. Anyone with a cart link can see the products in that cart. To count how often cart links are opened and turned into orders, we record when a link is opened, added to a cart or ordered from. We do not store IP addresses: visitors are counted with an anonymous id that changes every day."
+msgstr ""
+
+#: templates/admin/promotions/pro-tab.php:85
+msgid "Already bought Pro?"
+msgstr ""
+
+#: templates/admin/promotions/pro-tab.php:87
+msgid "Download it from your account"
+msgstr ""
+
+#: templates/admin/promotions/pro-tab.php:90
+msgid "and upload it under Plugins › Add Plugin."
+msgstr ""
+
+#: templates/admin/prompts/popover.php:27
+#: src/js/components/Dialog.js:71
+msgid "Close"
 msgstr ""
 
 #: templates/single-saved-cart.php:35
@@ -1057,6 +1337,19 @@ msgstr ""
 msgid "Select"
 msgstr ""
 
+#: src/js/admin/prompts/index.js:130
+msgid "Got it. You won’t see this again."
+msgstr ""
+
+#. translators: %s: date
+#: src/js/admin/prompts/index.js:133
+msgid "Got it. We’ll show this again after %s."
+msgstr ""
+
+#: src/js/admin/prompts/index.js:141
+msgid "Undo"
+msgstr ""
+
 #: src/js/api/client.js:54
 msgid "Could not reach the store. Please check your connection."
 msgstr ""
@@ -1071,10 +1364,6 @@ msgstr ""
 
 #: src/js/channels/defaults.js:41
 msgid "Could not copy automatically. Select the link and copy it."
-msgstr ""
-
-#: src/js/components/Dialog.js:71
-msgid "Close"
 msgstr ""
 
 #. translators: %d: number of items.
@@ -1170,24 +1459,24 @@ msgstr ""
 msgid "Anyone with this link can see the products in your cart and add them to their own cart."
 msgstr ""
 
-#: src/js/components/views/EmailForm.js:33
+#: src/js/components/views/EmailForm.js:55
 msgid "Recipient email"
 msgstr ""
 
-#: src/js/components/views/EmailForm.js:46
+#: src/js/components/views/EmailForm.js:68
 msgid "Subject (optional)"
 msgstr ""
 
-#: src/js/components/views/EmailForm.js:62
+#: src/js/components/views/EmailForm.js:118
 #: src/js/components/views/SaveForm.js:60
 msgid "Back"
 msgstr ""
 
-#: src/js/components/views/EmailForm.js:70
+#: src/js/components/views/EmailForm.js:126
 msgid "Sending…"
 msgstr ""
 
-#: src/js/components/views/EmailForm.js:71
+#: src/js/components/views/EmailForm.js:127
 msgid "Send email"
 msgstr ""
 
@@ -1203,11 +1492,11 @@ msgstr ""
 msgid "Save cart"
 msgstr ""
 
-#: src/js/data/actions.js:98
+#: src/js/data/actions.js:100
 msgid "Email sent."
 msgstr ""
 
-#: src/js/data/actions.js:125
+#: src/js/data/actions.js:127
 msgid "Your cart was saved. Find it under My Account."
 msgstr ""
 

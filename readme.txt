@@ -5,7 +5,7 @@ Tags: woocommerce, share cart, save cart, cart link, wishlist
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 3.1.1
+Stable tag: 3.1.2
 WC requires at least: 8.3
 WC tested up to: 11.3
 License: GPLv2 or later

@@ -3,7 +3,7 @@
  * Plugin Name:          Save and Share Cart for WooCommerce
  * Plugin URI:           https://github.com/ankitrox/share-cart
  * Description:          Let shoppers share their WooCommerce cart as a link (social, email, clipboard) and save carts for later.
- * Version:              3.1.1
+ * Version:              3.1.2
  * Requires at least:    6.6
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WCSSC_VERSION', '3.1.1' );
+define( 'WCSSC_VERSION', '3.1.2' );
 define( 'WCSSC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'WCSSC_URL', plugin_dir_url( __FILE__ ) );
 
