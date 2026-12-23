@@ -18,6 +18,7 @@ use Ankit\WCSSC\Admin\OpenGraphImageField;
 use Ankit\WCSSC\Admin\OverviewPage;
 use Ankit\WCSSC\Application\Analytics\StatsService;
 use Ankit\WCSSC\Application\Preview\CartPreviewBuilder;
+use Ankit\WCSSC\Application\Seen\SeenTracker;
 use Ankit\WCSSC\Admin\SettingsSchema;
 use Ankit\WCSSC\Channels\ChannelRegistry;
 use Ankit\WCSSC\Container;
@@ -55,7 +56,7 @@ final class AdminServiceProvider implements ServiceProvider {
 				$c->get( CartRepository::class )
 			)
 		);
-		$c->set( AdminTabs::class, static fn() => new AdminTabs() );
+		$c->set( AdminTabs::class, static fn( Container $c ) => new AdminTabs( $c->get( SeenTracker::class ) ) );
 		$c->set( OpenGraphImageField::class, static fn() => new OpenGraphImageField() );
 		$c->set( ActivityFormatter::class, static fn( Container $c ) => new ActivityFormatter( $c->get( CartRepository::class ) ) );
 		$c->set(

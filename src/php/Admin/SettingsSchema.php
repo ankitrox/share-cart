@@ -182,6 +182,14 @@ final class SettingsSchema {
 			);
 		}
 
+		// Prompts about sharing (nothing when none shows).
+		$fields[] = array(
+			'type'      => 'wcssc_slot',
+			'id'        => 'wcssc_slot_share_channels',
+			'slot'      => 'share-channels',
+			'is_option' => false,
+		);
+
 		$fields[] = array(
 			'type' => 'sectionend',
 			'id'   => 'wcssc_title_sm',
@@ -222,6 +230,12 @@ final class SettingsSchema {
 				'css'               => 'width: 100%; max-width: 600px;',
 				'desc'              => __( 'Placeholders: {cart_link} the shared cart link, {blogname} the site name, {siteurl} the site address.', 'wcssc' ),
 				'id'                => 'wcssc_email_body',
+			),
+			'wcssc_slot_email'       => array(
+				'type'      => 'wcssc_slot',
+				'id'        => 'wcssc_slot_email',
+				'slot'      => 'email-settings',
+				'is_option' => false,
 			),
 			'wcssc_email_rate_limit' => array(
 				'name'              => __( 'Emails per visitor per hour', 'wcssc' ),

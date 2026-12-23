@@ -15,6 +15,7 @@ use Ankit\WCSSC\Providers\CompatServiceProvider;
 use Ankit\WCSSC\Providers\CoreServiceProvider;
 use Ankit\WCSSC\Providers\FrontendServiceProvider;
 use Ankit\WCSSC\Providers\MaintenanceServiceProvider;
+use Ankit\WCSSC\Providers\PromptsServiceProvider;
 use Ankit\WCSSC\Providers\RestServiceProvider;
 
 defined( 'ABSPATH' ) || exit;
@@ -46,8 +47,13 @@ final class Plugin {
 	 *    wcssc_shared_cart_summary and wcssc_bot_user_agents.
 	 * 5: wcssc_email_fields (extra fields of the Email form) and the $fields
 	 *    argument of wcssc_share_email.
+	 * 6: admin prompts: wcssc_prompts, wcssc_admin_slot, wcssc_show_promotions,
+	 *    wcssc_campaign_url, wcssc_prompt_screens, the wcssc_slot settings field
+	 *    type and the wcssc/v2/prompts/<id>/dismiss route; "new" markers:
+	 *    SeenTracker, NewBadge, the new_until_seen tab option, the HasSeen and Not
+	 *    prompt conditions and the wcssc/v2/seen/<key> route.
 	 */
-	const API_REVISION = 5;
+	const API_REVISION = 6;
 
 	/**
 	 * Singleton instance.
@@ -124,6 +130,7 @@ final class Plugin {
 			new RestServiceProvider(),
 			new FrontendServiceProvider(),
 			new BlocksServiceProvider(),
+			new PromptsServiceProvider(),
 			new AdminServiceProvider(),
 			new MaintenanceServiceProvider(),
 		);

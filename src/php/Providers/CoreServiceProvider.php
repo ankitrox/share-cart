@@ -15,12 +15,15 @@ use Ankit\WCSSC\Application\LoadCartService;
 use Ankit\WCSSC\Application\OrderAttribution;
 use Ankit\WCSSC\Application\Preview\CartPreviewBuilder;
 use Ankit\WCSSC\Application\SavedCartsService;
+use Ankit\WCSSC\Application\Seen\SeenTracker;
 use Ankit\WCSSC\Application\ShareCartService;
 use Ankit\WCSSC\Channels\ChannelRegistry;
 use Ankit\WCSSC\Container;
 use Ankit\WCSSC\Contracts\CaptchaVerifier;
 use Ankit\WCSSC\Contracts\CartRepository;
+use Ankit\WCSSC\Contracts\Clock;
 use Ankit\WCSSC\Contracts\ProductCatalog;
+use Ankit\WCSSC\Contracts\SeenStore;
 use Ankit\WCSSC\Contracts\ServiceProvider;
 use Ankit\WCSSC\Infrastructure\GuestAccount;
 use Ankit\WCSSC\Infrastructure\LegacyCartNormalizer;
@@ -28,7 +31,9 @@ use Ankit\WCSSC\Infrastructure\PostType;
 use Ankit\WCSSC\Infrastructure\PostTypeCartRepository;
 use Ankit\WCSSC\Infrastructure\RateLimiter;
 use Ankit\WCSSC\Infrastructure\SettingsRepository;
+use Ankit\WCSSC\Infrastructure\SystemClock;
 use Ankit\WCSSC\Infrastructure\TokenGenerator;
+use Ankit\WCSSC\Infrastructure\UserMetaSeenStore;
 use Ankit\WCSSC\Infrastructure\WooCartGateway;
 use Ankit\WCSSC\Infrastructure\WooProductCatalog;
 use Ankit\WCSSC\Install\Upgrader;
@@ -45,6 +50,9 @@ final class CoreServiceProvider implements ServiceProvider {
 	 */
 	public function register( Container $c ): void {
 		$c->set( SettingsRepository::class, static fn() => new SettingsRepository() );
+		$c->set( Clock::class, static fn() => new SystemClock() );
+		$c->set( SeenStore::class, static fn() => new UserMetaSeenStore() );
+		$c->set( SeenTracker::class, static fn( Container $c ) => new SeenTracker( $c->get( SeenStore::class ), $c->get( Clock::class ) ) );
 		$c->set( LegacyCartNormalizer::class, static fn() => new LegacyCartNormalizer() );
 		$c->set( CartRepository::class, static fn( Container $c ) => new PostTypeCartRepository( $c->get( LegacyCartNormalizer::class ) ) );
 		$c->set( WooCartGateway::class, static fn() => new WooCartGateway() );

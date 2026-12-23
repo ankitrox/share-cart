@@ -61,7 +61,7 @@ final class EmailFields {
 			 *
 			 * Values reach the wcssc_share_email filter as its third argument.
 			 *
-			 * @since 3.2.0
+			 * @since 3.1.2
 			 *
 			 * @param array<string, array<string, mixed>> $fields Field definitions.
 			 */

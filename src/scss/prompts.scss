@@ -1,0 +1,506 @@
+/**
+ * Admin prompts: notices, cards, one-line teasers and the status line.
+ * Colours come from the plugin's WordPress.org banner.
+ */
+
+@use "new-badge";
+
+.wcssc-prompt,
+.wcssc-prompt-status {
+	--wcssc-indigo: #221272;
+	--wcssc-violet: #4616ad;
+	--wcssc-electric: #8a24f8;
+	--wcssc-teal: #41d4c6;
+	--wcssc-teal-deep: #0b6e65;
+	--wcssc-lavender: #b5b0fc;
+	--wcssc-mist: #efeafe;
+	--wcssc-mist-border: #ddd3fb;
+	--wcssc-text: #3c434a;
+	--wcssc-gradient: linear-gradient(110deg, var(--wcssc-indigo), var(--wcssc-violet) 58%, var(--wcssc-electric));
+}
+
+.wcssc-prompt {
+	position: relative;
+	box-sizing: border-box;
+	color: var(--wcssc-text);
+	font-size: 14px;
+	line-height: 1.5;
+
+	&[hidden] {
+		display: none;
+	}
+
+	// Card: next to the feature it is about.
+	&--card {
+		display: flex;
+		gap: 18px;
+		align-items: center;
+		max-width: 720px;
+		margin: 12px 0;
+		padding: 16px 48px 16px 16px;
+		background: var(--wcssc-mist);
+		border: 1px solid var(--wcssc-mist-border);
+		border-radius: 12px;
+	}
+
+	// Banner: dark, for a page of its own (the add-on tab).
+	&--banner {
+		display: flex;
+		gap: 32px;
+		align-items: center;
+		margin: 16px 0;
+		padding: 40px 44px;
+		color: #fff;
+		background: var(--wcssc-gradient);
+		border-radius: 16px;
+
+		.wcssc-prompt__title {
+			color: #fff;
+			font-size: 30px;
+			line-height: 1.15;
+		}
+
+		.wcssc-prompt__text {
+			color: #e4e1ff;
+			font-size: 16px;
+		}
+
+		.wcssc-prompt__eyebrow {
+			color: var(--wcssc-teal);
+		}
+
+		.wcssc-prompt__note {
+			color: var(--wcssc-lavender);
+		}
+
+		// Beats the general link colour further down.
+		&.wcssc-prompt .wcssc-prompt__link {
+			color: #fff;
+
+			&:hover,
+			&:focus {
+				color: var(--wcssc-teal);
+			}
+		}
+	}
+
+	// Notice: inside a WordPress .notice.
+	&--notice {
+		display: flex;
+		padding: 0;
+		border-left-color: var(--wcssc-violet);
+
+		.wcssc-prompt__media {
+			display: flex;
+			flex-shrink: 0;
+			align-items: center;
+			justify-content: center;
+			width: 120px;
+			background: var(--wcssc-gradient);
+		}
+
+		.wcssc-prompt__body {
+			padding: 16px 56px 16px 20px;
+		}
+	}
+
+	// Line: one sentence among settings.
+	&--line {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		align-items: center;
+
+		.wcssc-prompt__title {
+			font-size: inherit;
+		}
+	}
+}
+
+.wcssc-prompt__body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.wcssc-prompt__eyebrow {
+	margin: 0;
+	color: var(--wcssc-violet);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+}
+
+.wcssc-prompt__title {
+	margin: 0;
+	padding: 0;
+	color: var(--wcssc-indigo);
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.wcssc-prompt__text {
+	margin: 0;
+}
+
+.wcssc-prompt__note {
+	margin: 0;
+	font-size: 13px;
+}
+
+.wcssc-prompt__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	align-items: center;
+	margin-top: 4px;
+}
+
+.wcssc-prompt__chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 8px;
+	color: var(--wcssc-violet);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	background: var(--wcssc-mist);
+	border-radius: 999px;
+
+	.wcssc-prompt--card & {
+		background: #fff;
+	}
+}
+
+.wcssc-prompt .wcssc-prompt__button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 16px;
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	background: var(--wcssc-violet);
+	border: 1px solid var(--wcssc-violet);
+	border-radius: 8px;
+
+	&:hover,
+	&:focus {
+		color: #fff;
+		background: var(--wcssc-indigo);
+		border-color: var(--wcssc-indigo);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wcssc-violet);
+		outline-offset: 2px;
+	}
+
+	// On dark grounds.
+	&--teal {
+		color: var(--wcssc-indigo);
+		font-weight: 700;
+		background: var(--wcssc-teal);
+		border-color: var(--wcssc-teal);
+
+		&:hover,
+		&:focus {
+			color: var(--wcssc-indigo);
+			background: #6fe0d5;
+			border-color: #6fe0d5;
+		}
+
+		&:focus-visible {
+			outline-color: #fff;
+		}
+	}
+}
+
+.wcssc-prompt .wcssc-prompt__link {
+	color: var(--wcssc-violet);
+	font-weight: 600;
+
+	&:hover,
+	&:focus {
+		color: var(--wcssc-indigo);
+	}
+}
+
+// Secondary actions such as "Remind me later".
+.wcssc-prompt .wcssc-prompt__secondary {
+	padding: 0;
+	color: #2271b1;
+	font-size: 14px;
+	text-decoration: underline;
+	background: none;
+	border: 0;
+	cursor: pointer;
+
+	&--muted {
+		color: #50575e;
+	}
+}
+
+.wcssc-prompt .wcssc-prompt__close {
+	position: absolute;
+	top: 6px;
+	right: 6px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	color: var(--wcssc-violet);
+	font-size: 20px;
+	line-height: 1;
+	text-decoration: none;
+	border-radius: 4px;
+
+	&:hover,
+	&:focus {
+		color: var(--wcssc-indigo);
+		background: rgba(70, 22, 173, 0.08);
+	}
+
+}
+
+.wcssc-prompt--notice .wcssc-prompt__close {
+	color: #787c82;
+}
+
+.wcssc-prompt__media img,
+.wcssc-prompt__media svg {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+.wcssc-prompt-status {
+	display: flex;
+	gap: 8px;
+	align-items: center;
+	margin: 12px 0;
+	padding: 12px 16px;
+	font-size: 14px;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-left: 4px solid var(--wcssc-teal-deep);
+
+	&:focus {
+		outline: 2px solid var(--wcssc-violet);
+		outline-offset: 1px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	.wcssc-prompt-status {
+		animation: wcssc-prompt-status-in 0.2s ease-out;
+	}
+}
+
+@keyframes wcssc-prompt-status-in {
+
+	from {
+		opacity: 0;
+		transform: translateY(-4px);
+	}
+}
+
+@media (max-width: 782px) {
+
+	.wcssc-prompt--card,
+	.wcssc-prompt--banner {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	.wcssc-prompt--banner {
+		padding: 28px 24px;
+	}
+
+	.wcssc-prompt--notice .wcssc-prompt__media {
+		display: none;
+	}
+}
+
+// Popover: a button (often moved next to the page title) that opens a card.
+.wcssc-prompt--popover {
+	display: inline-block;
+	margin: 0 0 0 8px;
+	vertical-align: middle;
+}
+
+.wcssc-prompt .wcssc-prompt__trigger {
+	display: inline-flex;
+	gap: 8px;
+	align-items: center;
+	min-height: 32px;
+	padding: 0 10px;
+	color: var(--wcssc-violet);
+	font-size: 13px;
+	font-weight: 600;
+	background: #fff;
+	border: 1px solid var(--wcssc-violet);
+	border-radius: 4px;
+	cursor: pointer;
+
+	&:hover,
+	&:focus {
+		color: var(--wcssc-indigo);
+		border-color: var(--wcssc-indigo);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--wcssc-violet);
+		outline-offset: 2px;
+	}
+}
+
+.wcssc-prompt__panel {
+	box-sizing: border-box;
+	width: min(440px, calc(100vw - 32px));
+	padding: 0;
+	overflow: hidden;
+	color: var(--wcssc-text);
+	font-size: 14px;
+	line-height: 1.5;
+	background: #fff;
+	border: 1px solid var(--wcssc-mist-border);
+	border-radius: 12px;
+	box-shadow: 0 12px 32px rgba(34, 18, 114, 0.22);
+
+	&::backdrop {
+		background: rgba(34, 18, 114, 0.2);
+	}
+
+	.wcssc-prompt__media {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--wcssc-gradient);
+	}
+
+	.wcssc-prompt__body {
+		padding: 20px;
+	}
+
+	.wcssc-prompt__close {
+		background: none;
+		border: 0;
+		cursor: pointer;
+	}
+
+	// Over the picture's dark ground.
+	.wcssc-prompt__media ~ .wcssc-prompt__close {
+		color: #fff;
+
+		&:hover,
+		&:focus {
+			color: #fff;
+			background: rgba(255, 255, 255, 0.16);
+		}
+	}
+}
+
+.wcssc-prompt--card .wcssc-prompt__media {
+	flex-shrink: 0;
+	width: 120px;
+}
+
+.wcssc-prompt--banner .wcssc-prompt__media {
+	flex-shrink: 0;
+	width: 300px;
+	max-width: 40%;
+}
+
+// WooCommerce > Share Cart > Pro, until Pro is installed.
+.wcssc-pro-tab {
+	--wcssc-violet: #4616ad;
+	--wcssc-indigo: #221272;
+	--wcssc-mist: #efeafe;
+	max-width: 1100px;
+
+	&__features {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+		gap: 20px;
+		margin: 20px 0;
+	}
+
+	&__feature {
+		display: flex;
+		gap: 18px;
+		padding: 24px;
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 12px;
+
+		h2 {
+			margin: 0 0 8px;
+			font-size: 16px;
+		}
+
+		p {
+			margin: 0 0 8px;
+			color: #50575e;
+			font-size: 14px;
+			line-height: 1.55;
+		}
+
+		a {
+			color: var(--wcssc-violet);
+			font-weight: 600;
+
+			&:hover,
+			&:focus {
+				color: var(--wcssc-indigo);
+			}
+		}
+	}
+
+	&__icon {
+		display: flex;
+		flex-shrink: 0;
+		align-items: center;
+		justify-content: center;
+		width: 48px;
+		height: 48px;
+		color: var(--wcssc-violet);
+		background: var(--wcssc-mist);
+		border-radius: 12px;
+	}
+
+	&__facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+		gap: 20px;
+	}
+
+	&__fact {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 20px;
+		font-size: 14px;
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 12px;
+
+		span {
+			color: #50575e;
+			line-height: 1.5;
+		}
+	}
+
+	&__account {
+		margin: 20px 0 0;
+		color: #50575e;
+		font-size: 14px;
+	}
+}

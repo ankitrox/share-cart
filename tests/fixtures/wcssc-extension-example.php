@@ -24,6 +24,8 @@ add_action(
 					'label'  => 'Example',
 					'render' => static function () {
 						echo '<p class="wcssc-example-tab">Example tab content.</p>';
+						// A prompt slot of the tab (API revision 6), see the prompts below.
+						do_action( 'wcssc_admin_slot', 'example-tab' );
 					},
 				);
 				return $tabs;
@@ -277,5 +279,88 @@ JS
 				return $handles;
 			}
 		);
+	}
+);
+
+// Admin prompts (API revision 6): a notice of the add-on with a condition of its
+// own, a card in a slot the add-on adds to its tab, and promotions turned off as
+// an installed add-on would.
+add_action(
+	'wcssc_loaded',
+	static function () {
+		if ( \Ankit\WCSSC\Plugin::API_REVISION < 6 ) {
+			return;
+		}
+
+		// A condition of the add-on: the store has at least one saved cart.
+		$has_saved_carts = new class() implements \Ankit\WCSSC\Contracts\PromptCondition {
+			/**
+			 * Whether a cart was saved in the last year.
+			 *
+			 * @param \Ankit\WCSSC\Domain\Prompts\PromptContext $context Context.
+			 */
+			public function passes( \Ankit\WCSSC\Domain\Prompts\PromptContext $context ): bool {
+				return $context->event_count( \Ankit\WCSSC\Domain\EventType::SAVE, 365 ) > 0;
+			}
+		};
+
+		add_filter(
+			'wcssc_prompts',
+			static function ( array $prompts ) use ( $has_saved_carts ) {
+				$prompts['example-notice'] = array(
+					'id'         => 'example-notice',
+					'placement'  => 'notice',
+					'view'       => 'notice',
+					'dismiss'    => 7,
+					'priority'   => 50,
+					'conditions' => array(
+						new \Ankit\WCSSC\Domain\Prompts\Conditions\OnScreens( array( 'woocommerce_page_wcssc' ) ),
+						$has_saved_carts,
+					),
+					'data'       => array(
+						'title'   => 'Example add-on is ready',
+						'text'    => 'Your customers have saved carts. <strong>Try the example tab.</strong>',
+						'confirm' => true,
+						'actions' => array(
+							array(
+								'label' => 'Open the example tab',
+								'url'   => admin_url( 'admin.php?page=wcssc&tab=example' ),
+								'style' => 'primary',
+							),
+							array(
+								'label'  => 'Remind me next week',
+								'action' => 'snooze',
+								'days'   => 7,
+								'style'  => 'secondary',
+							),
+						),
+					),
+				);
+				$prompts['example-card']   = array(
+					'id'        => 'example-card',
+					'placement' => 'example-tab',
+					'view'      => 'card',
+					'dismiss'   => 'forever',
+					'data'      => array(
+						'title' => 'A card in a slot of the example tab',
+						'text'  => 'Closing it hides it for good.',
+					),
+				);
+				return $prompts;
+			}
+		);
+
+		// The example tab (above) prints the example-tab slot; list its screen so the
+		// prompt styles load in the head (the Share Cart page is listed already).
+		add_filter(
+			'wcssc_prompt_screens',
+			static function ( array $screens ) {
+				$screens[] = 'woocommerce_page_wcssc';
+				return array_unique( $screens );
+			}
+		);
+
+		// An installed add-on that replaces the free plugin's promotions also returns
+		// false from the wcssc_show_promotions filter, with __return_false.
 	}
 );

@@ -26,6 +26,7 @@
     "readme.txt",
     "src/**/*.php",
     "templates",
+    "assets",
     "blocks",
     "build",
     "languages",

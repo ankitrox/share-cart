@@ -27,6 +27,11 @@ final class Upgrader implements Hookable {
 	const GUEST_ACCOUNT_OPTION = 'wcssc_guest_account_secured';
 
 	/**
+	 * When the plugin was installed, or first upgraded to a version that records it.
+	 */
+	const INSTALLED_AT_OPTION = 'wcssc_installed_at';
+
+	/**
 	 * Cart repository.
 	 *
 	 * @var CartRepository
@@ -70,6 +75,12 @@ final class Upgrader implements Hookable {
 		if ( 'yes' !== get_option( self::GUEST_ACCOUNT_OPTION ) ) {
 			GuestAccount::ensure();
 			update_option( self::GUEST_ACCOUNT_OPTION, 'yes', true );
+		}
+
+		// Existing sites get the time of this upgrade, so prompts that wait some days
+		// after installation do not show at once.
+		if ( false === get_option( self::INSTALLED_AT_OPTION ) ) {
+			add_option( self::INSTALLED_AT_OPTION, time(), '', true );
 		}
 
 		if ( 'yes' === get_option( 'wcssc_flush_rewrite' ) ) {

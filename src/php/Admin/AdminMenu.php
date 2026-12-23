@@ -105,6 +105,9 @@ final class AdminMenu implements Hookable {
 			$tab = $this->tabs->get( $id );
 		}
 
+		// Opening a tab clears its "new" dot before the tab bar is printed.
+		$this->tabs->mark_visited( $id );
+
 		echo '<div class="wrap wcssc-admin">';
 		echo '<h1 class="wp-heading-inline">' . esc_html__( 'Share Cart', 'wcssc' ) . '</h1>';
 		$this->tabs->render_nav( $id );
@@ -125,6 +128,13 @@ final class AdminMenu implements Hookable {
 		if ( $active ) {
 			echo '<div class="wrap wcssc-admin wcssc-admin--linked">';
 			$this->tabs->render_nav( $active );
+
+			$screen = get_current_screen();
+			if ( $screen && 'edit-' . PostType::NAME === $screen->id ) {
+				/** This action is documented in src/php/Admin/Prompts/SlotPlacement.php. */
+				do_action( 'wcssc_admin_slot', 'carts-list' );
+			}
+
 			echo '</div>';
 		}
 	}

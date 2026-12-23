@@ -24,6 +24,8 @@ module.exports = {
 		admin: path.resolve( __dirname, 'src/js/entries/admin.js' ),
 		// Default link preview image picker in Settings > Share Cart > Advanced.
 		settings: path.resolve( __dirname, 'src/js/entries/settings.js' ),
+		// Admin prompts (notices, teasers) and their close, snooze and undo buttons.
+		prompts: path.resolve( __dirname, 'src/js/entries/prompts.js' ),
 	},
 	output: {
 		...config.output,

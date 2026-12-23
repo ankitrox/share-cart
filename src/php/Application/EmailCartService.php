@@ -79,7 +79,7 @@ class EmailCartService {
 		 * Filters the share email before it is sent.
 		 *
 		 * @since 3.0.0
-		 * @since 3.2.0 The $fields argument.
+		 * @since 3.1.2 The $fields argument.
 		 *
 		 * @param array                 $email  { to, subject, body, headers }.
 		 * @param SharedCart            $cart   Cart.

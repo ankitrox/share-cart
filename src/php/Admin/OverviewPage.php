@@ -93,6 +93,9 @@ final class OverviewPage {
 		echo '</div>';
 		echo '<p class="description">' . esc_html__( 'Revenue counts paid orders placed after a shared cart was added to a cart, minus refunds.', 'wcssc' ) . '</p>';
 
+		/** This action is documented in src/php/Admin/Prompts/SlotPlacement.php. */
+		do_action( 'wcssc_admin_slot', 'overview' );
+
 		echo '<div class="wcssc-overview__columns">';
 
 		echo '<section class="wcssc-overview__section"><h2>' . esc_html__( 'Top carts', 'wcssc' ) . '</h2>';

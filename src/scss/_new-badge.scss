@@ -1,0 +1,48 @@
+/**
+ * "New" marker (Admin\Seen\NewBadge): a red dot in WordPress's own alert red
+ * (#d63638, the update-count bubbles of the admin menu), the colour people read
+ * as "something new for you". Contrast: 4.7:1 on white tabs, 4.2:1 on grey
+ * ones.
+ */
+
+.wcssc-new-badge {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 9px;
+	height: 9px;
+	margin-left: 8px;
+	vertical-align: middle;
+	background: #d63638;
+	border-radius: 50%;
+
+	// Room for the dot inside a tab of the tab bar.
+	.nav-tab & {
+		position: relative;
+		top: -1px;
+	}
+}
+
+// A ring that pulses out three times (4.5 s) when the page loads, then stays
+// still: enough to be noticed, short of WCAG 2.2.2's 5 seconds, and nothing for
+// people who ask their system for reduced motion.
+@media (prefers-reduced-motion: no-preference) {
+
+	.wcssc-new-badge {
+		animation: wcssc-new-badge-pulse 1.5s ease-out 0.6s 3;
+	}
+}
+
+@keyframes wcssc-new-badge-pulse {
+
+	0% {
+		box-shadow: 0 0 0 0 rgba(214, 54, 56, 0.55);
+	}
+
+	70% {
+		box-shadow: 0 0 0 7px rgba(214, 54, 56, 0);
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 rgba(214, 54, 56, 0);
+	}
+}

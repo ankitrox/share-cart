@@ -7,6 +7,9 @@
 
 namespace Ankit\WCSSC\Admin;
 
+use Ankit\WCSSC\Admin\Seen\NewBadge;
+use Ankit\WCSSC\Application\Seen\SeenTracker;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -17,6 +20,22 @@ defined( 'ABSPATH' ) || exit;
 final class AdminTabs {
 
 	const PAGE = 'wcssc';
+
+	/**
+	 * What users have seen, for tabs marked new until opened.
+	 *
+	 * @var SeenTracker|null
+	 */
+	private $seen;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param SeenTracker|null $seen What users have seen; without it no tab is marked new.
+	 */
+	public function __construct( ?SeenTracker $seen = null ) {
+		$this->seen = $seen;
+	}
 
 	/**
 	 * Core tabs, filled in by AdminMenu.
@@ -46,7 +65,7 @@ final class AdminTabs {
 	/**
 	 * All tabs the current user can open, in order.
 	 *
-	 * @return array<string, array{label: string, url: string, render: callable|null, capability: string}>
+	 * @return array<string, array{label: string, url: string, render: callable|null, capability: string, new_until_seen: string}>
 	 */
 	public function all(): array {
 		if ( null === $this->tabs ) {
@@ -55,7 +74,8 @@ final class AdminTabs {
 			 *
 			 * Each tab is an array with a label, and either a url (link) or a render
 			 * callback (shown at admin.php?page=wcssc&tab=<id>). capability defaults
-			 * to the wcssc_admin_capability value.
+			 * to the wcssc_admin_capability value. new_until_seen (a seen key, since
+			 * 3.1.2) shows a "new" dot on the tab for each user until they open it.
 			 *
 			 * @since 3.0.0
 			 *
@@ -73,10 +93,11 @@ final class AdminTabs {
 				$render = isset( $tab['render'] ) && is_callable( $tab['render'] ) ? $tab['render'] : null;
 
 				$this->tabs[ $id ] = array(
-					'label'      => (string) $tab['label'],
-					'url'        => ! empty( $tab['url'] ) ? (string) $tab['url'] : self::url( $id ),
-					'render'     => $render,
-					'capability' => ! empty( $tab['capability'] ) ? (string) $tab['capability'] : Capability::manage(),
+					'label'          => (string) $tab['label'],
+					'url'            => ! empty( $tab['url'] ) ? (string) $tab['url'] : self::url( $id ),
+					'render'         => $render,
+					'capability'     => ! empty( $tab['capability'] ) ? (string) $tab['capability'] : Capability::manage(),
+					'new_until_seen' => isset( $tab['new_until_seen'] ) && is_string( $tab['new_until_seen'] ) ? $tab['new_until_seen'] : '',
 				);
 			}
 		}
@@ -93,7 +114,7 @@ final class AdminTabs {
 	 * A tab, if the user can open it.
 	 *
 	 * @param string $id Tab id.
-	 * @return array{label: string, url: string, render: callable|null, capability: string}|null
+	 * @return array{label: string, url: string, render: callable|null, capability: string, new_until_seen: string}|null
 	 */
 	public function get( string $id ): ?array {
 		$tabs = $this->all();
@@ -126,14 +147,40 @@ final class AdminTabs {
 
 		foreach ( $this->all() as $id => $tab ) {
 			printf(
-				'<a href="%1$s" class="nav-tab%2$s"%3$s>%4$s</a>',
+				'<a href="%1$s" class="nav-tab%2$s"%3$s>%4$s%5$s</a>',
 				esc_url( $tab['url'] ),
 				$id === $active ? ' nav-tab-active' : '',
 				$id === $active ? ' aria-current="page"' : '',
-				esc_html( $tab['label'] )
+				esc_html( $tab['label'] ),
+				$this->is_new( $tab ) ? NewBadge::html() : '' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in NewBadge.
 			);
 		}
 
 		echo '</nav>';
+	}
+
+	/**
+	 * Records that the current user opened a tab, so its "new" dot goes away. Call
+	 * it before render_nav() on the tab's own page.
+	 *
+	 * @param string $id Tab id.
+	 */
+	public function mark_visited( string $id ): void {
+		$tab = $this->get( $id );
+
+		if ( null !== $this->seen && null !== $tab && '' !== $tab['new_until_seen'] ) {
+			$this->seen->mark_seen( get_current_user_id(), $tab['new_until_seen'] );
+		}
+	}
+
+	/**
+	 * Whether a tab shows the "new" dot to the current user.
+	 *
+	 * @param array<string, mixed> $tab Normalised tab.
+	 */
+	private function is_new( array $tab ): bool {
+		return null !== $this->seen
+			&& '' !== $tab['new_until_seen']
+			&& ! $this->seen->has_seen( get_current_user_id(), (string) $tab['new_until_seen'] );
 	}
 }

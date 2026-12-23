@@ -236,6 +236,10 @@ Yes. Pro adds features to this plugin, so keep both installed and active. If you
 
 The documentation for every Pro feature is at [sharecart.ankitgade.in](https://sharecart.ankitgade.in/), and plans are on the [pricing page](https://sharecart.ankitgade.in/pricing.html). Pro has a 3-day trial and a 7-day money-back guarantee.
 
+= Can I hide the notes about Pro? =
+
+Yes. Close a note, choose "Remind me in 30 days", or choose "Don't show again". To turn them all off for every user, add `define( 'WCSSC_DISABLE_PROMOTIONS', true );` to wp-config.php, or `add_filter( 'wcssc_show_promotions', '__return_false' );` to your theme or a plugin. They also go away once Pro is installed. Shoppers never see them, and the plugin sends nothing to our website: links to it only carry UTM tags.
+
 = Where do I get support? =
 
 For the free plugin, ask in the [support forum](https://wordpress.org/support/plugin/woo-save-and-share-cart/). Pro customers get email support at contact@ankitgade.in while their license is active.
@@ -266,6 +270,13 @@ The plugin only contacts other services in the cases below.
 8. Saving a cart with a name and a note.
 
 == Changelog ==
+
+= 3.1.2 =
+
+* New: a Pro tab under WooCommerce > Share Cart and short notes next to the features Save and Share Cart Pro extends, shown to store managers only until Pro is installed. Every notice can be closed, snoozed or turned off for good, and none appears on your store's pages.
+* New: results card on the Overview tab once shared carts bring in orders.
+* New: a dot marks the Pro tab as new for each store manager until they open it.
+* Developers: admin prompts: `wcssc_prompts` adds notices and teasers with conditions and dismiss rules, `wcssc_admin_slot` and the `wcssc_slot` settings field add spots for them, and `wcssc/v2/prompts/<id>/dismiss` stores a user's choice. `wcssc_show_promotions` (or the `WCSSC_DISABLE_PROMOTIONS` constant) turns all promotions off; `wcssc_campaign_url` changes their links. "New" markers: `SeenTracker` remembers per user what they have seen, tabs take `new_until_seen`, prompts take the `HasSeen` and `Not` conditions, and `wcssc/v2/seen/<key>` records a key. `Plugin::API_REVISION` is now 6.
 
 = 3.1.1 =
 
