@@ -1,4 +1,5 @@
 # Keep development files out of "git archive" / GitHub zip downloads.
+/.claude export-ignore
 /.github export-ignore
 /.wordpress-org export-ignore
 /src/js export-ignore

@@ -1,5 +1,6 @@
 # Files and folders left out of the WordPress.org release (10up deploy action).
 /.git
+/.claude
 /.github
 /.wordpress-org
 /node_modules

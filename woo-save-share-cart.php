@@ -8,7 +8,7 @@
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
  * WC requires at least: 8.3
- * WC tested up to:      11.3
+ * WC tested up to:      11.4
  * Author:               Ankit Gade
  * Author URI:           https://ankitgade.in/
  * License:              GPL-2.0-or-later
