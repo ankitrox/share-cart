@@ -19,7 +19,7 @@ Shoppers share their WooCommerce cart as a link (WhatsApp, email, social) and sa
 
 **Turn a cart into a link.** Whoever opens a shared cart link sees the same products with today's prices and adds them all to their own cart in one click.
 
-https://www.youtube.com/watch?v=f5MVD0rRuKc
+https://www.youtube.com/watch?v=A17-JRApit8
 
 Logged-in customers can also **save carts** with a name and a note, and come back to them from My Account, like a wish list of whole carts.
 
