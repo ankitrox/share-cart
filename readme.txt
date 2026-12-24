@@ -1,7 +1,7 @@
 === Save and Share Cart for WooCommerce ===
 Contributors: wpgurudev
 Donate link: https://ankitgade.in
-Tags: woocommerce, share cart, save cart, cart link, wishlist
+Tags: share cart, save cart, cart link, save for later, woocommerce
 Requires at least: 6.6
 Tested up to: 7.2
 Requires PHP: 7.4
@@ -11,15 +11,17 @@ WC tested up to: 11.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Shoppers share their cart as a link or save it for later. Works with the Cart, Checkout and Mini-Cart blocks and with classic WooCommerce themes.
+Shoppers share their WooCommerce cart as a link (WhatsApp, email, social) and save carts for later. Works with Cart, Checkout and Mini-Cart blocks.
 
 == Description ==
 
-**Turn a cart into a link.** Shoppers press **Share cart**, pick WhatsApp, email, Facebook or any other option, and send the link. Whoever opens it sees the same products with today's prices and adds them all to their own cart in one click.
+**Save and Share Cart for WooCommerce** adds a **Share cart** button to your store. Shoppers send their whole cart as one link on WhatsApp, by email, on Facebook, X, Telegram or LinkedIn, and logged-in customers **save carts for later** in My Account.
+
+**Turn a cart into a link.** Whoever opens a shared cart link sees the same products with today's prices and adds them all to their own cart in one click.
 
 https://www.youtube.com/watch?v=f5MVD0rRuKc
 
-Logged-in customers can also **save carts** with a name and a note, and come back to them from My Account.
+Logged-in customers can also **save carts** with a name and a note, and come back to them from My Account, like a wish list of whole carts.
 
 It works out of the box with the WooCommerce **Cart and Checkout blocks** (the default since WooCommerce 8.3), the **Mini-Cart block** and the classic cart, checkout and mini cart widget. No page editing needed: activate the plugin and the button is there.
 
@@ -157,6 +159,18 @@ The button appears in the Cart block, the classic cart page and the mini cart st
 See the [Pro documentation](https://sharecart.ankitgade.in/) for each feature.
 
 == Frequently Asked Questions ==
+
+= How do shoppers share their WooCommerce cart? =
+
+They press **Share cart** on the cart page, in the mini cart or at checkout, then copy the link or send it on WhatsApp, by email, on Facebook, X, Telegram or LinkedIn, or through their phone's share sheet. The cart link opens a page with the same products and an **Add these products to my cart** button.
+
+= Can customers save their cart for later? =
+
+Yes. Logged-in customers save a cart with a name and an optional note, and find it again under **My Account > Saved carts**, where they add it back to their cart in one click. It works like a wish list for whole carts.
+
+= Can I make a link that adds several products to the cart at once? =
+
+Yes. Fill a cart with the products and quantities you want, press **Share cart** and copy the link. Anyone who opens it adds all of those products to their cart in one click. Use it in newsletters, social posts, ads or customer support replies. With [Pro's Cart builder](https://sharecart.ankitgade.in/features/cart-builder/) you build these carts in the admin instead.
 
 = Does it work with the Cart and Checkout blocks? =
 

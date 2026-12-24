@@ -8,6 +8,7 @@
 namespace Ankit\WCSSC\Providers;
 
 use Ankit\WCSSC\Admin\Capability;
+use Ankit\WCSSC\Admin\Feedback\ReviewPrompt;
 use Ankit\WCSSC\Admin\Prompts\DismissLink;
 use Ankit\WCSSC\Admin\Prompts\NoticePlacement;
 use Ankit\WCSSC\Admin\Prompts\PromptContextFactory;
@@ -77,6 +78,7 @@ final class PromptsServiceProvider implements ServiceProvider {
 				$c->get( PromptView::class )
 			)
 		);
+		$c->set( ReviewPrompt::class, static fn() => new ReviewPrompt() );
 		$c->set(
 			SlotPlacement::class,
 			static fn( Container $c ) => new SlotPlacement(
@@ -96,5 +98,6 @@ final class PromptsServiceProvider implements ServiceProvider {
 		$c->get( NoticePlacement::class )->register();
 		$c->get( SlotPlacement::class )->register();
 		$c->get( UpsellPrompts::class )->register();
+		$c->get( ReviewPrompt::class )->register();
 	}
 }

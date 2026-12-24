@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "pro-docs",
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "source ~/.nvm/nvm.sh && nvm use 24 >/dev/null && cd ../share-cart-pro/docs && npx vitepress dev . --port 5199 --strictPort"],
+      "port": 5199
+    }
+  ]
+}
