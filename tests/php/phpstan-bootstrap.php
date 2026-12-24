@@ -5,7 +5,7 @@
  * @package Ankit\WCSSC
  */
 
-define( 'WCSSC_VERSION', '3.1.2' );
+define( 'WCSSC_VERSION', '3.1.3' );
 define( 'WCSSC_BASE', __DIR__ );
 define( 'WCSSC_BASE_FILE', __FILE__ );
 define( 'WCSSC_BASE_URL', '' );

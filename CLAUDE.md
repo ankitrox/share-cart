@@ -38,7 +38,7 @@ npm run test:e2e         # Playwright against a real site; settings in tests/e2e
 Existing sites upgrade from 2.x automatically, and links shared years ago must still open. Keep these as they are:
 - **Plugin identity:** the main file `woo-save-share-cart.php`, the constants `WCSSC_BASE*` and the text domain.
 - **Storage:** the post type `wcssc-cart`, its rewrite slug, the statuses `formed` (shared) and `publish` (saved), the meta `wcssc_cart_data` and `wcssc_cart_hash`, and the `wcssc_user` option and user.
-- **Admin:** the cart list lives under WooCommerce > Share Cart > Carts (`edit.php?post_type=wcssc-cart` URLs keep working).
+- **Admin:** the page `admin.php?page=wcssc` (top-level menu Save & Share Cart since 3.1.3, before that WooCommerce > Share Cart) keeps its slug, and its old screen id `woocommerce_page_wcssc` keeps matching through `Domain\AdminScreens` (`OnScreens`, `wcssc_prompt_screens`). The cart list lives under Save & Share Cart > Carts (`edit.php?post_type=wcssc-cart` URLs keep working).
 - **Settings:** every option name (`wc_wcssc_button_pos`, `wcssc_btn_txt`, `wcssc_sm_*`, `wcssc_email_*`, `wcssc_captcha_key`, `wcssc_saved_cart_title`, …).
 - **Front-end hooks:** the account endpoint `saved-carts` and `#saved-carts-table`, and the template override `single-saved-cart.php` with its variables `$cart`, `$load_url` and `$content`.
 - **APIs:** the REST routes `wcssc/v1/*` (in `Compat/LegacyRestRoutes`) and `wp/v2/wcssc-cart`, and the 2.x filters (see README).

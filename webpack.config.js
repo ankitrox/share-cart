@@ -20,8 +20,10 @@ module.exports = {
 		'cart-blocks': path.resolve( __dirname, 'src/js/entries/cart-blocks.js' ),
 		// Editor registration for the inner block and the standalone block.
 		'blocks-editor': path.resolve( __dirname, 'src/js/entries/blocks-editor.js' ),
-		// Styles of WooCommerce > Share Cart.
+		// Styles of Save & Share Cart.
 		admin: path.resolve( __dirname, 'src/js/entries/admin.js' ),
+		// "New" dots in the Save & Share Cart admin menu (styles only).
+		'menu-badge': path.resolve( __dirname, 'src/js/entries/menu-badge.js' ),
 		// Default link preview image picker in Settings > Share Cart > Advanced.
 		settings: path.resolve( __dirname, 'src/js/entries/settings.js' ),
 		// Admin prompts (notices, teasers) and their close, snooze and undo buttons.

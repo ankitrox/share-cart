@@ -16,7 +16,7 @@ add_action(
 			return;
 		}
 
-		// Admin tab rendered inside WooCommerce > Share Cart.
+		// Admin tab rendered inside Save & Share Cart.
 		add_filter(
 			'wcssc_admin_tabs',
 			static function ( array $tabs ) {
@@ -314,7 +314,7 @@ add_action(
 					'dismiss'    => 7,
 					'priority'   => 50,
 					'conditions' => array(
-						new \Ankit\WCSSC\Domain\Prompts\Conditions\OnScreens( array( 'woocommerce_page_wcssc' ) ),
+						new \Ankit\WCSSC\Domain\Prompts\Conditions\OnScreens( array( \Ankit\WCSSC\Domain\AdminScreens::PAGE ) ),
 						$has_saved_carts,
 					),
 					'data'       => array(
@@ -352,6 +352,8 @@ add_action(
 
 		// The example tab (above) prints the example-tab slot; list its screen so the
 		// prompt styles load in the head (the Share Cart page is listed already).
+		// This uses the page's screen id from before 3.1.3 on purpose: add-ons that
+		// still name it keep working (see AdminScreens).
 		add_filter(
 			'wcssc_prompt_screens',
 			static function ( array $screens ) {

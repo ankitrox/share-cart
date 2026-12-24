@@ -9,6 +9,7 @@ namespace Ankit\WCSSC\Admin\Feedback;
 
 use Ankit\WCSSC\Admin\Capability;
 use Ankit\WCSSC\Contracts\Hookable;
+use Ankit\WCSSC\Domain\AdminScreens;
 use Ankit\WCSSC\Domain\EventType;
 use Ankit\WCSSC\Domain\Prompts\Conditions\AnyOf;
 use Ankit\WCSSC\Domain\Prompts\Conditions\MinEventCount;
@@ -40,7 +41,7 @@ final class ReviewPrompt implements Hookable {
 	/**
 	 * Screens of the notice.
 	 */
-	const SCREENS = array( 'plugins', 'woocommerce_page_wcssc', 'edit-wcssc-cart' );
+	const SCREENS = array( 'plugins', AdminScreens::PAGE, 'edit-wcssc-cart' );
 
 	/**
 	 * Shares in the last year after which the plugin has proven useful.

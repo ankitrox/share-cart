@@ -67,7 +67,7 @@ final class AdminServiceProvider implements ServiceProvider {
 				$c->get( SettingsRepository::class )
 			)
 		);
-		$c->set( AdminMenu::class, static fn( Container $c ) => new AdminMenu( $c->get( AdminTabs::class ), $c->get( OverviewPage::class ) ) );
+		$c->set( AdminMenu::class, static fn( Container $c ) => new AdminMenu( $c->get( AdminTabs::class ), $c->get( OverviewPage::class ), $c->get( SeenTracker::class ) ) );
 		$c->set( CartBoxes::class, static fn() => new CartBoxes() );
 		$c->set( CartEditScreen::class, static fn( Container $c ) => new CartEditScreen( $c->get( CartBoxes::class ), $c->get( CartRepository::class ) ) );
 		$c->set(

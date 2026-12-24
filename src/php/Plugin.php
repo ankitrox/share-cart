@@ -52,8 +52,12 @@ final class Plugin {
 	 *    type and the wcssc/v2/prompts/<id>/dismiss route; "new" markers:
 	 *    SeenTracker, NewBadge, the new_until_seen tab option, the HasSeen and Not
 	 *    prompt conditions and the wcssc/v2/seen/<key> route.
+	 * 7: the Share Cart page has its own top-level menu (Save & Share Cart), with
+	 *    the screen id AdminScreens::PAGE (toplevel_page_wcssc). The old id,
+	 *    woocommerce_page_wcssc, still matches in OnScreens and
+	 *    wcssc_prompt_screens. Tabs of wcssc_admin_tabs are also submenu items.
 	 */
-	const API_REVISION = 6;
+	const API_REVISION = 7;
 
 	/**
 	 * Singleton instance.

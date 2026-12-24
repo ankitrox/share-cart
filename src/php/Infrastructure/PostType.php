@@ -92,7 +92,7 @@ final class PostType implements Hookable {
 			'publicly_queryable'    => true,
 			'exclude_from_search'   => true,
 			'show_ui'               => true,
-			// Listed under WooCommerce > Share Cart > Carts (see Admin\AdminMenu).
+			// Listed under Save & Share Cart > Carts (see Admin\AdminMenu).
 			'show_in_menu'          => false,
 			'show_in_nav_menus'     => false,
 			'query_var'             => true,

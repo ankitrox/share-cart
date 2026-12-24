@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Save and Share Cart for WooCommerce 3.1.2\n"
+"Project-Id-Version: Save and Share Cart for WooCommerce 3.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/share-cart\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T14:49:47+00:00\n"
+"POT-Creation-Date: 2026-12-24T11:56:04+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.9.0\n"
 "X-Domain: wcssc\n"
@@ -75,7 +75,7 @@ msgid "%s ago"
 msgstr ""
 
 #: src/php/Admin/AdminHooks.php:116
-#: src/php/Admin/AdminMenu.php:80
+#: src/php/Admin/AdminMenu.php:196
 msgid "Settings"
 msgstr ""
 
@@ -133,20 +133,24 @@ msgstr ""
 msgid "Shared link"
 msgstr ""
 
-#: src/php/Admin/AdminMenu.php:66
+#: src/php/Admin/AdminMenu.php:182
 msgid "Overview"
 msgstr ""
 
-#: src/php/Admin/AdminMenu.php:73
+#: src/php/Admin/AdminMenu.php:189
 msgid "Carts"
 msgstr ""
 
-#: src/php/Admin/AdminMenu.php:88
-#: src/php/Admin/AdminMenu.php:89
-#: src/php/Admin/AdminMenu.php:112
+#: src/php/Admin/AdminMenu.php:203
+#: src/php/Admin/AdminMenu.php:235
+#: src/php/Admin/AdminMenu.php:263
 #: src/php/Admin/AdminTabs.php:146
 #: src/php/Admin/SettingsPage.php:32
 msgid "Share Cart"
+msgstr ""
+
+#: src/php/Admin/AdminMenu.php:204
+msgid "Save & Share Cart"
 msgstr ""
 
 #: src/php/Admin/CartEditScreen.php:89
@@ -199,8 +203,9 @@ msgstr ""
 
 #. translators: Accessibility text.
 #: src/php/Admin/CartMetaBoxes.php:168
-#: src/php/Admin/Promotions/UpsellPrompts.php:144
-#: src/php/Admin/Promotions/UpsellPrompts.php:169
+#: src/php/Admin/Feedback/ReviewPrompt.php:137
+#: src/php/Admin/Promotions/UpsellPrompts.php:145
+#: src/php/Admin/Promotions/UpsellPrompts.php:170
 #: templates/admin/promotions/pro-tab.php:68
 #: templates/admin/promotions/pro-tab.php:88
 #: templates/admin/prompts/line.php:33
@@ -311,6 +316,30 @@ msgstr ""
 msgid "Deleted user #%d"
 msgstr ""
 
+#: src/php/Admin/Feedback/ReviewPrompt.php:85
+msgid "Is Save and Share Cart working well for your store?"
+msgstr ""
+
+#: src/php/Admin/Feedback/ReviewPrompt.php:86
+msgid "A short review on WordPress.org helps other store owners find the plugin, and keeps it free and maintained. It takes a minute."
+msgstr ""
+
+#: src/php/Admin/Feedback/ReviewPrompt.php:91
+msgid "Write a review"
+msgstr ""
+
+#: src/php/Admin/Feedback/ReviewPrompt.php:96
+msgid "Maybe later"
+msgstr ""
+
+#: src/php/Admin/Feedback/ReviewPrompt.php:102
+msgid "I already did"
+msgstr ""
+
+#: src/php/Admin/Feedback/ReviewPrompt.php:136
+msgid "Rate the plugin"
+msgstr ""
+
 #: src/php/Admin/OpenGraphImageField.php:45
 msgid "The default preview image must be an image from the media library."
 msgstr ""
@@ -380,221 +409,221 @@ msgstr ""
 msgid "No activity yet. Shares, visits and orders from shared carts will show up here."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:143
+#: src/php/Admin/Promotions/UpsellPrompts.php:144
 msgid "Get Pro"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:168
+#: src/php/Admin/Promotions/UpsellPrompts.php:169
 msgid "Pro features"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:188
+#: src/php/Admin/Promotions/UpsellPrompts.php:189
 msgid "Pro"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:219
+#: src/php/Admin/Promotions/UpsellPrompts.php:220
 msgid "Save and Share Cart Pro"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:220
+#: src/php/Admin/Promotions/UpsellPrompts.php:221
 msgid "Turn shared carts into orders"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:221
+#: src/php/Admin/Promotions/UpsellPrompts.php:222
 msgid "Build carts for your customers, send them as branded emails, print them as QR codes and keep their coupons. Four modules you switch on one by one."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:222
+#: src/php/Admin/Promotions/UpsellPrompts.php:223
 msgid "7-day money-back guarantee. Your carts and settings stay as they are."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:226
+#: src/php/Admin/Promotions/UpsellPrompts.php:227
 msgid "Start the 3-day trial"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:231
+#: src/php/Admin/Promotions/UpsellPrompts.php:232
 msgid "See plans and prices"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:247
+#: src/php/Admin/Promotions/UpsellPrompts.php:248
 msgid "Cart Builder"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:248
+#: src/php/Admin/Promotions/UpsellPrompts.php:249
 msgid "Build a cart in the admin for a customer: products, quantities, coupons, your own link, who can open it and whether they can change it."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:249
+#: src/php/Admin/Promotions/UpsellPrompts.php:250
 msgid "How Cart Builder works"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:254
+#: src/php/Admin/Promotions/UpsellPrompts.php:255
 msgid "Email Templates"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:255
+#: src/php/Admin/Promotions/UpsellPrompts.php:256
 msgid "Shared carts arrive as designed emails with your logo and colours, product photos and prices, and an Add all to cart button."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:256
+#: src/php/Admin/Promotions/UpsellPrompts.php:257
 msgid "See the four templates"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:261
+#: src/php/Admin/Promotions/UpsellPrompts.php:262
 msgid "Cart QR Code"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:262
+#: src/php/Admin/Promotions/UpsellPrompts.php:263
 msgid "A QR code for any cart link, in the share dialog, My Account and the admin. Download it as PNG or SVG for flyers and counters."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:263
+#: src/php/Admin/Promotions/UpsellPrompts.php:264
 msgid "How QR codes work"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:268
+#: src/php/Admin/Promotions/UpsellPrompts.php:269
 msgid "Coupon Support"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:269
+#: src/php/Admin/Promotions/UpsellPrompts.php:270
 msgid "Coupons on a shared or saved cart come back when it is loaded, so the discount you promised is already applied."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:270
+#: src/php/Admin/Promotions/UpsellPrompts.php:271
 msgid "How coupons carry over"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:276
+#: src/php/Admin/Promotions/UpsellPrompts.php:277
 msgid "One plan, every feature"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:276
+#: src/php/Admin/Promotions/UpsellPrompts.php:277
 msgid "For 1, 5 or unlimited sites. Local development sites don’t count."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:277
+#: src/php/Admin/Promotions/UpsellPrompts.php:278
 msgid "Try it for 3 days"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:277
+#: src/php/Admin/Promotions/UpsellPrompts.php:278
 msgid "Cancel before the trial ends and you pay nothing."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:278
+#: src/php/Admin/Promotions/UpsellPrompts.php:279
 msgid "Installs next to this plugin"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:278
+#: src/php/Admin/Promotions/UpsellPrompts.php:279
 msgid "Upload the Pro zip and this tab becomes its module switches."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:320
-#: src/php/Admin/Promotions/UpsellPrompts.php:414
+#: src/php/Admin/Promotions/UpsellPrompts.php:321
+#: src/php/Admin/Promotions/UpsellPrompts.php:415
 msgid "See what Pro adds"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:325
+#: src/php/Admin/Promotions/UpsellPrompts.php:326
 msgid "Remind me in 30 days"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:331
+#: src/php/Admin/Promotions/UpsellPrompts.php:332
 msgid "Don’t show again"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:338
+#: src/php/Admin/Promotions/UpsellPrompts.php:339
 msgid "Save and Share Cart Pro helps those links sell: designed share emails, QR codes, coupons that carry over and carts you build for customers. Try every feature free for 3 days."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:347
+#: src/php/Admin/Promotions/UpsellPrompts.php:348
 msgid "Shared carts are bringing you orders"
 msgstr ""
 
 #. translators: %s: number of shared carts.
-#: src/php/Admin/Promotions/UpsellPrompts.php:365
+#: src/php/Admin/Promotions/UpsellPrompts.php:366
 msgid "Your shoppers have shared %s carts"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:382
+#: src/php/Admin/Promotions/UpsellPrompts.php:383
 msgid "A month of shared carts"
 msgstr ""
 
 #. translators: %s: number of orders.
-#: src/php/Admin/Promotions/UpsellPrompts.php:403
+#: src/php/Admin/Promotions/UpsellPrompts.php:404
 msgid "Shared carts brought you %s orders in the last 30 days"
 msgstr ""
 
 #. translators: %s: number of shared carts.
-#: src/php/Admin/Promotions/UpsellPrompts.php:407
+#: src/php/Admin/Promotions/UpsellPrompts.php:408
 msgid "Shoppers shared %s carts in the last 30 days"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:409
+#: src/php/Admin/Promotions/UpsellPrompts.php:410
 msgid "Get more of them sent, opened and bought: designed share emails, QR codes for print, and carts you build for a customer yourself."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:411
+#: src/php/Admin/Promotions/UpsellPrompts.php:412
 msgid "Hide for 60 days"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:437
-#: src/php/Admin/Promotions/UpsellPrompts.php:466
-#: src/php/Admin/Promotions/UpsellPrompts.php:487
+#: src/php/Admin/Promotions/UpsellPrompts.php:438
+#: src/php/Admin/Promotions/UpsellPrompts.php:467
+#: src/php/Admin/Promotions/UpsellPrompts.php:488
 msgid "PRO"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:438
+#: src/php/Admin/Promotions/UpsellPrompts.php:439
 msgid "Send this as a designed email"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:439
+#: src/php/Admin/Promotions/UpsellPrompts.php:440
 msgid "Your logo and colours, product photos and prices, an Add all to cart button and the sender’s own message. This text stays as the plain-text version."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:441
+#: src/php/Admin/Promotions/UpsellPrompts.php:442
 msgid "Preview of a designed cart email"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:443
+#: src/php/Admin/Promotions/UpsellPrompts.php:444
 msgid "Hide for 90 days"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:446
+#: src/php/Admin/Promotions/UpsellPrompts.php:447
 msgid "Get Email Templates"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:451
+#: src/php/Admin/Promotions/UpsellPrompts.php:452
 msgid "See the 4 templates"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:467
+#: src/php/Admin/Promotions/UpsellPrompts.php:468
 msgid "QR code"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:468
+#: src/php/Admin/Promotions/UpsellPrompts.php:469
 msgid "Shoppers scan a cart on another device, and you can print it for your counter."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:471
+#: src/php/Admin/Promotions/UpsellPrompts.php:472
 msgid "Learn more"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:486
+#: src/php/Admin/Promotions/UpsellPrompts.php:487
 msgid "Create a cart for a customer"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:490
+#: src/php/Admin/Promotions/UpsellPrompts.php:491
 msgid "Build a cart for a customer, send one link"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:491
+#: src/php/Admin/Promotions/UpsellPrompts.php:492
 msgid "Pick products and quantities, add a coupon, choose the link and who can open it. Your customer gets a cart that’s ready to check out."
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:494
+#: src/php/Admin/Promotions/UpsellPrompts.php:495
 msgid "Get Cart Builder"
 msgstr ""
 
-#: src/php/Admin/Promotions/UpsellPrompts.php:499
+#: src/php/Admin/Promotions/UpsellPrompts.php:500
 msgid "How it works"
 msgstr ""
 
@@ -1252,7 +1281,7 @@ msgstr ""
 msgid "Mini cart (widget and block)"
 msgstr ""
 
-#: src/php/Plugin.php:174
+#: src/php/Plugin.php:178
 msgid "Save and Share Cart for WooCommerce requires WooCommerce to be installed and active."
 msgstr ""
 

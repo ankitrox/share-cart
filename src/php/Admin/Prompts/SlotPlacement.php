@@ -9,6 +9,7 @@ namespace Ankit\WCSSC\Admin\Prompts;
 
 use Ankit\WCSSC\Application\Prompts\PromptSelector;
 use Ankit\WCSSC\Contracts\Hookable;
+use Ankit\WCSSC\Domain\AdminScreens;
 use Ankit\WCSSC\Domain\Prompts\Dismissal;
 use Ankit\WCSSC\Frontend\Assets;
 
@@ -114,7 +115,7 @@ final class SlotPlacement implements Hookable {
 	public function enqueue(): void {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
 
-		if ( $screen && in_array( (string) $screen->id, self::screens(), true ) ) {
+		if ( $screen && in_array( AdminScreens::normalize( (string) $screen->id ), self::screens(), true ) ) {
 			wp_enqueue_style( Assets::PROMPTS );
 		}
 	}
@@ -127,15 +128,18 @@ final class SlotPlacement implements Hookable {
 	public static function screens(): array {
 		/**
 		 * Filters the admin screens that have prompt slots, so their styles load
-		 * in the head.
+		 * in the head. The Share Cart page's id from before 3.1.3
+		 * (woocommerce_page_wcssc) is still accepted.
 		 *
 		 * @since 3.1.2
 		 *
 		 * @param string[] $screens Screen ids.
 		 */
-		return (array) apply_filters(
+		$screens = apply_filters(
 			'wcssc_prompt_screens',
-			array( 'woocommerce_page_wcssc', 'edit-wcssc-cart', 'woocommerce_page_wc-settings' )
+			array( AdminScreens::PAGE, 'edit-wcssc-cart', 'woocommerce_page_wc-settings' )
 		);
+
+		return AdminScreens::normalize_all( (array) $screens );
 	}
 }

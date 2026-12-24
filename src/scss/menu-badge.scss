@@ -1,0 +1,39 @@
+/**
+ * "New" dots in the admin menu: next to Save & Share Cart until the user first
+ * opens one of its screens, and next to submenu items of tabs marked new (such
+ * as Pro) until that tab is opened (see Admin\AdminMenu). The same dot and
+ * 4.5-second pulse as the tab bar; loaded only while a dot is shown.
+ */
+@use "new-badge";
+
+#adminmenu .wcssc-new-badge {
+	position: relative;
+	top: -1px;
+	margin-left: 6px;
+}
+
+// Submenu items of a menu that is not open sit in a flyout that WordPress
+// keeps off-screen until hovered, so their pulse would end unseen. A second,
+// identical animation runs it again (4.5 s) each time the flyout opens.
+@media (prefers-reduced-motion: no-preference) {
+
+	#adminmenu li.wp-not-current-submenu:hover .wp-submenu .wcssc-new-badge,
+	#adminmenu li.wp-not-current-submenu.opensub .wp-submenu .wcssc-new-badge {
+		animation: wcssc-new-badge-pulse-flyout 1.5s ease-out 0.2s 3;
+	}
+}
+
+@keyframes wcssc-new-badge-pulse-flyout {
+
+	0% {
+		box-shadow: 0 0 0 0 rgba(214, 54, 56, 0.55);
+	}
+
+	70% {
+		box-shadow: 0 0 0 7px rgba(214, 54, 56, 0);
+	}
+
+	100% {
+		box-shadow: 0 0 0 0 rgba(214, 54, 56, 0);
+	}
+}

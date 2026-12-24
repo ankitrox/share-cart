@@ -13,7 +13,7 @@ use Ankit\WCSSC\Application\Seen\SeenTracker;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Tab registry for WooCommerce > Share Cart. A tab either links somewhere (the
+ * Tab registry for Save & Share Cart. A tab either links somewhere (the
  * carts list, the settings tab) or renders inside the page with a callback.
  * Extensions add tabs with the wcssc_admin_tabs filter.
  */
@@ -70,7 +70,7 @@ final class AdminTabs {
 	public function all(): array {
 		if ( null === $this->tabs ) {
 			/**
-			 * Filters the tabs of WooCommerce > Share Cart.
+			 * Filters the tabs of Save & Share Cart.
 			 *
 			 * Each tab is an array with a label, and either a url (link) or a render
 			 * callback (shown at admin.php?page=wcssc&tab=<id>). capability defaults
@@ -171,6 +171,18 @@ final class AdminTabs {
 		if ( null !== $this->seen && null !== $tab && '' !== $tab['new_until_seen'] ) {
 			$this->seen->mark_seen( get_current_user_id(), $tab['new_until_seen'] );
 		}
+	}
+
+	/**
+	 * Whether a tab the user can open is marked new for them (new_until_seen,
+	 * not seen yet).
+	 *
+	 * @param string $id Tab id.
+	 */
+	public function is_new_tab( string $id ): bool {
+		$tab = $this->get( $id );
+
+		return null !== $tab && $this->is_new( $tab );
 	}
 
 	/**

@@ -1,6 +1,7 @@
 <?php
 namespace Ankit\WCSSC\Tests\Unit;
 
+use Ankit\WCSSC\Domain\AdminScreens;
 use Ankit\WCSSC\Domain\Prompts\Conditions\AllOf;
 use Ankit\WCSSC\Domain\Prompts\Conditions\AnyOf;
 use Ankit\WCSSC\Domain\Prompts\Conditions\InstalledForDays;
@@ -139,6 +140,23 @@ class PromptTest extends TestCase {
 		$this->assertTrue( ( new UserCan( 'manage_woocommerce' ) )->passes( $this->context( array(), array( 'manage_woocommerce' ) ) ) );
 		$this->assertFalse( ( new UserCan( 'manage_woocommerce' ) )->passes( $this->context() ) );
 		$this->assertTrue( ( new OnScreens( array( 'plugins', 'dashboard' ) ) )->passes( $this->context() ) );
+	}
+
+	public function test_share_cart_page_matches_its_legacy_screen_id(): void {
+		$page = $this->context( array(), array(), AdminScreens::PAGE );
+
+		$this->assertTrue( ( new OnScreens( array( AdminScreens::PAGE ) ) )->passes( $page ) );
+		$this->assertTrue( ( new OnScreens( array( AdminScreens::LEGACY_PAGE ) ) )->passes( $page ) );
+		$this->assertFalse( ( new OnScreens( array( AdminScreens::LEGACY_PAGE ) ) )->passes( $this->context() ) );
+	}
+
+	public function test_admin_screens_normalize(): void {
+		$this->assertSame( AdminScreens::PAGE, AdminScreens::normalize( 'woocommerce_page_wcssc' ) );
+		$this->assertSame( 'plugins', AdminScreens::normalize( 'plugins' ) );
+		$this->assertSame(
+			array( 'toplevel_page_wcssc', 'edit-wcssc-cart' ),
+			AdminScreens::normalize_all( array( 'woocommerce_page_wcssc', 'edit-wcssc-cart', 'toplevel_page_wcssc', array() ) )
+		);
 	}
 
 	public function test_all_of_and_any_of(): void {

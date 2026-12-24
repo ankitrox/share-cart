@@ -13,6 +13,7 @@ use Ankit\WCSSC\Admin\Prompts\PromptView;
 use Ankit\WCSSC\Application\Prompts\CampaignUrl;
 use Ankit\WCSSC\Application\Prompts\PromotionsGate;
 use Ankit\WCSSC\Contracts\Hookable;
+use Ankit\WCSSC\Domain\AdminScreens;
 use Ankit\WCSSC\Domain\EventType;
 use Ankit\WCSSC\Domain\Prompts\Conditions\AnyOf;
 use Ankit\WCSSC\Domain\Prompts\Conditions\InstalledForDays;
@@ -35,7 +36,7 @@ final class UpsellPrompts implements Hookable {
 	/**
 	 * Screens of the milestone notice.
 	 */
-	const NOTICE_SCREENS = array( 'plugins', 'woocommerce_page_wcssc', 'edit-wcssc-cart' );
+	const NOTICE_SCREENS = array( 'plugins', AdminScreens::PAGE, 'edit-wcssc-cart' );
 
 	/**
 	 * Links.

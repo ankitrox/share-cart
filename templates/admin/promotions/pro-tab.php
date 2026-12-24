@@ -1,6 +1,6 @@
 <?php
 /**
- * WooCommerce > Share Cart > Pro, shown until Pro is installed.
+ * Save & Share Cart > Pro, shown until Pro is installed.
  *
  * @package Ankit\WCSSC
  *
