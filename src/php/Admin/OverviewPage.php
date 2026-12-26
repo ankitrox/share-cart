@@ -71,8 +71,27 @@ final class OverviewPage {
 			);
 		}
 
-		/* translators: %d: number of days. */
-		echo '<p class="wcssc-overview__period">' . esc_html( sprintf( _n( 'Last %d day', 'Last %d days', self::DAYS, 'wcssc' ), self::DAYS ) ) . '</p>';
+		$zone   = $this->stats->timezone();
+		$format = (string) get_option( 'date_format' );
+		$noon   = static function ( string $day ) use ( $zone ): int {
+			// Noon of the store day, so the date never shifts across a DST change.
+			return ( new \DateTimeImmutable( $day . ' 12:00:00', $zone ) )->getTimestamp();
+		};
+
+		printf(
+			'<p class="wcssc-overview__period">%s</p>',
+			esc_html(
+				sprintf(
+					/* translators: 1: "Last 30 days", 2: first date, 3: last date, 4: time zone name such as Asia/Kolkata. */
+					__( '%1$s · %2$s – %3$s · store time (%4$s)', 'wcssc' ),
+					/* translators: %d: number of days. */
+					sprintf( _n( 'Last %d day', 'Last %d days', self::DAYS, 'wcssc' ), self::DAYS ),
+					wp_date( $format, $noon( $data['from'] ), $zone ),
+					wp_date( $format, $noon( $data['to'] ), $zone ),
+					wp_timezone_string()
+				)
+			)
+		);
 
 		$cards = array(
 			array( __( 'Links shared', 'wcssc' ), number_format_i18n( $data['counts'][ EventType::SHARE ] ) ),

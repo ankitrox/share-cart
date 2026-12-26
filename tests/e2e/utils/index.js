@@ -1,6 +1,7 @@
 /**
  * Shared helpers for the end-to-end tests.
  */
+const { execSync } = require( 'child_process' );
 const { expect } = require( '@playwright/test' );
 
 const env = {
@@ -10,6 +11,10 @@ const env = {
 	legacySlug: process.env.WCSSC_E2E_LEGACY_SLUG || '',
 	classicCartPath: process.env.WCSSC_E2E_CLASSIC_CART_PATH || '',
 	cartPath: process.env.WCSSC_E2E_CART_PATH || '/cart/',
+	adminUser: process.env.WCSSC_E2E_ADMIN_USER || '',
+	adminPass: process.env.WCSSC_E2E_ADMIN_PASS || '',
+	// Command that runs WP-CLI against the test site, e.g. `wp --path=/site/app/public`.
+	wpCli: process.env.WCSSC_E2E_WP_CLI || '',
 };
 
 /**
@@ -92,4 +97,69 @@ async function openShareDialog( page ) {
 	return field.inputValue();
 }
 
-module.exports = { env, emptyCart, addToCart, getCart, login, openShareDialog };
+/**
+ * Logs in as the store manager from the environment.
+ *
+ * @param {import('@playwright/test').Page} page
+ */
+async function loginAdmin( page ) {
+	await page.goto( '/wp-login.php' );
+	await page.fill( '#user_login', env.adminUser );
+	await page.fill( '#user_pass', env.adminPass );
+	await page.click( '#wp-submit' );
+	await expect( page ).not.toHaveURL( /wp-login\.php/ );
+}
+
+/**
+ * Quotes a value for the shell.
+ *
+ * @param {string} value Value.
+ * @return {string} Single-quoted value.
+ */
+function shellQuote( value ) {
+	return `'${ String( value ).replace( /'/g, `'\\''` ) }'`;
+}
+
+/**
+ * Runs a WP-CLI command against the test site and returns its output, without
+ * PHP warnings (WP-CLI prints them to stdout, e.g. from --exec on LocalWP).
+ *
+ * @param {string} args Arguments after `wp`, already shell-quoted.
+ * @return {string} Output.
+ */
+function wp( args ) {
+	return execSync( `${ env.wpCli } ${ args }`, {
+		encoding: 'utf8',
+		stdio: [ 'ignore', 'pipe', 'ignore' ],
+	} )
+		.split( '\n' )
+		.filter(
+			( line ) => ! /^(PHP )?(Warning|Notice|Deprecated):/.test( line )
+		)
+		.join( '\n' )
+		.trim();
+}
+
+/**
+ * Runs PHP through `wp eval` and returns the value it echoes as JSON.
+ *
+ * @param {string} php PHP code that ends with `echo wp_json_encode( … );`.
+ * @return {Object|Array|string|number|boolean|null} Decoded value.
+ */
+function wpEval( php ) {
+	const out = wp( `eval ${ shellQuote( php ) }` );
+	return JSON.parse( out.split( '\n' ).pop() );
+}
+
+module.exports = {
+	env,
+	emptyCart,
+	addToCart,
+	getCart,
+	login,
+	loginAdmin,
+	openShareDialog,
+	shellQuote,
+	wp,
+	wpEval,
+};
