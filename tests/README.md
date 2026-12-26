@@ -41,3 +41,15 @@ The specs run against an existing WordPress + WooCommerce site (for example a Lo
    ```
 
    Specs whose variables are missing are skipped. `WCSSC_E2E_CLASSIC_CART_PATH` should point at a page containing the `[woocommerce_cart]` shortcode.
+
+   `overview-store-days.spec.js` checks that activity totals follow the store's time zone. It needs `WCSSC_E2E_WP_CLI`, the WP-CLI command for the site (on LocalWP, with the site's MySQL socket: `wp --path="/path/to/site/app/public" --exec="define('DB_HOST','localhost:/path/to/mysqld.sock');"`), and, for the Overview check, a store manager in `WCSSC_E2E_ADMIN_USER` / `WCSSC_E2E_ADMIN_PASS`. It changes the time zone and adds one event, and restores both afterwards.
+
+## Store-day SQL check
+
+`TableEventStore`'s SQL needs a database, so it is checked with a script instead of a unit test. It runs inside a transaction that is rolled back, so the site's data is left as it was:
+
+```bash
+wp eval-file tests/fixtures/stats-store-days-check.php
+```
+
+It prints PASS or FAIL for each check (+5:30 and DST day boundaries, rollup against a raw recount, UTM grouping, pruning) and exits with status 1 on a failure.

@@ -56,8 +56,12 @@ final class Plugin {
 	 *    the screen id AdminScreens::PAGE (toplevel_page_wcssc). The old id,
 	 *    woocommerce_page_wcssc, still matches in OnScreens and
 	 *    wcssc_prompt_screens. Tabs of wcssc_admin_tabs are also submenu items.
+	 * 8: activity totals in store days (Settings > General time zone), UTM fields
+	 *    in EventStore::GROUP_FIELDS (RAW_ONLY_FIELDS), StatsService::today(),
+	 *    timezone(), store_days() and oldest_day(), the StoreDays service and the
+	 *    wcssc_stats_timezone_changed action.
 	 */
-	const API_REVISION = 7;
+	const API_REVISION = 8;
 
 	/**
 	 * Singleton instance.

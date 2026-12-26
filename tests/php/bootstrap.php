@@ -15,6 +15,12 @@ require dirname( __DIR__, 2 ) . '/vendor/autoload.php';
 
 $GLOBALS['wcssc_test_filters'] = array();
 
+foreach ( array( 'MINUTE_IN_SECONDS' => 60, 'HOUR_IN_SECONDS' => 3600, 'DAY_IN_SECONDS' => 86400 ) as $wcssc_name => $wcssc_value ) {
+	if ( ! defined( $wcssc_name ) ) {
+		define( $wcssc_name, $wcssc_value );
+	}
+}
+
 if ( ! function_exists( 'add_filter' ) ) {
 	function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
 		$GLOBALS['wcssc_test_filters'][ $hook ][] = $callback;
@@ -309,5 +315,132 @@ if ( ! function_exists( 'esc_attr' ) ) {
 if ( ! function_exists( 'esc_attr__' ) ) {
 	function esc_attr__( $text, $domain = 'default' ) {
 		return esc_attr( $text );
+	}
+}
+
+/*
+ * Options writes, transients and Action Scheduler, recorded in globals.
+ */
+if ( ! function_exists( 'update_option' ) ) {
+	function update_option( $name, $value, $autoload = null ) {
+		$GLOBALS['wcssc_test_options'][ $name ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'add_option' ) ) {
+	function add_option( $name, $value = '', $deprecated = '', $autoload = null ) {
+		if ( array_key_exists( $name, $GLOBALS['wcssc_test_options'] ) ) {
+			return false;
+		}
+		$GLOBALS['wcssc_test_options'][ $name ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'delete_option' ) ) {
+	function delete_option( $name ) {
+		unset( $GLOBALS['wcssc_test_options'][ $name ] );
+		return true;
+	}
+}
+
+$GLOBALS['wcssc_test_transients'] = array();
+
+if ( ! function_exists( 'get_transient' ) ) {
+	function get_transient( $name ) {
+		return $GLOBALS['wcssc_test_transients'][ $name ] ?? false;
+	}
+}
+
+if ( ! function_exists( 'set_transient' ) ) {
+	function set_transient( $name, $value, $expiration = 0 ) {
+		$GLOBALS['wcssc_test_transients'][ $name ] = $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'delete_transient' ) ) {
+	function delete_transient( $name ) {
+		unset( $GLOBALS['wcssc_test_transients'][ $name ] );
+		return true;
+	}
+}
+
+$GLOBALS['wcssc_test_actions'] = array();
+
+if ( ! function_exists( 'as_enqueue_async_action' ) ) {
+	function as_enqueue_async_action( $hook, $args = array(), $group = '' ) {
+		$GLOBALS['wcssc_test_actions'][] = array( $hook, $args, $group );
+		return count( $GLOBALS['wcssc_test_actions'] );
+	}
+}
+
+/*
+ * WordPress date functions. The bodies follow core's, so tests run the same
+ * conversions; set the zone with the timezone_string or gmt_offset option.
+ */
+if ( ! function_exists( 'wp_timezone_string' ) ) {
+	function wp_timezone_string() {
+		$timezone_string = get_option( 'timezone_string' );
+
+		if ( $timezone_string ) {
+			return $timezone_string;
+		}
+
+		$offset  = (float) get_option( 'gmt_offset' );
+		$hours   = (int) $offset;
+		$minutes = ( $offset - $hours );
+
+		$sign     = ( $offset < 0 ) ? '-' : '+';
+		$abs_hour = abs( $hours );
+		$abs_mins = abs( $minutes * 60 );
+
+		return sprintf( '%s%02d:%02d', $sign, $abs_hour, $abs_mins );
+	}
+}
+
+if ( ! function_exists( 'wp_timezone' ) ) {
+	function wp_timezone() {
+		return new DateTimeZone( wp_timezone_string() );
+	}
+}
+
+if ( ! function_exists( 'wp_date' ) ) {
+	function wp_date( $format, $timestamp = null, $timezone = null ) {
+		$timestamp = null === $timestamp ? time() : (int) $timestamp;
+		$timezone  = $timezone ? $timezone : wp_timezone();
+
+		return date_create( '@' . $timestamp )->setTimezone( $timezone )->format( $format );
+	}
+}
+
+if ( ! function_exists( 'get_gmt_from_date' ) ) {
+	function get_gmt_from_date( $date_string, $format = 'Y-m-d H:i:s' ) {
+		$datetime = date_create( $date_string, wp_timezone() );
+
+		if ( false === $datetime ) {
+			return gmdate( $format, 0 );
+		}
+
+		return $datetime->setTimezone( new DateTimeZone( 'UTC' ) )->format( $format );
+	}
+}
+
+if ( ! function_exists( 'get_date_from_gmt' ) ) {
+	function get_date_from_gmt( $date_string, $format = 'Y-m-d H:i:s' ) {
+		$datetime = date_create( $date_string, new DateTimeZone( 'UTC' ) );
+
+		if ( false === $datetime ) {
+			return gmdate( $format, 0 );
+		}
+
+		return $datetime->setTimezone( wp_timezone() )->format( $format );
+	}
+}
+
+if ( ! function_exists( 'wp_checkdate' ) ) {
+	function wp_checkdate( $month, $day, $year, $source_date ) {
+		return apply_filters( 'wp_checkdate', checkdate( $month, $day, $year ), $source_date );
 	}
 }

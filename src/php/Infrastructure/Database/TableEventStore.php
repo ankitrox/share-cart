@@ -7,6 +7,7 @@
 
 namespace Ankit\WCSSC\Infrastructure\Database;
 
+use Ankit\WCSSC\Application\Analytics\StoreDays;
 use Ankit\WCSSC\Contracts\EventStore;
 use Ankit\WCSSC\Domain\Event;
 
@@ -15,14 +16,35 @@ defined( 'ABSPATH' ) || exit;
 /**
  * The only class that runs SQL on the events and daily totals tables.
  *
+ * Days are store days (Settings > General time zone). created_at is UTC, so every
+ * query compares it with UTC instants from StoreDays, and groups raw events by store
+ * day with a constant offset per DST segment (no MySQL time zone tables needed).
+ *
  * Column lists in the aggregate queries come from the GROUP_FIELDS whitelist, never
- * from input, so they are interpolated; every value goes through prepare().
+ * from input, so they are interpolated, as are the integer offsets; every other
+ * value goes through prepare().
  *
  * phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- argument arrays are built next to the clauses.
  */
 final class TableEventStore implements EventStore {
 
 	const ROLLED_OPTION = 'wcssc_stats_rolled_until';
+
+	/**
+	 * Store calendar.
+	 *
+	 * @var StoreDays
+	 */
+	private $days;
+
+	/**
+	 * Constructor.
+	 *
+	 * @param StoreDays|null $days Store calendar; null for the site's.
+	 */
+	public function __construct( ?StoreDays $days = null ) {
+		$this->days = $days ? $days : new StoreDays();
+	}
 
 	/**
 	 * {@inheritDoc}
@@ -73,24 +95,30 @@ final class TableEventStore implements EventStore {
 	 */
 	public function totals( \DateTimeImmutable $from, \DateTimeImmutable $to, array $group_by = array( 'event_type' ), array $where = array() ): array {
 		$group_by = array_values( array_unique( array_intersect( $group_by, self::GROUP_FIELDS ) ) );
-		$start    = $this->day( $from );
-		$end      = $this->day( $to )->modify( '+1 day' );
+		$first    = $this->store_day( $from );
+		$last     = $this->store_day( $to );
 
-		if ( $end <= $start ) {
+		if ( $last < $first ) {
 			return array();
 		}
 
-		$rolled = $this->rolled_until();
-		$split  = $start;
-		$rows   = array();
+		$after = $this->days->add_days( $last, 1 );
+		$split = $first;
+		$rows  = array();
 
-		if ( $rolled && $rolled > $start ) {
-			$split = $rolled < $end ? $rolled : $end;
-			$rows  = array_merge( $rows, $this->daily_totals( $start, $split, $group_by, $where ) );
+		// UTM fields are not in the daily table: read raw events for the whole range.
+		if ( ! array_intersect( $group_by, self::RAW_ONLY_FIELDS ) ) {
+			$rolled = $this->rolled_day();
+
+			if ( null !== $rolled && $rolled > $first ) {
+				$split = $rolled < $after ? $rolled : $after;
+				$rows  = array_merge( $rows, $this->daily_totals( $first, $split, $group_by, $where ) );
+			}
 		}
 
-		if ( $split < $end ) {
-			$rows = array_merge( $rows, $this->raw_totals( $split, $end, $group_by, $where ) );
+		if ( $split < $after ) {
+			list( $start, $end ) = $this->days->range_bounds( $split, $last );
+			$rows                = array_merge( $rows, $this->raw_totals( $start, $end, $group_by, $where ) );
 		}
 
 		return $this->merge( $rows, $group_by );
@@ -102,11 +130,11 @@ final class TableEventStore implements EventStore {
 	public function rollup( \DateTimeImmutable $day ): int {
 		global $wpdb;
 
-		$start = $this->day( $day );
-		$end   = $start->modify( '+1 day' );
-		$daily = Schema::daily_table();
+		$date                = $this->store_day( $day );
+		list( $start, $end ) = $this->days->bounds( $date );
+		$daily               = Schema::daily_table();
 
-		$wpdb->query( $wpdb->prepare( "DELETE FROM {$daily} WHERE day = %s", $start->format( 'Y-m-d' ) ) );
+		$wpdb->query( $wpdb->prepare( "DELETE FROM {$daily} WHERE day = %s", $date ) );
 		$wpdb->query(
 			$wpdb->prepare(
 				"INSERT INTO {$daily} (day, cart_id, event_type, channel, currency, events, uniques, amount)
@@ -114,7 +142,7 @@ final class TableEventStore implements EventStore {
 				FROM " . Schema::events_table() . '
 				WHERE created_at >= %s AND created_at < %s
 				GROUP BY cart_id, event_type, channel, currency',
-				$start->format( 'Y-m-d' ),
+				$date,
 				$start->format( 'Y-m-d H:i:s' ),
 				$end->format( 'Y-m-d H:i:s' )
 			)
@@ -127,20 +155,16 @@ final class TableEventStore implements EventStore {
 	 * {@inheritDoc}
 	 */
 	public function rolled_until(): ?\DateTimeImmutable {
-		$value = (string) get_option( self::ROLLED_OPTION, '' );
+		$day = $this->rolled_day();
 
-		if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ) {
-			return null;
-		}
-
-		return new \DateTimeImmutable( $value . ' 00:00:00', new \DateTimeZone( 'UTC' ) );
+		return null === $day ? null : new \DateTimeImmutable( $day . ' 00:00:00', $this->days->zone() );
 	}
 
 	/**
 	 * {@inheritDoc}
 	 */
 	public function mark_rolled_until( \DateTimeImmutable $day ): void {
-		update_option( self::ROLLED_OPTION, $this->day( $day )->format( 'Y-m-d' ), false );
+		update_option( self::ROLLED_OPTION, $this->store_day( $day ), false );
 	}
 
 	/**
@@ -160,13 +184,15 @@ final class TableEventStore implements EventStore {
 	public function prune( \DateTimeImmutable $before, int $limit ): int {
 		global $wpdb;
 
-		$rolled = $this->rolled_until();
+		$rolled = $this->rolled_day();
 
-		if ( ! $rolled ) {
+		if ( null === $rolled ) {
 			return 0;
 		}
 
-		$cutoff = $before < $rolled ? $before : $rolled;
+		// Never delete events of a store day that is not in the daily table yet.
+		list( $rolled_start ) = $this->days->bounds( $rolled );
+		$cutoff               = $before < $rolled_start ? $before : $rolled_start;
 
 		return (int) $wpdb->query(
 			$wpdb->prepare(
@@ -191,23 +217,23 @@ final class TableEventStore implements EventStore {
 	}
 
 	/**
-	 * Totals from the daily table for [start, end).
+	 * Totals from the daily table for the store days [start, end).
 	 *
-	 * @param \DateTimeImmutable   $start    Start.
-	 * @param \DateTimeImmutable   $end      End (exclusive).
+	 * @param string               $start    First store day.
+	 * @param string               $end      Store day after the last one.
 	 * @param string[]             $group_by Fields.
 	 * @param array<string, mixed> $where    Filters.
 	 * @return array<int, array<string, mixed>>
 	 */
-	private function daily_totals( \DateTimeImmutable $start, \DateTimeImmutable $end, array $group_by, array $where ): array {
+	private function daily_totals( string $start, string $end, array $group_by, array $where ): array {
 		global $wpdb;
 
 		list( $sql, $args ) = $this->where( $where );
 
 		$columns = $group_by ? implode( ', ', $group_by ) . ', ' : '';
 		$group   = $group_by ? ' GROUP BY ' . implode( ', ', $group_by ) : '';
-		$args[]  = $start->format( 'Y-m-d' );
-		$args[]  = $end->format( 'Y-m-d' );
+		$args[]  = $start;
+		$args[]  = $end;
 
 		return (array) $wpdb->get_results(
 			$wpdb->prepare(
@@ -219,9 +245,12 @@ final class TableEventStore implements EventStore {
 	}
 
 	/**
-	 * Totals from the raw events for [start, end).
+	 * Totals from the raw events for the instants [start, end), with days as store
+	 * days. One query per segment of constant UTC offset (usually one, at most a few
+	 * over a year with DST). Uniques of a store day split by a DST change are counted
+	 * per segment, which is within what uniques already estimate.
 	 *
-	 * @param \DateTimeImmutable   $start    Start.
+	 * @param \DateTimeImmutable   $start    Start (UTC instant).
 	 * @param \DateTimeImmutable   $end      End (exclusive).
 	 * @param string[]             $group_by Fields.
 	 * @param array<string, mixed> $where    Filters.
@@ -230,33 +259,38 @@ final class TableEventStore implements EventStore {
 	private function raw_totals( \DateTimeImmutable $start, \DateTimeImmutable $end, array $group_by, array $where ): array {
 		global $wpdb;
 
-		list( $sql, $args ) = $this->where( $where );
+		$rows = array();
 
-		$select = array_map(
-			static function ( string $field ): string {
-				return 'day' === $field ? 'DATE(created_at) AS day' : $field;
-			},
-			$group_by
-		);
-		$group  = array_map(
-			static function ( string $field ): string {
-				return 'day' === $field ? 'DATE(created_at)' : $field;
-			},
-			$group_by
-		);
+		foreach ( $this->days->segments( $start, $end ) as $segment ) {
+			list( $sql, $args ) = $this->where( $where );
 
-		$columns = $select ? implode( ', ', $select ) . ', ' : '';
-		$group   = $group ? ' GROUP BY ' . implode( ', ', $group ) : '';
-		$args[]  = $start->format( 'Y-m-d H:i:s' );
-		$args[]  = $end->format( 'Y-m-d H:i:s' );
+			$day    = 'DATE(DATE_ADD(created_at, INTERVAL ' . (int) $segment['offset'] . ' SECOND))';
+			$select = array();
+			$group  = array();
 
-		return (array) $wpdb->get_results(
-			$wpdb->prepare(
-				"SELECT {$columns}COUNT(*) AS events, COUNT(DISTINCT cart_id, DATE(created_at), NULLIF(visitor_hash, '')) AS uniques, COALESCE(SUM(amount), 0) AS amount FROM " . Schema::events_table() . " WHERE {$sql} AND created_at >= %s AND created_at < %s{$group}",
-				$args
-			),
-			ARRAY_A
-		);
+			foreach ( $group_by as $field ) {
+				$select[] = 'day' === $field ? $day . ' AS day' : $field;
+				$group[]  = 'day' === $field ? $day : $field;
+			}
+
+			$columns = $select ? implode( ', ', $select ) . ', ' : '';
+			$group   = $group ? ' GROUP BY ' . implode( ', ', $group ) : '';
+			$args[]  = $segment['start']->format( 'Y-m-d H:i:s' );
+			$args[]  = $segment['end']->format( 'Y-m-d H:i:s' );
+
+			$rows = array_merge(
+				$rows,
+				(array) $wpdb->get_results(
+					$wpdb->prepare(
+						"SELECT {$columns}COUNT(*) AS events, COUNT(DISTINCT cart_id, {$day}, NULLIF(visitor_hash, '')) AS uniques, COALESCE(SUM(amount), 0) AS amount FROM " . Schema::events_table() . " WHERE {$sql} AND created_at >= %s AND created_at < %s{$group}",
+						$args
+					),
+					ARRAY_A
+				)
+			);
+		}
+
+		return $rows;
 	}
 
 	/**
@@ -331,11 +365,22 @@ final class TableEventStore implements EventStore {
 	}
 
 	/**
-	 * Midnight UTC of a date.
+	 * Store day of a date argument: its calendar date. StatsService passes dates at
+	 * store midnight; older callers that pass UTC midnight get the same date.
 	 *
 	 * @param \DateTimeImmutable $date Date.
+	 * @return string Y-m-d.
 	 */
-	private function day( \DateTimeImmutable $date ): \DateTimeImmutable {
-		return $date->setTimezone( new \DateTimeZone( 'UTC' ) )->setTime( 0, 0 );
+	private function store_day( \DateTimeImmutable $date ): string {
+		return $date->format( 'Y-m-d' );
+	}
+
+	/**
+	 * The rolled-until store day from the option, or null.
+	 */
+	private function rolled_day(): ?string {
+		$value = (string) get_option( self::ROLLED_OPTION, '' );
+
+		return $this->days->is_valid_day( $value ) ? $value : null;
 	}
 }

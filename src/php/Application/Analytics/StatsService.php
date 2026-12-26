@@ -7,6 +7,7 @@
 
 namespace Ankit\WCSSC\Application\Analytics;
 
+use Ankit\WCSSC\Contracts\Clock;
 use Ankit\WCSSC\Contracts\EventStore;
 use Ankit\WCSSC\Domain\Event;
 use Ankit\WCSSC\Domain\EventType;
@@ -15,7 +16,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Read side of the activity data, used by the admin overview, the cart activity
- * box and the wcssc/v2/stats route. Days are UTC days.
+ * box and the wcssc/v2/stats route. Days are store days: midnight to midnight in
+ * the time zone of Settings > General.
  */
 class StatsService {
 
@@ -27,12 +29,30 @@ class StatsService {
 	private $events;
 
 	/**
+	 * Store calendar.
+	 *
+	 * @var StoreDays
+	 */
+	private $days;
+
+	/**
+	 * Clock.
+	 *
+	 * @var Clock|null
+	 */
+	private $clock;
+
+	/**
 	 * Constructor.
 	 *
-	 * @param EventStore $events Store.
+	 * @param EventStore     $events Store.
+	 * @param StoreDays|null $days   Store calendar; null for the site's.
+	 * @param Clock|null     $clock  Clock; null for the server's time.
 	 */
-	public function __construct( EventStore $events ) {
+	public function __construct( EventStore $events, ?StoreDays $days = null, ?Clock $clock = null ) {
 		$this->events = $events;
+		$this->days   = $days ? $days : new StoreDays();
+		$this->clock  = $clock;
 	}
 
 	/**
@@ -124,15 +144,58 @@ class StatsService {
 	}
 
 	/**
-	 * First and last day of the last $days days.
+	 * First and last store day of the last $days days, today included, at local
+	 * midnight in the store's time zone.
 	 *
 	 * @param int $days Days.
 	 * @return array{0: \DateTimeImmutable, 1: \DateTimeImmutable}
 	 */
 	public function range( int $days ): array {
-		$to = new \DateTimeImmutable( 'today', new \DateTimeZone( 'UTC' ) );
+		$to   = $this->today();
+		$from = $this->days->add_days( $to, -max( 0, $days - 1 ) );
+		$zone = $this->days->zone();
 
-		return array( $to->modify( '-' . max( 0, $days - 1 ) . ' days' ), $to );
+		return array( new \DateTimeImmutable( $from . ' 00:00:00', $zone ), new \DateTimeImmutable( $to . ' 00:00:00', $zone ) );
+	}
+
+	/**
+	 * Today's store date.
+	 *
+	 * @since 3.2.0
+	 * @return string Y-m-d.
+	 */
+	public function today(): string {
+		return $this->days->today( $this->clock ? $this->clock->now() : time() );
+	}
+
+	/**
+	 * The time zone that days are counted in.
+	 *
+	 * @since 3.2.0
+	 */
+	public function timezone(): \DateTimeZone {
+		return $this->days->zone();
+	}
+
+	/**
+	 * The store calendar, for add-ons that query by store day.
+	 *
+	 * @since 3.2.0
+	 */
+	public function store_days(): StoreDays {
+		return $this->days;
+	}
+
+	/**
+	 * Store day of the oldest raw event still kept, or null when there is none.
+	 *
+	 * @since 3.2.0
+	 * @return string|null Y-m-d.
+	 */
+	public function oldest_day(): ?string {
+		$oldest = $this->events->oldest();
+
+		return $oldest ? $this->days->day_of( $oldest ) : null;
 	}
 
 	/**

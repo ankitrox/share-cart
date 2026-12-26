@@ -7,14 +7,16 @@
 
 namespace Ankit\WCSSC\Maintenance;
 
+use Ankit\WCSSC\Application\Analytics\StoreDays;
+use Ankit\WCSSC\Contracts\Clock;
 use Ankit\WCSSC\Contracts\EventStore;
 use Ankit\WCSSC\Contracts\Hookable;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Hourly Action Scheduler job: copies finished days (up to yesterday) from the
- * events table into the daily totals table. Reports read finished days from the
+ * Hourly Action Scheduler job: copies finished store days (up to yesterday, in
+ * the store's time zone) from the events table into the daily totals table. Reports read finished days from the
  * daily table and today from the raw events, so totals are always complete.
  */
 final class StatsRollup implements Hookable {
@@ -30,12 +32,30 @@ final class StatsRollup implements Hookable {
 	private $events;
 
 	/**
+	 * Store calendar.
+	 *
+	 * @var StoreDays
+	 */
+	private $days;
+
+	/**
+	 * Clock.
+	 *
+	 * @var Clock
+	 */
+	private $clock;
+
+	/**
 	 * Constructor.
 	 *
 	 * @param EventStore $events Store.
+	 * @param StoreDays  $days   Store calendar.
+	 * @param Clock      $clock  Clock.
 	 */
-	public function __construct( EventStore $events ) {
+	public function __construct( EventStore $events, StoreDays $days, Clock $clock ) {
 		$this->events = $events;
+		$this->days   = $days;
+		$this->clock  = $clock;
 	}
 
 	/**
@@ -68,27 +88,38 @@ final class StatsRollup implements Hookable {
 	 * @return int Number of days rolled up.
 	 */
 	public function run(): int {
-		$today = new \DateTimeImmutable( 'today', new \DateTimeZone( 'UTC' ) );
-		$day   = $this->events->rolled_until();
+		$today  = $this->days->today( $this->clock->now() );
+		$rolled = $this->events->rolled_until();
 
-		if ( ! $day ) {
+		if ( $rolled ) {
+			$day = $rolled->format( 'Y-m-d' );
+		} else {
 			$oldest = $this->events->oldest();
-			$day    = $oldest ? $oldest->setTime( 0, 0 ) : $today;
+			$day    = $oldest ? $this->days->day_of( $oldest ) : $today;
 		}
 
 		$done = 0;
 		while ( $day < $today && $done < self::MAX_DAYS ) {
-			$this->events->rollup( $day );
-			$day = $day->modify( '+1 day' );
+			$this->events->rollup( $this->date( $day ) );
+			$day = $this->days->add_days( $day, 1 );
 			++$done;
 		}
 
-		$this->events->mark_rolled_until( $day );
+		$this->events->mark_rolled_until( $this->date( $day ) );
 
 		if ( $day < $today && function_exists( 'as_enqueue_async_action' ) ) {
 			as_enqueue_async_action( self::HOOK, array(), 'wcssc' );
 		}
 
 		return $done;
+	}
+
+	/**
+	 * Date argument for the store: the store day at local midnight.
+	 *
+	 * @param string $day Y-m-d.
+	 */
+	private function date( string $day ): \DateTimeImmutable {
+		return new \DateTimeImmutable( $day . ' 00:00:00', $this->days->zone() );
 	}
 }

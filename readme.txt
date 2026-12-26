@@ -287,6 +287,11 @@ The plugin only contacts other services in the cases below.
 
 == Changelog ==
 
+= 3.2.0 =
+
+* Changed: activity totals now follow your store's time zone (Settings > General), so "today" starts at your local midnight. The Overview shows the dates and the time zone its numbers cover. Overview numbers may shift slightly once after the update, while past days are recounted in the background.
+* Developers: activity totals can be grouped by UTM source, medium and campaign. `StatsService::today()`, `timezone()`, `store_days()` and `oldest_day()`, and the `wcssc_stats_timezone_changed` action. `Plugin::API_REVISION` is now 8.
+
 = 3.1.3 =
 
 * Changed: Share Cart moved from the WooCommerce menu to its own menu, Save & Share Cart, with Overview, Carts, Settings and Pro as submenu items. Its pages, links, bookmarks and settings are unchanged, and the settings stay under WooCommerce > Settings > Share Cart. A red dot marks the new menu for each store manager until they first open it, and the submenu item of a tab marked new (such as Pro) until they open that tab.
